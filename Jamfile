@@ -1,0 +1,50 @@
+TOP = . ;
+#IS_GAME = 1 ;
+#GRAPHICS_USE_TEXTURE = 1 ;
+GRAPHICS_USE_SHADER = 1 ;
+SubInclude TOP Graphics ;
+SubInclude TOP Basis ;
+
+SubDir TOP ;
+
+NAMES =
+	flow_player #main program
+	Player
+;
+
+SHADERS =
+	spawn_posvel.glsl
+	spawn_color.glsl
+	update_posvel.glsl
+	update_color.glsl
+	render_field_color.glsl
+	render_field_vel.glsl
+	downsample_field.glsl
+	upsample_field.glsl
+	view_field.glsl
+	difference.glsl
+	render_instance.glsl
+;
+
+Datafiles shaders : shaders/$(SHADERS) ;
+
+Objects $(NAMES:S=.cpp) ;
+
+GraphicsFlags $(NAMES) ;
+ObjectC++Flags $(NAMES:S=.cpp) : -I/usr/include/opencv ; #-I/usr/include/GL ;
+
+EXECNAME = flow_player ;
+
+INFOPLIST = osx/Info.plist ;
+ICNS = osx/necklace.icns ;
+
+GraphicsLibs $(EXECNAME) ;
+
+LINKLIBS on $(DISTDIR)$(SEP)$(EXECNAME) += -lcv -lhighgui ;
+
+Executable $(EXECNAME) : $(NAMES:S=$(SUFOBJ)) $(GRAPHICS_OBJECTS) $(BASIS_OBJECTS) ;
+
+Datafile gentium.txf : Graphics$(SEP)fonts$(SEP)gentium.txf ;
+
+
+#Datafile README.txt : README.txt ;
