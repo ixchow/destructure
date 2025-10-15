@@ -8,7 +8,7 @@ CNAMES = texfont ;
 
 GRAPHICS_LIBS = ;
 
-if $(GRAPHICS_USE_TEXTURE) {
+if $(GRAPHICS_USE_TEXTURE) || $(GRAPHICS_USE_FRAME_DUMPER) {
 	Echo "Building with texture support" ;
 	NAMES += Texture ;
 	if $(OS) = NT {

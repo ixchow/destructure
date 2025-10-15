@@ -2,7 +2,11 @@
 #define GRAPHICS_HPP
 
 #include <SDL.h>
+#define NO_SDL_GLEXT
+#define __glext_h_
 #include <SDL_opengl.h>
+#undef __glext_h_
+#include <Graphics/glext.h>
 #include <string>
 
 using std::string;

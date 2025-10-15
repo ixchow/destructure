@@ -6,6 +6,155 @@
 using std::cerr;
 using std::endl;
 
+//  ...for GL_AMD_performance_monitor:
+namespace GL_AMD_performance_monitor_NAMESPACE {
+PFNGLBEGINPERFMONITORAMDPROC glBeginPerfMonitorAMD = NULL;
+PFNGLDELETEPERFMONITORSAMDPROC glDeletePerfMonitorsAMD = NULL;
+PFNGLENDPERFMONITORAMDPROC glEndPerfMonitorAMD = NULL;
+PFNGLGENPERFMONITORSAMDPROC glGenPerfMonitorsAMD = NULL;
+PFNGLGETPERFMONITORCOUNTERDATAAMDPROC glGetPerfMonitorCounterDataAMD = NULL;
+PFNGLGETPERFMONITORCOUNTERINFOAMDPROC glGetPerfMonitorCounterInfoAMD = NULL;
+PFNGLGETPERFMONITORCOUNTERSAMDPROC glGetPerfMonitorCountersAMD = NULL;
+PFNGLGETPERFMONITORCOUNTERSTRINGAMDPROC glGetPerfMonitorCounterStringAMD = NULL;
+PFNGLGETPERFMONITORGROUPSAMDPROC glGetPerfMonitorGroupsAMD = NULL;
+PFNGLGETPERFMONITORGROUPSTRINGAMDPROC glGetPerfMonitorGroupStringAMD = NULL;
+PFNGLSELECTPERFMONITORCOUNTERSAMDPROC glSelectPerfMonitorCountersAMD = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glBeginPerfMonitorAMD = (PFNGLBEGINPERFMONITORAMDPROC)SDL_GL_GetProcAddress("glBeginPerfMonitorAMD"))
+			 && (glDeletePerfMonitorsAMD = (PFNGLDELETEPERFMONITORSAMDPROC)SDL_GL_GetProcAddress("glDeletePerfMonitorsAMD"))
+			 && (glEndPerfMonitorAMD = (PFNGLENDPERFMONITORAMDPROC)SDL_GL_GetProcAddress("glEndPerfMonitorAMD"))
+			 && (glGenPerfMonitorsAMD = (PFNGLGENPERFMONITORSAMDPROC)SDL_GL_GetProcAddress("glGenPerfMonitorsAMD"))
+			 && (glGetPerfMonitorCounterDataAMD = (PFNGLGETPERFMONITORCOUNTERDATAAMDPROC)SDL_GL_GetProcAddress("glGetPerfMonitorCounterDataAMD"))
+			 && (glGetPerfMonitorCounterInfoAMD = (PFNGLGETPERFMONITORCOUNTERINFOAMDPROC)SDL_GL_GetProcAddress("glGetPerfMonitorCounterInfoAMD"))
+			 && (glGetPerfMonitorCountersAMD = (PFNGLGETPERFMONITORCOUNTERSAMDPROC)SDL_GL_GetProcAddress("glGetPerfMonitorCountersAMD"))
+			 && (glGetPerfMonitorCounterStringAMD = (PFNGLGETPERFMONITORCOUNTERSTRINGAMDPROC)SDL_GL_GetProcAddress("glGetPerfMonitorCounterStringAMD"))
+			 && (glGetPerfMonitorGroupsAMD = (PFNGLGETPERFMONITORGROUPSAMDPROC)SDL_GL_GetProcAddress("glGetPerfMonitorGroupsAMD"))
+			 && (glGetPerfMonitorGroupStringAMD = (PFNGLGETPERFMONITORGROUPSTRINGAMDPROC)SDL_GL_GetProcAddress("glGetPerfMonitorGroupStringAMD"))
+			 && (glSelectPerfMonitorCountersAMD = (PFNGLSELECTPERFMONITORCOUNTERSAMDPROC)SDL_GL_GetProcAddress("glSelectPerfMonitorCountersAMD"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_AMD_performance_monitor fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_AMD_performance_monitor fails." << endl;
+			}
+		}
+	}
+	bool have_AMD_performance_monitor() {
+		return loaded;
+	}
+	void GL_AMD_performance_monitor_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_AMD_performance_monitor_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_AMD_performance_monitor_NAMESPACE
+
+//  ...for GL_AMD_texture_texture4:
+namespace GL_AMD_texture_texture4_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_AMD_texture_texture4 fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_AMD_texture_texture4 fails." << endl;
+			}
+		}
+	}
+	bool have_AMD_texture_texture4() {
+		return loaded;
+	}
+	void GL_AMD_texture_texture4_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_AMD_texture_texture4_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_AMD_texture_texture4_NAMESPACE
+
+//  ...for GL_AMD_vertex_shader_tesselator:
+namespace GL_AMD_vertex_shader_tesselator_NAMESPACE {
+PFNGLTESSELLATIONFACTORAMDPROC glTessellationFactorAMD = NULL;
+PFNGLTESSELLATIONMODEAMDPROC glTessellationModeAMD = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glTessellationFactorAMD = (PFNGLTESSELLATIONFACTORAMDPROC)SDL_GL_GetProcAddress("glTessellationFactorAMD"))
+			 && (glTessellationModeAMD = (PFNGLTESSELLATIONMODEAMDPROC)SDL_GL_GetProcAddress("glTessellationModeAMD"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_AMD_vertex_shader_tesselator fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_AMD_vertex_shader_tesselator fails." << endl;
+			}
+		}
+	}
+	bool have_AMD_vertex_shader_tesselator() {
+		return loaded;
+	}
+	void GL_AMD_vertex_shader_tesselator_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_AMD_vertex_shader_tesselator_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_AMD_vertex_shader_tesselator_NAMESPACE
+
 //  ...for GL_APPLE_client_storage:
 namespace GL_APPLE_client_storage_NAMESPACE {
 	namespace {
@@ -154,6 +303,51 @@ PFNGLTESTOBJECTAPPLEPROC glTestObjectAPPLE = NULL;
 		}
 	}
 } //namespace GL_APPLE_fence_NAMESPACE
+
+//  ...for GL_APPLE_flush_buffer_range:
+namespace GL_APPLE_flush_buffer_range_NAMESPACE {
+PFNGLBUFFERPARAMETERIAPPLEPROC glBufferParameteriAPPLE = NULL;
+PFNGLFLUSHMAPPEDBUFFERRANGEAPPLEPROC glFlushMappedBufferRangeAPPLE = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glBufferParameteriAPPLE = (PFNGLBUFFERPARAMETERIAPPLEPROC)SDL_GL_GetProcAddress("glBufferParameteriAPPLE"))
+			 && (glFlushMappedBufferRangeAPPLE = (PFNGLFLUSHMAPPEDBUFFERRANGEAPPLEPROC)SDL_GL_GetProcAddress("glFlushMappedBufferRangeAPPLE"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_APPLE_flush_buffer_range fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_APPLE_flush_buffer_range fails." << endl;
+			}
+		}
+	}
+	bool have_APPLE_flush_buffer_range() {
+		return loaded;
+	}
+	void GL_APPLE_flush_buffer_range_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_APPLE_flush_buffer_range_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_APPLE_flush_buffer_range_NAMESPACE
 
 //  ...for GL_APPLE_specular_vector:
 namespace GL_APPLE_specular_vector_NAMESPACE {
@@ -417,6 +611,131 @@ PFNGLCLAMPCOLORARBPROC glClampColorARB = NULL;
 	}
 } //namespace GL_ARB_color_buffer_float_NAMESPACE
 
+//  ...for GL_ARB_compatibility:
+namespace GL_ARB_compatibility_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_ARB_compatibility fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_ARB_compatibility fails." << endl;
+			}
+		}
+	}
+	bool have_ARB_compatibility() {
+		return loaded;
+	}
+	void GL_ARB_compatibility_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_ARB_compatibility_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_ARB_compatibility_NAMESPACE
+
+//  ...for GL_ARB_copy_buffer:
+namespace GL_ARB_copy_buffer_NAMESPACE {
+PFNGLCOPYBUFFERSUBDATAPROC glCopyBufferSubData = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glCopyBufferSubData = (PFNGLCOPYBUFFERSUBDATAPROC)SDL_GL_GetProcAddress("glCopyBufferSubData"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_ARB_copy_buffer fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_ARB_copy_buffer fails." << endl;
+			}
+		}
+	}
+	bool have_ARB_copy_buffer() {
+		return loaded;
+	}
+	void GL_ARB_copy_buffer_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_ARB_copy_buffer_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_ARB_copy_buffer_NAMESPACE
+
+//  ...for GL_ARB_depth_buffer_float:
+namespace GL_ARB_depth_buffer_float_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_ARB_depth_buffer_float fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_ARB_depth_buffer_float fails." << endl;
+			}
+		}
+	}
+	bool have_ARB_depth_buffer_float() {
+		return loaded;
+	}
+	void GL_ARB_depth_buffer_float_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_ARB_depth_buffer_float_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_ARB_depth_buffer_float_NAMESPACE
+
 //  ...for GL_ARB_depth_texture:
 namespace GL_ARB_depth_texture_NAMESPACE {
 	namespace {
@@ -500,6 +819,51 @@ PFNGLDRAWBUFFERSARBPROC glDrawBuffersARB = NULL;
 		}
 	}
 } //namespace GL_ARB_draw_buffers_NAMESPACE
+
+//  ...for GL_ARB_draw_instanced:
+namespace GL_ARB_draw_instanced_NAMESPACE {
+PFNGLDRAWARRAYSINSTANCEDARBPROC glDrawArraysInstancedARB = NULL;
+PFNGLDRAWELEMENTSINSTANCEDARBPROC glDrawElementsInstancedARB = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glDrawArraysInstancedARB = (PFNGLDRAWARRAYSINSTANCEDARBPROC)SDL_GL_GetProcAddress("glDrawArraysInstancedARB"))
+			 && (glDrawElementsInstancedARB = (PFNGLDRAWELEMENTSINSTANCEDARBPROC)SDL_GL_GetProcAddress("glDrawElementsInstancedARB"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_ARB_draw_instanced fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_ARB_draw_instanced fails." << endl;
+			}
+		}
+	}
+	bool have_ARB_draw_instanced() {
+		return loaded;
+	}
+	void GL_ARB_draw_instanced_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_ARB_draw_instanced_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_ARB_draw_instanced_NAMESPACE
 
 //  ...for GL_ARB_fragment_program:
 namespace GL_ARB_fragment_program_NAMESPACE {
@@ -624,6 +988,218 @@ namespace GL_ARB_fragment_shader_NAMESPACE {
 	}
 } //namespace GL_ARB_fragment_shader_NAMESPACE
 
+//  ...for GL_ARB_framebuffer_object:
+namespace GL_ARB_framebuffer_object_NAMESPACE {
+PFNGLBINDFRAMEBUFFERPROC glBindFramebuffer = NULL;
+PFNGLBINDRENDERBUFFERPROC glBindRenderbuffer = NULL;
+PFNGLBLITFRAMEBUFFERPROC glBlitFramebuffer = NULL;
+PFNGLCHECKFRAMEBUFFERSTATUSPROC glCheckFramebufferStatus = NULL;
+PFNGLDELETEFRAMEBUFFERSPROC glDeleteFramebuffers = NULL;
+PFNGLDELETERENDERBUFFERSPROC glDeleteRenderbuffers = NULL;
+PFNGLFRAMEBUFFERRENDERBUFFERPROC glFramebufferRenderbuffer = NULL;
+PFNGLFRAMEBUFFERTEXTURE1DPROC glFramebufferTexture1D = NULL;
+PFNGLFRAMEBUFFERTEXTURE2DPROC glFramebufferTexture2D = NULL;
+PFNGLFRAMEBUFFERTEXTURE3DPROC glFramebufferTexture3D = NULL;
+PFNGLFRAMEBUFFERTEXTURELAYERPROC glFramebufferTextureLayer = NULL;
+PFNGLGENERATEMIPMAPPROC glGenerateMipmap = NULL;
+PFNGLGENFRAMEBUFFERSPROC glGenFramebuffers = NULL;
+PFNGLGENRENDERBUFFERSPROC glGenRenderbuffers = NULL;
+PFNGLGETFRAMEBUFFERATTACHMENTPARAMETERIVPROC glGetFramebufferAttachmentParameteriv = NULL;
+PFNGLGETRENDERBUFFERPARAMETERIVPROC glGetRenderbufferParameteriv = NULL;
+PFNGLISFRAMEBUFFERPROC glIsFramebuffer = NULL;
+PFNGLISRENDERBUFFERPROC glIsRenderbuffer = NULL;
+PFNGLRENDERBUFFERSTORAGEMULTISAMPLEPROC glRenderbufferStorageMultisample = NULL;
+PFNGLRENDERBUFFERSTORAGEPROC glRenderbufferStorage = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glBindFramebuffer = (PFNGLBINDFRAMEBUFFERPROC)SDL_GL_GetProcAddress("glBindFramebuffer"))
+			 && (glBindRenderbuffer = (PFNGLBINDRENDERBUFFERPROC)SDL_GL_GetProcAddress("glBindRenderbuffer"))
+			 && (glBlitFramebuffer = (PFNGLBLITFRAMEBUFFERPROC)SDL_GL_GetProcAddress("glBlitFramebuffer"))
+			 && (glCheckFramebufferStatus = (PFNGLCHECKFRAMEBUFFERSTATUSPROC)SDL_GL_GetProcAddress("glCheckFramebufferStatus"))
+			 && (glDeleteFramebuffers = (PFNGLDELETEFRAMEBUFFERSPROC)SDL_GL_GetProcAddress("glDeleteFramebuffers"))
+			 && (glDeleteRenderbuffers = (PFNGLDELETERENDERBUFFERSPROC)SDL_GL_GetProcAddress("glDeleteRenderbuffers"))
+			 && (glFramebufferRenderbuffer = (PFNGLFRAMEBUFFERRENDERBUFFERPROC)SDL_GL_GetProcAddress("glFramebufferRenderbuffer"))
+			 && (glFramebufferTexture1D = (PFNGLFRAMEBUFFERTEXTURE1DPROC)SDL_GL_GetProcAddress("glFramebufferTexture1D"))
+			 && (glFramebufferTexture2D = (PFNGLFRAMEBUFFERTEXTURE2DPROC)SDL_GL_GetProcAddress("glFramebufferTexture2D"))
+			 && (glFramebufferTexture3D = (PFNGLFRAMEBUFFERTEXTURE3DPROC)SDL_GL_GetProcAddress("glFramebufferTexture3D"))
+			 && (glFramebufferTextureLayer = (PFNGLFRAMEBUFFERTEXTURELAYERPROC)SDL_GL_GetProcAddress("glFramebufferTextureLayer"))
+			 && (glGenerateMipmap = (PFNGLGENERATEMIPMAPPROC)SDL_GL_GetProcAddress("glGenerateMipmap"))
+			 && (glGenFramebuffers = (PFNGLGENFRAMEBUFFERSPROC)SDL_GL_GetProcAddress("glGenFramebuffers"))
+			 && (glGenRenderbuffers = (PFNGLGENRENDERBUFFERSPROC)SDL_GL_GetProcAddress("glGenRenderbuffers"))
+			 && (glGetFramebufferAttachmentParameteriv = (PFNGLGETFRAMEBUFFERATTACHMENTPARAMETERIVPROC)SDL_GL_GetProcAddress("glGetFramebufferAttachmentParameteriv"))
+			 && (glGetRenderbufferParameteriv = (PFNGLGETRENDERBUFFERPARAMETERIVPROC)SDL_GL_GetProcAddress("glGetRenderbufferParameteriv"))
+			 && (glIsFramebuffer = (PFNGLISFRAMEBUFFERPROC)SDL_GL_GetProcAddress("glIsFramebuffer"))
+			 && (glIsRenderbuffer = (PFNGLISRENDERBUFFERPROC)SDL_GL_GetProcAddress("glIsRenderbuffer"))
+			 && (glRenderbufferStorageMultisample = (PFNGLRENDERBUFFERSTORAGEMULTISAMPLEPROC)SDL_GL_GetProcAddress("glRenderbufferStorageMultisample"))
+			 && (glRenderbufferStorage = (PFNGLRENDERBUFFERSTORAGEPROC)SDL_GL_GetProcAddress("glRenderbufferStorage"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_ARB_framebuffer_object fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_ARB_framebuffer_object fails." << endl;
+			}
+		}
+	}
+	bool have_ARB_framebuffer_object() {
+		return loaded;
+	}
+	void GL_ARB_framebuffer_object_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_ARB_framebuffer_object_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_ARB_framebuffer_object_NAMESPACE
+
+//  ...for GL_ARB_framebuffer_object_:
+namespace GL_ARB_framebuffer_object__NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_ARB_framebuffer_object_ fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_ARB_framebuffer_object_ fails." << endl;
+			}
+		}
+	}
+	bool have_ARB_framebuffer_object_() {
+		return loaded;
+	}
+	void GL_ARB_framebuffer_object__INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_ARB_framebuffer_object__INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_ARB_framebuffer_object__NAMESPACE
+
+//  ...for GL_ARB_framebuffer_s:
+namespace GL_ARB_framebuffer_s_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_ARB_framebuffer_s fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_ARB_framebuffer_s fails." << endl;
+			}
+		}
+	}
+	bool have_ARB_framebuffer_s() {
+		return loaded;
+	}
+	void GL_ARB_framebuffer_s_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_ARB_framebuffer_s_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_ARB_framebuffer_s_NAMESPACE
+
+//  ...for GL_ARB_geometry_shader4:
+namespace GL_ARB_geometry_shader4_NAMESPACE {
+PFNGLFRAMEBUFFERTEXTUREARBPROC glFramebufferTextureARB = NULL;
+PFNGLFRAMEBUFFERTEXTUREFACEARBPROC glFramebufferTextureFaceARB = NULL;
+PFNGLFRAMEBUFFERTEXTURELAYERARBPROC glFramebufferTextureLayerARB = NULL;
+PFNGLPROGRAMPARAMETERIARBPROC glProgramParameteriARB = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glFramebufferTextureARB = (PFNGLFRAMEBUFFERTEXTUREARBPROC)SDL_GL_GetProcAddress("glFramebufferTextureARB"))
+			 && (glFramebufferTextureFaceARB = (PFNGLFRAMEBUFFERTEXTUREFACEARBPROC)SDL_GL_GetProcAddress("glFramebufferTextureFaceARB"))
+			 && (glFramebufferTextureLayerARB = (PFNGLFRAMEBUFFERTEXTURELAYERARBPROC)SDL_GL_GetProcAddress("glFramebufferTextureLayerARB"))
+			 && (glProgramParameteriARB = (PFNGLPROGRAMPARAMETERIARBPROC)SDL_GL_GetProcAddress("glProgramParameteriARB"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_ARB_geometry_shader4 fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_ARB_geometry_shader4 fails." << endl;
+			}
+		}
+	}
+	bool have_ARB_geometry_shader4() {
+		return loaded;
+	}
+	void GL_ARB_geometry_shader4_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_ARB_geometry_shader4_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_ARB_geometry_shader4_NAMESPACE
+
 //  ...for GL_ARB_half_float_pixel:
 namespace GL_ARB_half_float_pixel_NAMESPACE {
 	namespace {
@@ -665,6 +1241,47 @@ namespace GL_ARB_half_float_pixel_NAMESPACE {
 	}
 } //namespace GL_ARB_half_float_pixel_NAMESPACE
 
+//  ...for GL_ARB_half_float_vertex:
+namespace GL_ARB_half_float_vertex_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_ARB_half_float_vertex fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_ARB_half_float_vertex fails." << endl;
+			}
+		}
+	}
+	bool have_ARB_half_float_vertex() {
+		return loaded;
+	}
+	void GL_ARB_half_float_vertex_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_ARB_half_float_vertex_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_ARB_half_float_vertex_NAMESPACE
+
 //  ...for GL_ARB_imaging:
 namespace GL_ARB_imaging_NAMESPACE {
 	namespace {
@@ -705,6 +1322,135 @@ namespace GL_ARB_imaging_NAMESPACE {
 		}
 	}
 } //namespace GL_ARB_imaging_NAMESPACE
+
+//  ...for GL_ARB_imaging_:
+namespace GL_ARB_imaging__NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_ARB_imaging_ fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_ARB_imaging_ fails." << endl;
+			}
+		}
+	}
+	bool have_ARB_imaging_() {
+		return loaded;
+	}
+	void GL_ARB_imaging__INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_ARB_imaging__INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_ARB_imaging__NAMESPACE
+
+//  ...for GL_ARB_instanced_arrays:
+namespace GL_ARB_instanced_arrays_NAMESPACE {
+PFNGLVERTEXATTRIBDIVISORARBPROC glVertexAttribDivisorARB = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glVertexAttribDivisorARB = (PFNGLVERTEXATTRIBDIVISORARBPROC)SDL_GL_GetProcAddress("glVertexAttribDivisorARB"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_ARB_instanced_arrays fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_ARB_instanced_arrays fails." << endl;
+			}
+		}
+	}
+	bool have_ARB_instanced_arrays() {
+		return loaded;
+	}
+	void GL_ARB_instanced_arrays_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_ARB_instanced_arrays_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_ARB_instanced_arrays_NAMESPACE
+
+//  ...for GL_ARB_map_buffer_range:
+namespace GL_ARB_map_buffer_range_NAMESPACE {
+PFNGLFLUSHMAPPEDBUFFERRANGEPROC glFlushMappedBufferRange = NULL;
+PFNGLMAPBUFFERRANGEPROC glMapBufferRange = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glFlushMappedBufferRange = (PFNGLFLUSHMAPPEDBUFFERRANGEPROC)SDL_GL_GetProcAddress("glFlushMappedBufferRange"))
+			 && (glMapBufferRange = (PFNGLMAPBUFFERRANGEPROC)SDL_GL_GetProcAddress("glMapBufferRange"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_ARB_map_buffer_range fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_ARB_map_buffer_range fails." << endl;
+			}
+		}
+	}
+	bool have_ARB_map_buffer_range() {
+		return loaded;
+	}
+	void GL_ARB_map_buffer_range_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_ARB_map_buffer_range_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_ARB_map_buffer_range_NAMESPACE
 
 //  ...for GL_ARB_matrix_palette:
 namespace GL_ARB_matrix_palette_NAMESPACE {
@@ -1376,6 +2122,49 @@ namespace GL_ARB_texture_border_clamp_NAMESPACE {
 	}
 } //namespace GL_ARB_texture_border_clamp_NAMESPACE
 
+//  ...for GL_ARB_texture_buffer_object:
+namespace GL_ARB_texture_buffer_object_NAMESPACE {
+PFNGLTEXBUFFERARBPROC glTexBufferARB = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glTexBufferARB = (PFNGLTEXBUFFERARBPROC)SDL_GL_GetProcAddress("glTexBufferARB"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_ARB_texture_buffer_object fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_ARB_texture_buffer_object fails." << endl;
+			}
+		}
+	}
+	bool have_ARB_texture_buffer_object() {
+		return loaded;
+	}
+	void GL_ARB_texture_buffer_object_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_ARB_texture_buffer_object_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_ARB_texture_buffer_object_NAMESPACE
+
 //  ...for GL_ARB_texture_compression:
 namespace GL_ARB_texture_compression_NAMESPACE {
 PFNGLCOMPRESSEDTEXIMAGE1DARBPROC glCompressedTexImage1DARB = NULL;
@@ -1430,6 +2219,47 @@ PFNGLGETCOMPRESSEDTEXIMAGEARBPROC glGetCompressedTexImageARB = NULL;
 		}
 	}
 } //namespace GL_ARB_texture_compression_NAMESPACE
+
+//  ...for GL_ARB_texture_compression_rgtc:
+namespace GL_ARB_texture_compression_rgtc_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_ARB_texture_compression_rgtc fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_ARB_texture_compression_rgtc fails." << endl;
+			}
+		}
+	}
+	bool have_ARB_texture_compression_rgtc() {
+		return loaded;
+	}
+	void GL_ARB_texture_compression_rgtc_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_ARB_texture_compression_rgtc_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_ARB_texture_compression_rgtc_NAMESPACE
 
 //  ...for GL_ARB_texture_cube_map:
 namespace GL_ARB_texture_cube_map_NAMESPACE {
@@ -1800,6 +2630,47 @@ namespace GL_ARB_texture_rectangle_NAMESPACE {
 	}
 } //namespace GL_ARB_texture_rectangle_NAMESPACE
 
+//  ...for GL_ARB_texture_rg:
+namespace GL_ARB_texture_rg_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_ARB_texture_rg fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_ARB_texture_rg fails." << endl;
+			}
+		}
+	}
+	bool have_ARB_texture_rg() {
+		return loaded;
+	}
+	void GL_ARB_texture_rg_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_ARB_texture_rg_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_ARB_texture_rg_NAMESPACE
+
 //  ...for GL_ARB_transpose_matrix:
 namespace GL_ARB_transpose_matrix_NAMESPACE {
 PFNGLLOADTRANSPOSEMATRIXDARBPROC glLoadTransposeMatrixdARB = NULL;
@@ -1848,6 +2719,110 @@ PFNGLMULTTRANSPOSEMATRIXFARBPROC glMultTransposeMatrixfARB = NULL;
 		}
 	}
 } //namespace GL_ARB_transpose_matrix_NAMESPACE
+
+//  ...for GL_ARB_uniform_buffer_object:
+namespace GL_ARB_uniform_buffer_object_NAMESPACE {
+PFNGLGETACTIVEUNIFORMBLOCKIVPROC glGetActiveUniformBlockiv = NULL;
+PFNGLGETACTIVEUNIFORMBLOCKNAMEPROC glGetActiveUniformBlockName = NULL;
+PFNGLGETACTIVEUNIFORMNAMEPROC glGetActiveUniformName = NULL;
+PFNGLGETACTIVEUNIFORMSIVPROC glGetActiveUniformsiv = NULL;
+PFNGLGETUNIFORMBLOCKINDEXPROC glGetUniformBlockIndex = NULL;
+PFNGLGETUNIFORMINDICESPROC glGetUniformIndices = NULL;
+PFNGLUNIFORMBLOCKBINDINGPROC glUniformBlockBinding = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glGetActiveUniformBlockiv = (PFNGLGETACTIVEUNIFORMBLOCKIVPROC)SDL_GL_GetProcAddress("glGetActiveUniformBlockiv"))
+			 && (glGetActiveUniformBlockName = (PFNGLGETACTIVEUNIFORMBLOCKNAMEPROC)SDL_GL_GetProcAddress("glGetActiveUniformBlockName"))
+			 && (glGetActiveUniformName = (PFNGLGETACTIVEUNIFORMNAMEPROC)SDL_GL_GetProcAddress("glGetActiveUniformName"))
+			 && (glGetActiveUniformsiv = (PFNGLGETACTIVEUNIFORMSIVPROC)SDL_GL_GetProcAddress("glGetActiveUniformsiv"))
+			 && (glGetUniformBlockIndex = (PFNGLGETUNIFORMBLOCKINDEXPROC)SDL_GL_GetProcAddress("glGetUniformBlockIndex"))
+			 && (glGetUniformIndices = (PFNGLGETUNIFORMINDICESPROC)SDL_GL_GetProcAddress("glGetUniformIndices"))
+			 && (glUniformBlockBinding = (PFNGLUNIFORMBLOCKBINDINGPROC)SDL_GL_GetProcAddress("glUniformBlockBinding"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_ARB_uniform_buffer_object fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_ARB_uniform_buffer_object fails." << endl;
+			}
+		}
+	}
+	bool have_ARB_uniform_buffer_object() {
+		return loaded;
+	}
+	void GL_ARB_uniform_buffer_object_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_ARB_uniform_buffer_object_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_ARB_uniform_buffer_object_NAMESPACE
+
+//  ...for GL_ARB_vertex_array_object:
+namespace GL_ARB_vertex_array_object_NAMESPACE {
+PFNGLBINDVERTEXARRAYPROC glBindVertexArray = NULL;
+PFNGLDELETEVERTEXARRAYSPROC glDeleteVertexArrays = NULL;
+PFNGLGENVERTEXARRAYSPROC glGenVertexArrays = NULL;
+PFNGLISVERTEXARRAYPROC glIsVertexArray = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glBindVertexArray = (PFNGLBINDVERTEXARRAYPROC)SDL_GL_GetProcAddress("glBindVertexArray"))
+			 && (glDeleteVertexArrays = (PFNGLDELETEVERTEXARRAYSPROC)SDL_GL_GetProcAddress("glDeleteVertexArrays"))
+			 && (glGenVertexArrays = (PFNGLGENVERTEXARRAYSPROC)SDL_GL_GetProcAddress("glGenVertexArrays"))
+			 && (glIsVertexArray = (PFNGLISVERTEXARRAYPROC)SDL_GL_GetProcAddress("glIsVertexArray"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_ARB_vertex_array_object fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_ARB_vertex_array_object fails." << endl;
+			}
+		}
+	}
+	bool have_ARB_vertex_array_object() {
+		return loaded;
+	}
+	void GL_ARB_vertex_array_object_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_ARB_vertex_array_object_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_ARB_vertex_array_object_NAMESPACE
 
 //  ...for GL_ARB_vertex_blend:
 namespace GL_ARB_vertex_blend_NAMESPACE {
@@ -2511,6 +3486,47 @@ PFNGLUNMAPOBJECTBUFFERATIPROC glUnmapObjectBufferATI = NULL;
 	}
 } //namespace GL_ATI_map_object_buffer_NAMESPACE
 
+//  ...for GL_ATI_meminfo:
+namespace GL_ATI_meminfo_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_ATI_meminfo fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_ATI_meminfo fails." << endl;
+			}
+		}
+	}
+	bool have_ATI_meminfo() {
+		return loaded;
+	}
+	void GL_ATI_meminfo_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_ATI_meminfo_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_ATI_meminfo_NAMESPACE
+
 //  ...for GL_ATI_pixel_format_float:
 namespace GL_ATI_pixel_format_float_NAMESPACE {
 	namespace {
@@ -3172,6 +4188,53 @@ namespace GL_EXT_bgra_NAMESPACE {
 	}
 } //namespace GL_EXT_bgra_NAMESPACE
 
+//  ...for GL_EXT_bindable_uniform:
+namespace GL_EXT_bindable_uniform_NAMESPACE {
+PFNGLGETUNIFORMBUFFERSIZEEXTPROC glGetUniformBufferSizeEXT = NULL;
+PFNGLGETUNIFORMOFFSETEXTPROC glGetUniformOffsetEXT = NULL;
+PFNGLUNIFORMBUFFEREXTPROC glUniformBufferEXT = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glGetUniformBufferSizeEXT = (PFNGLGETUNIFORMBUFFERSIZEEXTPROC)SDL_GL_GetProcAddress("glGetUniformBufferSizeEXT"))
+			 && (glGetUniformOffsetEXT = (PFNGLGETUNIFORMOFFSETEXTPROC)SDL_GL_GetProcAddress("glGetUniformOffsetEXT"))
+			 && (glUniformBufferEXT = (PFNGLUNIFORMBUFFEREXTPROC)SDL_GL_GetProcAddress("glUniformBufferEXT"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_bindable_uniform fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_bindable_uniform fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_bindable_uniform() {
+		return loaded;
+	}
+	void GL_EXT_bindable_uniform_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_bindable_uniform_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_bindable_uniform_NAMESPACE
+
 //  ...for GL_EXT_blend_color:
 namespace GL_EXT_blend_color_NAMESPACE {
 PFNGLBLENDCOLOREXTPROC glBlendColorEXT = NULL;
@@ -3507,47 +4570,6 @@ namespace GL_EXT_cmyka_NAMESPACE {
 		}
 	}
 } //namespace GL_EXT_cmyka_NAMESPACE
-
-//  ...for GL_EXT_color_matrix:
-namespace GL_EXT_color_matrix_NAMESPACE {
-	namespace {
-		bool loaded = false;
-		void load() {
-			loaded = true
-		;
-		}
-		void assert_load(void *) {
-			load();
-			if (!loaded) {
-				cerr << "Loading required extension GL_EXT_color_matrix fails." << endl;
-			}
-			assert(loaded);
-		}
-		void optional_load(void *) {
-			load();
-			if (!loaded) {
-				cerr << "Loading (optional) extension GL_EXT_color_matrix fails." << endl;
-			}
-		}
-	}
-	bool have_EXT_color_matrix() {
-		return loaded;
-	}
-	void GL_EXT_color_matrix_INTERNALS::require() {
-		if (Graphics::initialized()) {
-			assert_load(NULL);
-		} else {
-			Graphics::on_init(assert_load, NULL);
-		}
-	}
-	void GL_EXT_color_matrix_INTERNALS::request() {
-		if (Graphics::initialized()) {
-			optional_load(NULL);
-		} else {
-			Graphics::on_init(optional_load, NULL);
-		}
-	}
-} //namespace GL_EXT_color_matrix_NAMESPACE
 
 //  ...for GL_EXT_color_subtable:
 namespace GL_EXT_color_subtable_NAMESPACE {
@@ -3930,6 +4952,517 @@ PFNGLDEPTHBOUNDSEXTPROC glDepthBoundsEXT = NULL;
 	}
 } //namespace GL_EXT_depth_bounds_test_NAMESPACE
 
+//  ...for GL_EXT_direct_state_access:
+namespace GL_EXT_direct_state_access_NAMESPACE {
+PFNGLBINDMULTITEXTUREEXTPROC glBindMultiTextureEXT = NULL;
+PFNGLCHECKNAMEDFRAMEBUFFERSTATUSEXTPROC glCheckNamedFramebufferStatusEXT = NULL;
+PFNGLCLIENTATTRIBDEFAULTEXTPROC glClientAttribDefaultEXT = NULL;
+PFNGLCOMPRESSEDMULTITEXIMAGE1DEXTPROC glCompressedMultiTexImage1DEXT = NULL;
+PFNGLCOMPRESSEDMULTITEXIMAGE2DEXTPROC glCompressedMultiTexImage2DEXT = NULL;
+PFNGLCOMPRESSEDMULTITEXIMAGE3DEXTPROC glCompressedMultiTexImage3DEXT = NULL;
+PFNGLCOMPRESSEDMULTITEXSUBIMAGE1DEXTPROC glCompressedMultiTexSubImage1DEXT = NULL;
+PFNGLCOMPRESSEDMULTITEXSUBIMAGE2DEXTPROC glCompressedMultiTexSubImage2DEXT = NULL;
+PFNGLCOMPRESSEDMULTITEXSUBIMAGE3DEXTPROC glCompressedMultiTexSubImage3DEXT = NULL;
+PFNGLCOMPRESSEDTEXTUREIMAGE1DEXTPROC glCompressedTextureImage1DEXT = NULL;
+PFNGLCOMPRESSEDTEXTUREIMAGE2DEXTPROC glCompressedTextureImage2DEXT = NULL;
+PFNGLCOMPRESSEDTEXTUREIMAGE3DEXTPROC glCompressedTextureImage3DEXT = NULL;
+PFNGLCOMPRESSEDTEXTURESUBIMAGE1DEXTPROC glCompressedTextureSubImage1DEXT = NULL;
+PFNGLCOMPRESSEDTEXTURESUBIMAGE2DEXTPROC glCompressedTextureSubImage2DEXT = NULL;
+PFNGLCOMPRESSEDTEXTURESUBIMAGE3DEXTPROC glCompressedTextureSubImage3DEXT = NULL;
+PFNGLCOPYMULTITEXIMAGE1DEXTPROC glCopyMultiTexImage1DEXT = NULL;
+PFNGLCOPYMULTITEXIMAGE2DEXTPROC glCopyMultiTexImage2DEXT = NULL;
+PFNGLCOPYMULTITEXSUBIMAGE1DEXTPROC glCopyMultiTexSubImage1DEXT = NULL;
+PFNGLCOPYMULTITEXSUBIMAGE2DEXTPROC glCopyMultiTexSubImage2DEXT = NULL;
+PFNGLCOPYMULTITEXSUBIMAGE3DEXTPROC glCopyMultiTexSubImage3DEXT = NULL;
+PFNGLCOPYTEXTUREIMAGE1DEXTPROC glCopyTextureImage1DEXT = NULL;
+PFNGLCOPYTEXTUREIMAGE2DEXTPROC glCopyTextureImage2DEXT = NULL;
+PFNGLCOPYTEXTURESUBIMAGE1DEXTPROC glCopyTextureSubImage1DEXT = NULL;
+PFNGLCOPYTEXTURESUBIMAGE2DEXTPROC glCopyTextureSubImage2DEXT = NULL;
+PFNGLCOPYTEXTURESUBIMAGE3DEXTPROC glCopyTextureSubImage3DEXT = NULL;
+PFNGLDISABLECLIENTSTATEINDEXEDEXTPROC glDisableClientStateIndexedEXT = NULL;
+PFNGLENABLECLIENTSTATEINDEXEDEXTPROC glEnableClientStateIndexedEXT = NULL;
+PFNGLFRAMEBUFFERDRAWBUFFEREXTPROC glFramebufferDrawBufferEXT = NULL;
+PFNGLFRAMEBUFFERDRAWBUFFERSEXTPROC glFramebufferDrawBuffersEXT = NULL;
+PFNGLFRAMEBUFFERREADBUFFEREXTPROC glFramebufferReadBufferEXT = NULL;
+PFNGLGENERATEMULTITEXMIPMAPEXTPROC glGenerateMultiTexMipmapEXT = NULL;
+PFNGLGENERATETEXTUREMIPMAPEXTPROC glGenerateTextureMipmapEXT = NULL;
+PFNGLGETCOMPRESSEDMULTITEXIMAGEEXTPROC glGetCompressedMultiTexImageEXT = NULL;
+PFNGLGETCOMPRESSEDTEXTUREIMAGEEXTPROC glGetCompressedTextureImageEXT = NULL;
+PFNGLGETDOUBLEINDEXEDVEXTPROC glGetDoubleIndexedvEXT = NULL;
+PFNGLGETFLOATINDEXEDVEXTPROC glGetFloatIndexedvEXT = NULL;
+PFNGLGETFRAMEBUFFERPARAMETERIVEXTPROC glGetFramebufferParameterivEXT = NULL;
+PFNGLGETMULTITEXENVFVEXTPROC glGetMultiTexEnvfvEXT = NULL;
+PFNGLGETMULTITEXENVIVEXTPROC glGetMultiTexEnvivEXT = NULL;
+PFNGLGETMULTITEXGENDVEXTPROC glGetMultiTexGendvEXT = NULL;
+PFNGLGETMULTITEXGENFVEXTPROC glGetMultiTexGenfvEXT = NULL;
+PFNGLGETMULTITEXGENIVEXTPROC glGetMultiTexGenivEXT = NULL;
+PFNGLGETMULTITEXIMAGEEXTPROC glGetMultiTexImageEXT = NULL;
+PFNGLGETMULTITEXLEVELPARAMETERFVEXTPROC glGetMultiTexLevelParameterfvEXT = NULL;
+PFNGLGETMULTITEXLEVELPARAMETERIVEXTPROC glGetMultiTexLevelParameterivEXT = NULL;
+PFNGLGETMULTITEXPARAMETERFVEXTPROC glGetMultiTexParameterfvEXT = NULL;
+PFNGLGETMULTITEXPARAMETERIIVEXTPROC glGetMultiTexParameterIivEXT = NULL;
+PFNGLGETMULTITEXPARAMETERIUIVEXTPROC glGetMultiTexParameterIuivEXT = NULL;
+PFNGLGETMULTITEXPARAMETERIVEXTPROC glGetMultiTexParameterivEXT = NULL;
+PFNGLGETNAMEDBUFFERPARAMETERIVEXTPROC glGetNamedBufferParameterivEXT = NULL;
+PFNGLGETNAMEDBUFFERPOINTERVEXTPROC glGetNamedBufferPointervEXT = NULL;
+PFNGLGETNAMEDBUFFERSUBDATAEXTPROC glGetNamedBufferSubDataEXT = NULL;
+PFNGLGETNAMEDFRAMEBUFFERATTACHMENTPARAMETERIVEXTPROC glGetNamedFramebufferAttachmentParameterivEXT = NULL;
+PFNGLGETNAMEDPROGRAMIVEXTPROC glGetNamedProgramivEXT = NULL;
+PFNGLGETNAMEDPROGRAMLOCALPARAMETERDVEXTPROC glGetNamedProgramLocalParameterdvEXT = NULL;
+PFNGLGETNAMEDPROGRAMLOCALPARAMETERFVEXTPROC glGetNamedProgramLocalParameterfvEXT = NULL;
+PFNGLGETNAMEDPROGRAMLOCALPARAMETERIIVEXTPROC glGetNamedProgramLocalParameterIivEXT = NULL;
+PFNGLGETNAMEDPROGRAMLOCALPARAMETERIUIVEXTPROC glGetNamedProgramLocalParameterIuivEXT = NULL;
+PFNGLGETNAMEDPROGRAMSTRINGEXTPROC glGetNamedProgramStringEXT = NULL;
+PFNGLGETNAMEDRENDERBUFFERPARAMETERIVEXTPROC glGetNamedRenderbufferParameterivEXT = NULL;
+PFNGLGETPOINTERINDEXEDVEXTPROC glGetPointerIndexedvEXT = NULL;
+PFNGLGETTEXTUREIMAGEEXTPROC glGetTextureImageEXT = NULL;
+PFNGLGETTEXTURELEVELPARAMETERFVEXTPROC glGetTextureLevelParameterfvEXT = NULL;
+PFNGLGETTEXTURELEVELPARAMETERIVEXTPROC glGetTextureLevelParameterivEXT = NULL;
+PFNGLGETTEXTUREPARAMETERFVEXTPROC glGetTextureParameterfvEXT = NULL;
+PFNGLGETTEXTUREPARAMETERIIVEXTPROC glGetTextureParameterIivEXT = NULL;
+PFNGLGETTEXTUREPARAMETERIUIVEXTPROC glGetTextureParameterIuivEXT = NULL;
+PFNGLGETTEXTUREPARAMETERIVEXTPROC glGetTextureParameterivEXT = NULL;
+PFNGLMAPNAMEDBUFFEREXTPROC glMapNamedBufferEXT = NULL;
+PFNGLMATRIXFRUSTUMEXTPROC glMatrixFrustumEXT = NULL;
+PFNGLMATRIXLOADDEXTPROC glMatrixLoaddEXT = NULL;
+PFNGLMATRIXLOADFEXTPROC glMatrixLoadfEXT = NULL;
+PFNGLMATRIXLOADIDENTITYEXTPROC glMatrixLoadIdentityEXT = NULL;
+PFNGLMATRIXLOADTRANSPOSEDEXTPROC glMatrixLoadTransposedEXT = NULL;
+PFNGLMATRIXLOADTRANSPOSEFEXTPROC glMatrixLoadTransposefEXT = NULL;
+PFNGLMATRIXMULTDEXTPROC glMatrixMultdEXT = NULL;
+PFNGLMATRIXMULTFEXTPROC glMatrixMultfEXT = NULL;
+PFNGLMATRIXMULTTRANSPOSEDEXTPROC glMatrixMultTransposedEXT = NULL;
+PFNGLMATRIXMULTTRANSPOSEFEXTPROC glMatrixMultTransposefEXT = NULL;
+PFNGLMATRIXORTHOEXTPROC glMatrixOrthoEXT = NULL;
+PFNGLMATRIXPOPEXTPROC glMatrixPopEXT = NULL;
+PFNGLMATRIXPUSHEXTPROC glMatrixPushEXT = NULL;
+PFNGLMATRIXROTATEDEXTPROC glMatrixRotatedEXT = NULL;
+PFNGLMATRIXROTATEFEXTPROC glMatrixRotatefEXT = NULL;
+PFNGLMATRIXSCALEDEXTPROC glMatrixScaledEXT = NULL;
+PFNGLMATRIXSCALEFEXTPROC glMatrixScalefEXT = NULL;
+PFNGLMATRIXTRANSLATEDEXTPROC glMatrixTranslatedEXT = NULL;
+PFNGLMATRIXTRANSLATEFEXTPROC glMatrixTranslatefEXT = NULL;
+PFNGLMULTITEXBUFFEREXTPROC glMultiTexBufferEXT = NULL;
+PFNGLMULTITEXCOORDPOINTEREXTPROC glMultiTexCoordPointerEXT = NULL;
+PFNGLMULTITEXENVFEXTPROC glMultiTexEnvfEXT = NULL;
+PFNGLMULTITEXENVFVEXTPROC glMultiTexEnvfvEXT = NULL;
+PFNGLMULTITEXENVIEXTPROC glMultiTexEnviEXT = NULL;
+PFNGLMULTITEXENVIVEXTPROC glMultiTexEnvivEXT = NULL;
+PFNGLMULTITEXGENDEXTPROC glMultiTexGendEXT = NULL;
+PFNGLMULTITEXGENDVEXTPROC glMultiTexGendvEXT = NULL;
+PFNGLMULTITEXGENFEXTPROC glMultiTexGenfEXT = NULL;
+PFNGLMULTITEXGENFVEXTPROC glMultiTexGenfvEXT = NULL;
+PFNGLMULTITEXGENIEXTPROC glMultiTexGeniEXT = NULL;
+PFNGLMULTITEXGENIVEXTPROC glMultiTexGenivEXT = NULL;
+PFNGLMULTITEXIMAGE1DEXTPROC glMultiTexImage1DEXT = NULL;
+PFNGLMULTITEXIMAGE2DEXTPROC glMultiTexImage2DEXT = NULL;
+PFNGLMULTITEXIMAGE3DEXTPROC glMultiTexImage3DEXT = NULL;
+PFNGLMULTITEXPARAMETERFEXTPROC glMultiTexParameterfEXT = NULL;
+PFNGLMULTITEXPARAMETERFVEXTPROC glMultiTexParameterfvEXT = NULL;
+PFNGLMULTITEXPARAMETERIEXTPROC glMultiTexParameteriEXT = NULL;
+PFNGLMULTITEXPARAMETERIIVEXTPROC glMultiTexParameterIivEXT = NULL;
+PFNGLMULTITEXPARAMETERIUIVEXTPROC glMultiTexParameterIuivEXT = NULL;
+PFNGLMULTITEXPARAMETERIVEXTPROC glMultiTexParameterivEXT = NULL;
+PFNGLMULTITEXRENDERBUFFEREXTPROC glMultiTexRenderbufferEXT = NULL;
+PFNGLMULTITEXSUBIMAGE1DEXTPROC glMultiTexSubImage1DEXT = NULL;
+PFNGLMULTITEXSUBIMAGE2DEXTPROC glMultiTexSubImage2DEXT = NULL;
+PFNGLMULTITEXSUBIMAGE3DEXTPROC glMultiTexSubImage3DEXT = NULL;
+PFNGLNAMEDBUFFERDATAEXTPROC glNamedBufferDataEXT = NULL;
+PFNGLNAMEDBUFFERSUBDATAEXTPROC glNamedBufferSubDataEXT = NULL;
+PFNGLNAMEDFRAMEBUFFERRENDERBUFFEREXTPROC glNamedFramebufferRenderbufferEXT = NULL;
+PFNGLNAMEDFRAMEBUFFERTEXTURE1DEXTPROC glNamedFramebufferTexture1DEXT = NULL;
+PFNGLNAMEDFRAMEBUFFERTEXTURE2DEXTPROC glNamedFramebufferTexture2DEXT = NULL;
+PFNGLNAMEDFRAMEBUFFERTEXTURE3DEXTPROC glNamedFramebufferTexture3DEXT = NULL;
+PFNGLNAMEDFRAMEBUFFERTEXTUREEXTPROC glNamedFramebufferTextureEXT = NULL;
+PFNGLNAMEDFRAMEBUFFERTEXTUREFACEEXTPROC glNamedFramebufferTextureFaceEXT = NULL;
+PFNGLNAMEDFRAMEBUFFERTEXTURELAYEREXTPROC glNamedFramebufferTextureLayerEXT = NULL;
+PFNGLNAMEDPROGRAMLOCALPARAMETER4DEXTPROC glNamedProgramLocalParameter4dEXT = NULL;
+PFNGLNAMEDPROGRAMLOCALPARAMETER4DVEXTPROC glNamedProgramLocalParameter4dvEXT = NULL;
+PFNGLNAMEDPROGRAMLOCALPARAMETER4FEXTPROC glNamedProgramLocalParameter4fEXT = NULL;
+PFNGLNAMEDPROGRAMLOCALPARAMETER4FVEXTPROC glNamedProgramLocalParameter4fvEXT = NULL;
+PFNGLNAMEDPROGRAMLOCALPARAMETERI4IEXTPROC glNamedProgramLocalParameterI4iEXT = NULL;
+PFNGLNAMEDPROGRAMLOCALPARAMETERI4IVEXTPROC glNamedProgramLocalParameterI4ivEXT = NULL;
+PFNGLNAMEDPROGRAMLOCALPARAMETERI4UIEXTPROC glNamedProgramLocalParameterI4uiEXT = NULL;
+PFNGLNAMEDPROGRAMLOCALPARAMETERI4UIVEXTPROC glNamedProgramLocalParameterI4uivEXT = NULL;
+PFNGLNAMEDPROGRAMLOCALPARAMETERS4FVEXTPROC glNamedProgramLocalParameters4fvEXT = NULL;
+PFNGLNAMEDPROGRAMLOCALPARAMETERSI4IVEXTPROC glNamedProgramLocalParametersI4ivEXT = NULL;
+PFNGLNAMEDPROGRAMLOCALPARAMETERSI4UIVEXTPROC glNamedProgramLocalParametersI4uivEXT = NULL;
+PFNGLNAMEDPROGRAMSTRINGEXTPROC glNamedProgramStringEXT = NULL;
+PFNGLNAMEDRENDERBUFFERSTORAGEEXTPROC glNamedRenderbufferStorageEXT = NULL;
+PFNGLNAMEDRENDERBUFFERSTORAGEMULTISAMPLECOVERAGEEXTPROC glNamedRenderbufferStorageMultisampleCoverageEXT = NULL;
+PFNGLNAMEDRENDERBUFFERSTORAGEMULTISAMPLEEXTPROC glNamedRenderbufferStorageMultisampleEXT = NULL;
+PFNGLPROGRAMUNIFORM1FEXTPROC glProgramUniform1fEXT = NULL;
+PFNGLPROGRAMUNIFORM1FVEXTPROC glProgramUniform1fvEXT = NULL;
+PFNGLPROGRAMUNIFORM1IEXTPROC glProgramUniform1iEXT = NULL;
+PFNGLPROGRAMUNIFORM1IVEXTPROC glProgramUniform1ivEXT = NULL;
+PFNGLPROGRAMUNIFORM1UIEXTPROC glProgramUniform1uiEXT = NULL;
+PFNGLPROGRAMUNIFORM1UIVEXTPROC glProgramUniform1uivEXT = NULL;
+PFNGLPROGRAMUNIFORM2FEXTPROC glProgramUniform2fEXT = NULL;
+PFNGLPROGRAMUNIFORM2FVEXTPROC glProgramUniform2fvEXT = NULL;
+PFNGLPROGRAMUNIFORM2IEXTPROC glProgramUniform2iEXT = NULL;
+PFNGLPROGRAMUNIFORM2IVEXTPROC glProgramUniform2ivEXT = NULL;
+PFNGLPROGRAMUNIFORM2UIEXTPROC glProgramUniform2uiEXT = NULL;
+PFNGLPROGRAMUNIFORM2UIVEXTPROC glProgramUniform2uivEXT = NULL;
+PFNGLPROGRAMUNIFORM3FEXTPROC glProgramUniform3fEXT = NULL;
+PFNGLPROGRAMUNIFORM3FVEXTPROC glProgramUniform3fvEXT = NULL;
+PFNGLPROGRAMUNIFORM3IEXTPROC glProgramUniform3iEXT = NULL;
+PFNGLPROGRAMUNIFORM3IVEXTPROC glProgramUniform3ivEXT = NULL;
+PFNGLPROGRAMUNIFORM3UIEXTPROC glProgramUniform3uiEXT = NULL;
+PFNGLPROGRAMUNIFORM3UIVEXTPROC glProgramUniform3uivEXT = NULL;
+PFNGLPROGRAMUNIFORM4FEXTPROC glProgramUniform4fEXT = NULL;
+PFNGLPROGRAMUNIFORM4FVEXTPROC glProgramUniform4fvEXT = NULL;
+PFNGLPROGRAMUNIFORM4IEXTPROC glProgramUniform4iEXT = NULL;
+PFNGLPROGRAMUNIFORM4IVEXTPROC glProgramUniform4ivEXT = NULL;
+PFNGLPROGRAMUNIFORM4UIEXTPROC glProgramUniform4uiEXT = NULL;
+PFNGLPROGRAMUNIFORM4UIVEXTPROC glProgramUniform4uivEXT = NULL;
+PFNGLPROGRAMUNIFORMMATRIX2FVEXTPROC glProgramUniformMatrix2fvEXT = NULL;
+PFNGLPROGRAMUNIFORMMATRIX2X3FVEXTPROC glProgramUniformMatrix2x3fvEXT = NULL;
+PFNGLPROGRAMUNIFORMMATRIX2X4FVEXTPROC glProgramUniformMatrix2x4fvEXT = NULL;
+PFNGLPROGRAMUNIFORMMATRIX3FVEXTPROC glProgramUniformMatrix3fvEXT = NULL;
+PFNGLPROGRAMUNIFORMMATRIX3X2FVEXTPROC glProgramUniformMatrix3x2fvEXT = NULL;
+PFNGLPROGRAMUNIFORMMATRIX3X4FVEXTPROC glProgramUniformMatrix3x4fvEXT = NULL;
+PFNGLPROGRAMUNIFORMMATRIX4FVEXTPROC glProgramUniformMatrix4fvEXT = NULL;
+PFNGLPROGRAMUNIFORMMATRIX4X2FVEXTPROC glProgramUniformMatrix4x2fvEXT = NULL;
+PFNGLPROGRAMUNIFORMMATRIX4X3FVEXTPROC glProgramUniformMatrix4x3fvEXT = NULL;
+PFNGLPUSHCLIENTATTRIBDEFAULTEXTPROC glPushClientAttribDefaultEXT = NULL;
+PFNGLTEXTUREBUFFEREXTPROC glTextureBufferEXT = NULL;
+PFNGLTEXTUREIMAGE1DEXTPROC glTextureImage1DEXT = NULL;
+PFNGLTEXTUREIMAGE2DEXTPROC glTextureImage2DEXT = NULL;
+PFNGLTEXTUREIMAGE3DEXTPROC glTextureImage3DEXT = NULL;
+PFNGLTEXTUREPARAMETERFEXTPROC glTextureParameterfEXT = NULL;
+PFNGLTEXTUREPARAMETERFVEXTPROC glTextureParameterfvEXT = NULL;
+PFNGLTEXTUREPARAMETERIEXTPROC glTextureParameteriEXT = NULL;
+PFNGLTEXTUREPARAMETERIIVEXTPROC glTextureParameterIivEXT = NULL;
+PFNGLTEXTUREPARAMETERIUIVEXTPROC glTextureParameterIuivEXT = NULL;
+PFNGLTEXTUREPARAMETERIVEXTPROC glTextureParameterivEXT = NULL;
+PFNGLTEXTURERENDERBUFFEREXTPROC glTextureRenderbufferEXT = NULL;
+PFNGLTEXTURESUBIMAGE1DEXTPROC glTextureSubImage1DEXT = NULL;
+PFNGLTEXTURESUBIMAGE2DEXTPROC glTextureSubImage2DEXT = NULL;
+PFNGLTEXTURESUBIMAGE3DEXTPROC glTextureSubImage3DEXT = NULL;
+PFNGLUNMAPNAMEDBUFFEREXTPROC glUnmapNamedBufferEXT = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glBindMultiTextureEXT = (PFNGLBINDMULTITEXTUREEXTPROC)SDL_GL_GetProcAddress("glBindMultiTextureEXT"))
+			 && (glCheckNamedFramebufferStatusEXT = (PFNGLCHECKNAMEDFRAMEBUFFERSTATUSEXTPROC)SDL_GL_GetProcAddress("glCheckNamedFramebufferStatusEXT"))
+			 && (glClientAttribDefaultEXT = (PFNGLCLIENTATTRIBDEFAULTEXTPROC)SDL_GL_GetProcAddress("glClientAttribDefaultEXT"))
+			 && (glCompressedMultiTexImage1DEXT = (PFNGLCOMPRESSEDMULTITEXIMAGE1DEXTPROC)SDL_GL_GetProcAddress("glCompressedMultiTexImage1DEXT"))
+			 && (glCompressedMultiTexImage2DEXT = (PFNGLCOMPRESSEDMULTITEXIMAGE2DEXTPROC)SDL_GL_GetProcAddress("glCompressedMultiTexImage2DEXT"))
+			 && (glCompressedMultiTexImage3DEXT = (PFNGLCOMPRESSEDMULTITEXIMAGE3DEXTPROC)SDL_GL_GetProcAddress("glCompressedMultiTexImage3DEXT"))
+			 && (glCompressedMultiTexSubImage1DEXT = (PFNGLCOMPRESSEDMULTITEXSUBIMAGE1DEXTPROC)SDL_GL_GetProcAddress("glCompressedMultiTexSubImage1DEXT"))
+			 && (glCompressedMultiTexSubImage2DEXT = (PFNGLCOMPRESSEDMULTITEXSUBIMAGE2DEXTPROC)SDL_GL_GetProcAddress("glCompressedMultiTexSubImage2DEXT"))
+			 && (glCompressedMultiTexSubImage3DEXT = (PFNGLCOMPRESSEDMULTITEXSUBIMAGE3DEXTPROC)SDL_GL_GetProcAddress("glCompressedMultiTexSubImage3DEXT"))
+			 && (glCompressedTextureImage1DEXT = (PFNGLCOMPRESSEDTEXTUREIMAGE1DEXTPROC)SDL_GL_GetProcAddress("glCompressedTextureImage1DEXT"))
+			 && (glCompressedTextureImage2DEXT = (PFNGLCOMPRESSEDTEXTUREIMAGE2DEXTPROC)SDL_GL_GetProcAddress("glCompressedTextureImage2DEXT"))
+			 && (glCompressedTextureImage3DEXT = (PFNGLCOMPRESSEDTEXTUREIMAGE3DEXTPROC)SDL_GL_GetProcAddress("glCompressedTextureImage3DEXT"))
+			 && (glCompressedTextureSubImage1DEXT = (PFNGLCOMPRESSEDTEXTURESUBIMAGE1DEXTPROC)SDL_GL_GetProcAddress("glCompressedTextureSubImage1DEXT"))
+			 && (glCompressedTextureSubImage2DEXT = (PFNGLCOMPRESSEDTEXTURESUBIMAGE2DEXTPROC)SDL_GL_GetProcAddress("glCompressedTextureSubImage2DEXT"))
+			 && (glCompressedTextureSubImage3DEXT = (PFNGLCOMPRESSEDTEXTURESUBIMAGE3DEXTPROC)SDL_GL_GetProcAddress("glCompressedTextureSubImage3DEXT"))
+			 && (glCopyMultiTexImage1DEXT = (PFNGLCOPYMULTITEXIMAGE1DEXTPROC)SDL_GL_GetProcAddress("glCopyMultiTexImage1DEXT"))
+			 && (glCopyMultiTexImage2DEXT = (PFNGLCOPYMULTITEXIMAGE2DEXTPROC)SDL_GL_GetProcAddress("glCopyMultiTexImage2DEXT"))
+			 && (glCopyMultiTexSubImage1DEXT = (PFNGLCOPYMULTITEXSUBIMAGE1DEXTPROC)SDL_GL_GetProcAddress("glCopyMultiTexSubImage1DEXT"))
+			 && (glCopyMultiTexSubImage2DEXT = (PFNGLCOPYMULTITEXSUBIMAGE2DEXTPROC)SDL_GL_GetProcAddress("glCopyMultiTexSubImage2DEXT"))
+			 && (glCopyMultiTexSubImage3DEXT = (PFNGLCOPYMULTITEXSUBIMAGE3DEXTPROC)SDL_GL_GetProcAddress("glCopyMultiTexSubImage3DEXT"))
+			 && (glCopyTextureImage1DEXT = (PFNGLCOPYTEXTUREIMAGE1DEXTPROC)SDL_GL_GetProcAddress("glCopyTextureImage1DEXT"))
+			 && (glCopyTextureImage2DEXT = (PFNGLCOPYTEXTUREIMAGE2DEXTPROC)SDL_GL_GetProcAddress("glCopyTextureImage2DEXT"))
+			 && (glCopyTextureSubImage1DEXT = (PFNGLCOPYTEXTURESUBIMAGE1DEXTPROC)SDL_GL_GetProcAddress("glCopyTextureSubImage1DEXT"))
+			 && (glCopyTextureSubImage2DEXT = (PFNGLCOPYTEXTURESUBIMAGE2DEXTPROC)SDL_GL_GetProcAddress("glCopyTextureSubImage2DEXT"))
+			 && (glCopyTextureSubImage3DEXT = (PFNGLCOPYTEXTURESUBIMAGE3DEXTPROC)SDL_GL_GetProcAddress("glCopyTextureSubImage3DEXT"))
+			 && (glDisableClientStateIndexedEXT = (PFNGLDISABLECLIENTSTATEINDEXEDEXTPROC)SDL_GL_GetProcAddress("glDisableClientStateIndexedEXT"))
+			 && (glEnableClientStateIndexedEXT = (PFNGLENABLECLIENTSTATEINDEXEDEXTPROC)SDL_GL_GetProcAddress("glEnableClientStateIndexedEXT"))
+			 && (glFramebufferDrawBufferEXT = (PFNGLFRAMEBUFFERDRAWBUFFEREXTPROC)SDL_GL_GetProcAddress("glFramebufferDrawBufferEXT"))
+			 && (glFramebufferDrawBuffersEXT = (PFNGLFRAMEBUFFERDRAWBUFFERSEXTPROC)SDL_GL_GetProcAddress("glFramebufferDrawBuffersEXT"))
+			 && (glFramebufferReadBufferEXT = (PFNGLFRAMEBUFFERREADBUFFEREXTPROC)SDL_GL_GetProcAddress("glFramebufferReadBufferEXT"))
+			 && (glGenerateMultiTexMipmapEXT = (PFNGLGENERATEMULTITEXMIPMAPEXTPROC)SDL_GL_GetProcAddress("glGenerateMultiTexMipmapEXT"))
+			 && (glGenerateTextureMipmapEXT = (PFNGLGENERATETEXTUREMIPMAPEXTPROC)SDL_GL_GetProcAddress("glGenerateTextureMipmapEXT"))
+			 && (glGetCompressedMultiTexImageEXT = (PFNGLGETCOMPRESSEDMULTITEXIMAGEEXTPROC)SDL_GL_GetProcAddress("glGetCompressedMultiTexImageEXT"))
+			 && (glGetCompressedTextureImageEXT = (PFNGLGETCOMPRESSEDTEXTUREIMAGEEXTPROC)SDL_GL_GetProcAddress("glGetCompressedTextureImageEXT"))
+			 && (glGetDoubleIndexedvEXT = (PFNGLGETDOUBLEINDEXEDVEXTPROC)SDL_GL_GetProcAddress("glGetDoubleIndexedvEXT"))
+			 && (glGetFloatIndexedvEXT = (PFNGLGETFLOATINDEXEDVEXTPROC)SDL_GL_GetProcAddress("glGetFloatIndexedvEXT"))
+			 && (glGetFramebufferParameterivEXT = (PFNGLGETFRAMEBUFFERPARAMETERIVEXTPROC)SDL_GL_GetProcAddress("glGetFramebufferParameterivEXT"))
+			 && (glGetMultiTexEnvfvEXT = (PFNGLGETMULTITEXENVFVEXTPROC)SDL_GL_GetProcAddress("glGetMultiTexEnvfvEXT"))
+			 && (glGetMultiTexEnvivEXT = (PFNGLGETMULTITEXENVIVEXTPROC)SDL_GL_GetProcAddress("glGetMultiTexEnvivEXT"))
+			 && (glGetMultiTexGendvEXT = (PFNGLGETMULTITEXGENDVEXTPROC)SDL_GL_GetProcAddress("glGetMultiTexGendvEXT"))
+			 && (glGetMultiTexGenfvEXT = (PFNGLGETMULTITEXGENFVEXTPROC)SDL_GL_GetProcAddress("glGetMultiTexGenfvEXT"))
+			 && (glGetMultiTexGenivEXT = (PFNGLGETMULTITEXGENIVEXTPROC)SDL_GL_GetProcAddress("glGetMultiTexGenivEXT"))
+			 && (glGetMultiTexImageEXT = (PFNGLGETMULTITEXIMAGEEXTPROC)SDL_GL_GetProcAddress("glGetMultiTexImageEXT"))
+			 && (glGetMultiTexLevelParameterfvEXT = (PFNGLGETMULTITEXLEVELPARAMETERFVEXTPROC)SDL_GL_GetProcAddress("glGetMultiTexLevelParameterfvEXT"))
+			 && (glGetMultiTexLevelParameterivEXT = (PFNGLGETMULTITEXLEVELPARAMETERIVEXTPROC)SDL_GL_GetProcAddress("glGetMultiTexLevelParameterivEXT"))
+			 && (glGetMultiTexParameterfvEXT = (PFNGLGETMULTITEXPARAMETERFVEXTPROC)SDL_GL_GetProcAddress("glGetMultiTexParameterfvEXT"))
+			 && (glGetMultiTexParameterIivEXT = (PFNGLGETMULTITEXPARAMETERIIVEXTPROC)SDL_GL_GetProcAddress("glGetMultiTexParameterIivEXT"))
+			 && (glGetMultiTexParameterIuivEXT = (PFNGLGETMULTITEXPARAMETERIUIVEXTPROC)SDL_GL_GetProcAddress("glGetMultiTexParameterIuivEXT"))
+			 && (glGetMultiTexParameterivEXT = (PFNGLGETMULTITEXPARAMETERIVEXTPROC)SDL_GL_GetProcAddress("glGetMultiTexParameterivEXT"))
+			 && (glGetNamedBufferParameterivEXT = (PFNGLGETNAMEDBUFFERPARAMETERIVEXTPROC)SDL_GL_GetProcAddress("glGetNamedBufferParameterivEXT"))
+			 && (glGetNamedBufferPointervEXT = (PFNGLGETNAMEDBUFFERPOINTERVEXTPROC)SDL_GL_GetProcAddress("glGetNamedBufferPointervEXT"))
+			 && (glGetNamedBufferSubDataEXT = (PFNGLGETNAMEDBUFFERSUBDATAEXTPROC)SDL_GL_GetProcAddress("glGetNamedBufferSubDataEXT"))
+			 && (glGetNamedFramebufferAttachmentParameterivEXT = (PFNGLGETNAMEDFRAMEBUFFERATTACHMENTPARAMETERIVEXTPROC)SDL_GL_GetProcAddress("glGetNamedFramebufferAttachmentParameterivEXT"))
+			 && (glGetNamedProgramivEXT = (PFNGLGETNAMEDPROGRAMIVEXTPROC)SDL_GL_GetProcAddress("glGetNamedProgramivEXT"))
+			 && (glGetNamedProgramLocalParameterdvEXT = (PFNGLGETNAMEDPROGRAMLOCALPARAMETERDVEXTPROC)SDL_GL_GetProcAddress("glGetNamedProgramLocalParameterdvEXT"))
+			 && (glGetNamedProgramLocalParameterfvEXT = (PFNGLGETNAMEDPROGRAMLOCALPARAMETERFVEXTPROC)SDL_GL_GetProcAddress("glGetNamedProgramLocalParameterfvEXT"))
+			 && (glGetNamedProgramLocalParameterIivEXT = (PFNGLGETNAMEDPROGRAMLOCALPARAMETERIIVEXTPROC)SDL_GL_GetProcAddress("glGetNamedProgramLocalParameterIivEXT"))
+			 && (glGetNamedProgramLocalParameterIuivEXT = (PFNGLGETNAMEDPROGRAMLOCALPARAMETERIUIVEXTPROC)SDL_GL_GetProcAddress("glGetNamedProgramLocalParameterIuivEXT"))
+			 && (glGetNamedProgramStringEXT = (PFNGLGETNAMEDPROGRAMSTRINGEXTPROC)SDL_GL_GetProcAddress("glGetNamedProgramStringEXT"))
+			 && (glGetNamedRenderbufferParameterivEXT = (PFNGLGETNAMEDRENDERBUFFERPARAMETERIVEXTPROC)SDL_GL_GetProcAddress("glGetNamedRenderbufferParameterivEXT"))
+			 && (glGetPointerIndexedvEXT = (PFNGLGETPOINTERINDEXEDVEXTPROC)SDL_GL_GetProcAddress("glGetPointerIndexedvEXT"))
+			 && (glGetTextureImageEXT = (PFNGLGETTEXTUREIMAGEEXTPROC)SDL_GL_GetProcAddress("glGetTextureImageEXT"))
+			 && (glGetTextureLevelParameterfvEXT = (PFNGLGETTEXTURELEVELPARAMETERFVEXTPROC)SDL_GL_GetProcAddress("glGetTextureLevelParameterfvEXT"))
+			 && (glGetTextureLevelParameterivEXT = (PFNGLGETTEXTURELEVELPARAMETERIVEXTPROC)SDL_GL_GetProcAddress("glGetTextureLevelParameterivEXT"))
+			 && (glGetTextureParameterfvEXT = (PFNGLGETTEXTUREPARAMETERFVEXTPROC)SDL_GL_GetProcAddress("glGetTextureParameterfvEXT"))
+			 && (glGetTextureParameterIivEXT = (PFNGLGETTEXTUREPARAMETERIIVEXTPROC)SDL_GL_GetProcAddress("glGetTextureParameterIivEXT"))
+			 && (glGetTextureParameterIuivEXT = (PFNGLGETTEXTUREPARAMETERIUIVEXTPROC)SDL_GL_GetProcAddress("glGetTextureParameterIuivEXT"))
+			 && (glGetTextureParameterivEXT = (PFNGLGETTEXTUREPARAMETERIVEXTPROC)SDL_GL_GetProcAddress("glGetTextureParameterivEXT"))
+			 && (glMapNamedBufferEXT = (PFNGLMAPNAMEDBUFFEREXTPROC)SDL_GL_GetProcAddress("glMapNamedBufferEXT"))
+			 && (glMatrixFrustumEXT = (PFNGLMATRIXFRUSTUMEXTPROC)SDL_GL_GetProcAddress("glMatrixFrustumEXT"))
+			 && (glMatrixLoaddEXT = (PFNGLMATRIXLOADDEXTPROC)SDL_GL_GetProcAddress("glMatrixLoaddEXT"))
+			 && (glMatrixLoadfEXT = (PFNGLMATRIXLOADFEXTPROC)SDL_GL_GetProcAddress("glMatrixLoadfEXT"))
+			 && (glMatrixLoadIdentityEXT = (PFNGLMATRIXLOADIDENTITYEXTPROC)SDL_GL_GetProcAddress("glMatrixLoadIdentityEXT"))
+			 && (glMatrixLoadTransposedEXT = (PFNGLMATRIXLOADTRANSPOSEDEXTPROC)SDL_GL_GetProcAddress("glMatrixLoadTransposedEXT"))
+			 && (glMatrixLoadTransposefEXT = (PFNGLMATRIXLOADTRANSPOSEFEXTPROC)SDL_GL_GetProcAddress("glMatrixLoadTransposefEXT"))
+			 && (glMatrixMultdEXT = (PFNGLMATRIXMULTDEXTPROC)SDL_GL_GetProcAddress("glMatrixMultdEXT"))
+			 && (glMatrixMultfEXT = (PFNGLMATRIXMULTFEXTPROC)SDL_GL_GetProcAddress("glMatrixMultfEXT"))
+			 && (glMatrixMultTransposedEXT = (PFNGLMATRIXMULTTRANSPOSEDEXTPROC)SDL_GL_GetProcAddress("glMatrixMultTransposedEXT"))
+			 && (glMatrixMultTransposefEXT = (PFNGLMATRIXMULTTRANSPOSEFEXTPROC)SDL_GL_GetProcAddress("glMatrixMultTransposefEXT"))
+			 && (glMatrixOrthoEXT = (PFNGLMATRIXORTHOEXTPROC)SDL_GL_GetProcAddress("glMatrixOrthoEXT"))
+			 && (glMatrixPopEXT = (PFNGLMATRIXPOPEXTPROC)SDL_GL_GetProcAddress("glMatrixPopEXT"))
+			 && (glMatrixPushEXT = (PFNGLMATRIXPUSHEXTPROC)SDL_GL_GetProcAddress("glMatrixPushEXT"))
+			 && (glMatrixRotatedEXT = (PFNGLMATRIXROTATEDEXTPROC)SDL_GL_GetProcAddress("glMatrixRotatedEXT"))
+			 && (glMatrixRotatefEXT = (PFNGLMATRIXROTATEFEXTPROC)SDL_GL_GetProcAddress("glMatrixRotatefEXT"))
+			 && (glMatrixScaledEXT = (PFNGLMATRIXSCALEDEXTPROC)SDL_GL_GetProcAddress("glMatrixScaledEXT"))
+			 && (glMatrixScalefEXT = (PFNGLMATRIXSCALEFEXTPROC)SDL_GL_GetProcAddress("glMatrixScalefEXT"))
+			 && (glMatrixTranslatedEXT = (PFNGLMATRIXTRANSLATEDEXTPROC)SDL_GL_GetProcAddress("glMatrixTranslatedEXT"))
+			 && (glMatrixTranslatefEXT = (PFNGLMATRIXTRANSLATEFEXTPROC)SDL_GL_GetProcAddress("glMatrixTranslatefEXT"))
+			 && (glMultiTexBufferEXT = (PFNGLMULTITEXBUFFEREXTPROC)SDL_GL_GetProcAddress("glMultiTexBufferEXT"))
+			 && (glMultiTexCoordPointerEXT = (PFNGLMULTITEXCOORDPOINTEREXTPROC)SDL_GL_GetProcAddress("glMultiTexCoordPointerEXT"))
+			 && (glMultiTexEnvfEXT = (PFNGLMULTITEXENVFEXTPROC)SDL_GL_GetProcAddress("glMultiTexEnvfEXT"))
+			 && (glMultiTexEnvfvEXT = (PFNGLMULTITEXENVFVEXTPROC)SDL_GL_GetProcAddress("glMultiTexEnvfvEXT"))
+			 && (glMultiTexEnviEXT = (PFNGLMULTITEXENVIEXTPROC)SDL_GL_GetProcAddress("glMultiTexEnviEXT"))
+			 && (glMultiTexEnvivEXT = (PFNGLMULTITEXENVIVEXTPROC)SDL_GL_GetProcAddress("glMultiTexEnvivEXT"))
+			 && (glMultiTexGendEXT = (PFNGLMULTITEXGENDEXTPROC)SDL_GL_GetProcAddress("glMultiTexGendEXT"))
+			 && (glMultiTexGendvEXT = (PFNGLMULTITEXGENDVEXTPROC)SDL_GL_GetProcAddress("glMultiTexGendvEXT"))
+			 && (glMultiTexGenfEXT = (PFNGLMULTITEXGENFEXTPROC)SDL_GL_GetProcAddress("glMultiTexGenfEXT"))
+			 && (glMultiTexGenfvEXT = (PFNGLMULTITEXGENFVEXTPROC)SDL_GL_GetProcAddress("glMultiTexGenfvEXT"))
+			 && (glMultiTexGeniEXT = (PFNGLMULTITEXGENIEXTPROC)SDL_GL_GetProcAddress("glMultiTexGeniEXT"))
+			 && (glMultiTexGenivEXT = (PFNGLMULTITEXGENIVEXTPROC)SDL_GL_GetProcAddress("glMultiTexGenivEXT"))
+			 && (glMultiTexImage1DEXT = (PFNGLMULTITEXIMAGE1DEXTPROC)SDL_GL_GetProcAddress("glMultiTexImage1DEXT"))
+			 && (glMultiTexImage2DEXT = (PFNGLMULTITEXIMAGE2DEXTPROC)SDL_GL_GetProcAddress("glMultiTexImage2DEXT"))
+			 && (glMultiTexImage3DEXT = (PFNGLMULTITEXIMAGE3DEXTPROC)SDL_GL_GetProcAddress("glMultiTexImage3DEXT"))
+			 && (glMultiTexParameterfEXT = (PFNGLMULTITEXPARAMETERFEXTPROC)SDL_GL_GetProcAddress("glMultiTexParameterfEXT"))
+			 && (glMultiTexParameterfvEXT = (PFNGLMULTITEXPARAMETERFVEXTPROC)SDL_GL_GetProcAddress("glMultiTexParameterfvEXT"))
+			 && (glMultiTexParameteriEXT = (PFNGLMULTITEXPARAMETERIEXTPROC)SDL_GL_GetProcAddress("glMultiTexParameteriEXT"))
+			 && (glMultiTexParameterIivEXT = (PFNGLMULTITEXPARAMETERIIVEXTPROC)SDL_GL_GetProcAddress("glMultiTexParameterIivEXT"))
+			 && (glMultiTexParameterIuivEXT = (PFNGLMULTITEXPARAMETERIUIVEXTPROC)SDL_GL_GetProcAddress("glMultiTexParameterIuivEXT"))
+			 && (glMultiTexParameterivEXT = (PFNGLMULTITEXPARAMETERIVEXTPROC)SDL_GL_GetProcAddress("glMultiTexParameterivEXT"))
+			 && (glMultiTexRenderbufferEXT = (PFNGLMULTITEXRENDERBUFFEREXTPROC)SDL_GL_GetProcAddress("glMultiTexRenderbufferEXT"))
+			 && (glMultiTexSubImage1DEXT = (PFNGLMULTITEXSUBIMAGE1DEXTPROC)SDL_GL_GetProcAddress("glMultiTexSubImage1DEXT"))
+			 && (glMultiTexSubImage2DEXT = (PFNGLMULTITEXSUBIMAGE2DEXTPROC)SDL_GL_GetProcAddress("glMultiTexSubImage2DEXT"))
+			 && (glMultiTexSubImage3DEXT = (PFNGLMULTITEXSUBIMAGE3DEXTPROC)SDL_GL_GetProcAddress("glMultiTexSubImage3DEXT"))
+			 && (glNamedBufferDataEXT = (PFNGLNAMEDBUFFERDATAEXTPROC)SDL_GL_GetProcAddress("glNamedBufferDataEXT"))
+			 && (glNamedBufferSubDataEXT = (PFNGLNAMEDBUFFERSUBDATAEXTPROC)SDL_GL_GetProcAddress("glNamedBufferSubDataEXT"))
+			 && (glNamedFramebufferRenderbufferEXT = (PFNGLNAMEDFRAMEBUFFERRENDERBUFFEREXTPROC)SDL_GL_GetProcAddress("glNamedFramebufferRenderbufferEXT"))
+			 && (glNamedFramebufferTexture1DEXT = (PFNGLNAMEDFRAMEBUFFERTEXTURE1DEXTPROC)SDL_GL_GetProcAddress("glNamedFramebufferTexture1DEXT"))
+			 && (glNamedFramebufferTexture2DEXT = (PFNGLNAMEDFRAMEBUFFERTEXTURE2DEXTPROC)SDL_GL_GetProcAddress("glNamedFramebufferTexture2DEXT"))
+			 && (glNamedFramebufferTexture3DEXT = (PFNGLNAMEDFRAMEBUFFERTEXTURE3DEXTPROC)SDL_GL_GetProcAddress("glNamedFramebufferTexture3DEXT"))
+			 && (glNamedFramebufferTextureEXT = (PFNGLNAMEDFRAMEBUFFERTEXTUREEXTPROC)SDL_GL_GetProcAddress("glNamedFramebufferTextureEXT"))
+			 && (glNamedFramebufferTextureFaceEXT = (PFNGLNAMEDFRAMEBUFFERTEXTUREFACEEXTPROC)SDL_GL_GetProcAddress("glNamedFramebufferTextureFaceEXT"))
+			 && (glNamedFramebufferTextureLayerEXT = (PFNGLNAMEDFRAMEBUFFERTEXTURELAYEREXTPROC)SDL_GL_GetProcAddress("glNamedFramebufferTextureLayerEXT"))
+			 && (glNamedProgramLocalParameter4dEXT = (PFNGLNAMEDPROGRAMLOCALPARAMETER4DEXTPROC)SDL_GL_GetProcAddress("glNamedProgramLocalParameter4dEXT"))
+			 && (glNamedProgramLocalParameter4dvEXT = (PFNGLNAMEDPROGRAMLOCALPARAMETER4DVEXTPROC)SDL_GL_GetProcAddress("glNamedProgramLocalParameter4dvEXT"))
+			 && (glNamedProgramLocalParameter4fEXT = (PFNGLNAMEDPROGRAMLOCALPARAMETER4FEXTPROC)SDL_GL_GetProcAddress("glNamedProgramLocalParameter4fEXT"))
+			 && (glNamedProgramLocalParameter4fvEXT = (PFNGLNAMEDPROGRAMLOCALPARAMETER4FVEXTPROC)SDL_GL_GetProcAddress("glNamedProgramLocalParameter4fvEXT"))
+			 && (glNamedProgramLocalParameterI4iEXT = (PFNGLNAMEDPROGRAMLOCALPARAMETERI4IEXTPROC)SDL_GL_GetProcAddress("glNamedProgramLocalParameterI4iEXT"))
+			 && (glNamedProgramLocalParameterI4ivEXT = (PFNGLNAMEDPROGRAMLOCALPARAMETERI4IVEXTPROC)SDL_GL_GetProcAddress("glNamedProgramLocalParameterI4ivEXT"))
+			 && (glNamedProgramLocalParameterI4uiEXT = (PFNGLNAMEDPROGRAMLOCALPARAMETERI4UIEXTPROC)SDL_GL_GetProcAddress("glNamedProgramLocalParameterI4uiEXT"))
+			 && (glNamedProgramLocalParameterI4uivEXT = (PFNGLNAMEDPROGRAMLOCALPARAMETERI4UIVEXTPROC)SDL_GL_GetProcAddress("glNamedProgramLocalParameterI4uivEXT"))
+			 && (glNamedProgramLocalParameters4fvEXT = (PFNGLNAMEDPROGRAMLOCALPARAMETERS4FVEXTPROC)SDL_GL_GetProcAddress("glNamedProgramLocalParameters4fvEXT"))
+			 && (glNamedProgramLocalParametersI4ivEXT = (PFNGLNAMEDPROGRAMLOCALPARAMETERSI4IVEXTPROC)SDL_GL_GetProcAddress("glNamedProgramLocalParametersI4ivEXT"))
+			 && (glNamedProgramLocalParametersI4uivEXT = (PFNGLNAMEDPROGRAMLOCALPARAMETERSI4UIVEXTPROC)SDL_GL_GetProcAddress("glNamedProgramLocalParametersI4uivEXT"))
+			 && (glNamedProgramStringEXT = (PFNGLNAMEDPROGRAMSTRINGEXTPROC)SDL_GL_GetProcAddress("glNamedProgramStringEXT"))
+			 && (glNamedRenderbufferStorageEXT = (PFNGLNAMEDRENDERBUFFERSTORAGEEXTPROC)SDL_GL_GetProcAddress("glNamedRenderbufferStorageEXT"))
+			 && (glNamedRenderbufferStorageMultisampleCoverageEXT = (PFNGLNAMEDRENDERBUFFERSTORAGEMULTISAMPLECOVERAGEEXTPROC)SDL_GL_GetProcAddress("glNamedRenderbufferStorageMultisampleCoverageEXT"))
+			 && (glNamedRenderbufferStorageMultisampleEXT = (PFNGLNAMEDRENDERBUFFERSTORAGEMULTISAMPLEEXTPROC)SDL_GL_GetProcAddress("glNamedRenderbufferStorageMultisampleEXT"))
+			 && (glProgramUniform1fEXT = (PFNGLPROGRAMUNIFORM1FEXTPROC)SDL_GL_GetProcAddress("glProgramUniform1fEXT"))
+			 && (glProgramUniform1fvEXT = (PFNGLPROGRAMUNIFORM1FVEXTPROC)SDL_GL_GetProcAddress("glProgramUniform1fvEXT"))
+			 && (glProgramUniform1iEXT = (PFNGLPROGRAMUNIFORM1IEXTPROC)SDL_GL_GetProcAddress("glProgramUniform1iEXT"))
+			 && (glProgramUniform1ivEXT = (PFNGLPROGRAMUNIFORM1IVEXTPROC)SDL_GL_GetProcAddress("glProgramUniform1ivEXT"))
+			 && (glProgramUniform1uiEXT = (PFNGLPROGRAMUNIFORM1UIEXTPROC)SDL_GL_GetProcAddress("glProgramUniform1uiEXT"))
+			 && (glProgramUniform1uivEXT = (PFNGLPROGRAMUNIFORM1UIVEXTPROC)SDL_GL_GetProcAddress("glProgramUniform1uivEXT"))
+			 && (glProgramUniform2fEXT = (PFNGLPROGRAMUNIFORM2FEXTPROC)SDL_GL_GetProcAddress("glProgramUniform2fEXT"))
+			 && (glProgramUniform2fvEXT = (PFNGLPROGRAMUNIFORM2FVEXTPROC)SDL_GL_GetProcAddress("glProgramUniform2fvEXT"))
+			 && (glProgramUniform2iEXT = (PFNGLPROGRAMUNIFORM2IEXTPROC)SDL_GL_GetProcAddress("glProgramUniform2iEXT"))
+			 && (glProgramUniform2ivEXT = (PFNGLPROGRAMUNIFORM2IVEXTPROC)SDL_GL_GetProcAddress("glProgramUniform2ivEXT"))
+			 && (glProgramUniform2uiEXT = (PFNGLPROGRAMUNIFORM2UIEXTPROC)SDL_GL_GetProcAddress("glProgramUniform2uiEXT"))
+			 && (glProgramUniform2uivEXT = (PFNGLPROGRAMUNIFORM2UIVEXTPROC)SDL_GL_GetProcAddress("glProgramUniform2uivEXT"))
+			 && (glProgramUniform3fEXT = (PFNGLPROGRAMUNIFORM3FEXTPROC)SDL_GL_GetProcAddress("glProgramUniform3fEXT"))
+			 && (glProgramUniform3fvEXT = (PFNGLPROGRAMUNIFORM3FVEXTPROC)SDL_GL_GetProcAddress("glProgramUniform3fvEXT"))
+			 && (glProgramUniform3iEXT = (PFNGLPROGRAMUNIFORM3IEXTPROC)SDL_GL_GetProcAddress("glProgramUniform3iEXT"))
+			 && (glProgramUniform3ivEXT = (PFNGLPROGRAMUNIFORM3IVEXTPROC)SDL_GL_GetProcAddress("glProgramUniform3ivEXT"))
+			 && (glProgramUniform3uiEXT = (PFNGLPROGRAMUNIFORM3UIEXTPROC)SDL_GL_GetProcAddress("glProgramUniform3uiEXT"))
+			 && (glProgramUniform3uivEXT = (PFNGLPROGRAMUNIFORM3UIVEXTPROC)SDL_GL_GetProcAddress("glProgramUniform3uivEXT"))
+			 && (glProgramUniform4fEXT = (PFNGLPROGRAMUNIFORM4FEXTPROC)SDL_GL_GetProcAddress("glProgramUniform4fEXT"))
+			 && (glProgramUniform4fvEXT = (PFNGLPROGRAMUNIFORM4FVEXTPROC)SDL_GL_GetProcAddress("glProgramUniform4fvEXT"))
+			 && (glProgramUniform4iEXT = (PFNGLPROGRAMUNIFORM4IEXTPROC)SDL_GL_GetProcAddress("glProgramUniform4iEXT"))
+			 && (glProgramUniform4ivEXT = (PFNGLPROGRAMUNIFORM4IVEXTPROC)SDL_GL_GetProcAddress("glProgramUniform4ivEXT"))
+			 && (glProgramUniform4uiEXT = (PFNGLPROGRAMUNIFORM4UIEXTPROC)SDL_GL_GetProcAddress("glProgramUniform4uiEXT"))
+			 && (glProgramUniform4uivEXT = (PFNGLPROGRAMUNIFORM4UIVEXTPROC)SDL_GL_GetProcAddress("glProgramUniform4uivEXT"))
+			 && (glProgramUniformMatrix2fvEXT = (PFNGLPROGRAMUNIFORMMATRIX2FVEXTPROC)SDL_GL_GetProcAddress("glProgramUniformMatrix2fvEXT"))
+			 && (glProgramUniformMatrix2x3fvEXT = (PFNGLPROGRAMUNIFORMMATRIX2X3FVEXTPROC)SDL_GL_GetProcAddress("glProgramUniformMatrix2x3fvEXT"))
+			 && (glProgramUniformMatrix2x4fvEXT = (PFNGLPROGRAMUNIFORMMATRIX2X4FVEXTPROC)SDL_GL_GetProcAddress("glProgramUniformMatrix2x4fvEXT"))
+			 && (glProgramUniformMatrix3fvEXT = (PFNGLPROGRAMUNIFORMMATRIX3FVEXTPROC)SDL_GL_GetProcAddress("glProgramUniformMatrix3fvEXT"))
+			 && (glProgramUniformMatrix3x2fvEXT = (PFNGLPROGRAMUNIFORMMATRIX3X2FVEXTPROC)SDL_GL_GetProcAddress("glProgramUniformMatrix3x2fvEXT"))
+			 && (glProgramUniformMatrix3x4fvEXT = (PFNGLPROGRAMUNIFORMMATRIX3X4FVEXTPROC)SDL_GL_GetProcAddress("glProgramUniformMatrix3x4fvEXT"))
+			 && (glProgramUniformMatrix4fvEXT = (PFNGLPROGRAMUNIFORMMATRIX4FVEXTPROC)SDL_GL_GetProcAddress("glProgramUniformMatrix4fvEXT"))
+			 && (glProgramUniformMatrix4x2fvEXT = (PFNGLPROGRAMUNIFORMMATRIX4X2FVEXTPROC)SDL_GL_GetProcAddress("glProgramUniformMatrix4x2fvEXT"))
+			 && (glProgramUniformMatrix4x3fvEXT = (PFNGLPROGRAMUNIFORMMATRIX4X3FVEXTPROC)SDL_GL_GetProcAddress("glProgramUniformMatrix4x3fvEXT"))
+			 && (glPushClientAttribDefaultEXT = (PFNGLPUSHCLIENTATTRIBDEFAULTEXTPROC)SDL_GL_GetProcAddress("glPushClientAttribDefaultEXT"))
+			 && (glTextureBufferEXT = (PFNGLTEXTUREBUFFEREXTPROC)SDL_GL_GetProcAddress("glTextureBufferEXT"))
+			 && (glTextureImage1DEXT = (PFNGLTEXTUREIMAGE1DEXTPROC)SDL_GL_GetProcAddress("glTextureImage1DEXT"))
+			 && (glTextureImage2DEXT = (PFNGLTEXTUREIMAGE2DEXTPROC)SDL_GL_GetProcAddress("glTextureImage2DEXT"))
+			 && (glTextureImage3DEXT = (PFNGLTEXTUREIMAGE3DEXTPROC)SDL_GL_GetProcAddress("glTextureImage3DEXT"))
+			 && (glTextureParameterfEXT = (PFNGLTEXTUREPARAMETERFEXTPROC)SDL_GL_GetProcAddress("glTextureParameterfEXT"))
+			 && (glTextureParameterfvEXT = (PFNGLTEXTUREPARAMETERFVEXTPROC)SDL_GL_GetProcAddress("glTextureParameterfvEXT"))
+			 && (glTextureParameteriEXT = (PFNGLTEXTUREPARAMETERIEXTPROC)SDL_GL_GetProcAddress("glTextureParameteriEXT"))
+			 && (glTextureParameterIivEXT = (PFNGLTEXTUREPARAMETERIIVEXTPROC)SDL_GL_GetProcAddress("glTextureParameterIivEXT"))
+			 && (glTextureParameterIuivEXT = (PFNGLTEXTUREPARAMETERIUIVEXTPROC)SDL_GL_GetProcAddress("glTextureParameterIuivEXT"))
+			 && (glTextureParameterivEXT = (PFNGLTEXTUREPARAMETERIVEXTPROC)SDL_GL_GetProcAddress("glTextureParameterivEXT"))
+			 && (glTextureRenderbufferEXT = (PFNGLTEXTURERENDERBUFFEREXTPROC)SDL_GL_GetProcAddress("glTextureRenderbufferEXT"))
+			 && (glTextureSubImage1DEXT = (PFNGLTEXTURESUBIMAGE1DEXTPROC)SDL_GL_GetProcAddress("glTextureSubImage1DEXT"))
+			 && (glTextureSubImage2DEXT = (PFNGLTEXTURESUBIMAGE2DEXTPROC)SDL_GL_GetProcAddress("glTextureSubImage2DEXT"))
+			 && (glTextureSubImage3DEXT = (PFNGLTEXTURESUBIMAGE3DEXTPROC)SDL_GL_GetProcAddress("glTextureSubImage3DEXT"))
+			 && (glUnmapNamedBufferEXT = (PFNGLUNMAPNAMEDBUFFEREXTPROC)SDL_GL_GetProcAddress("glUnmapNamedBufferEXT"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_direct_state_access fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_direct_state_access fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_direct_state_access() {
+		return loaded;
+	}
+	void GL_EXT_direct_state_access_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_direct_state_access_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_direct_state_access_NAMESPACE
+
+//  ...for GL_EXT_draw_buffers2:
+namespace GL_EXT_draw_buffers2_NAMESPACE {
+PFNGLCOLORMASKINDEXEDEXTPROC glColorMaskIndexedEXT = NULL;
+PFNGLDISABLEINDEXEDEXTPROC glDisableIndexedEXT = NULL;
+PFNGLENABLEINDEXEDEXTPROC glEnableIndexedEXT = NULL;
+PFNGLGETBOOLEANINDEXEDVEXTPROC glGetBooleanIndexedvEXT = NULL;
+PFNGLGETINTEGERINDEXEDVEXTPROC glGetIntegerIndexedvEXT = NULL;
+PFNGLISENABLEDINDEXEDEXTPROC glIsEnabledIndexedEXT = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glColorMaskIndexedEXT = (PFNGLCOLORMASKINDEXEDEXTPROC)SDL_GL_GetProcAddress("glColorMaskIndexedEXT"))
+			 && (glDisableIndexedEXT = (PFNGLDISABLEINDEXEDEXTPROC)SDL_GL_GetProcAddress("glDisableIndexedEXT"))
+			 && (glEnableIndexedEXT = (PFNGLENABLEINDEXEDEXTPROC)SDL_GL_GetProcAddress("glEnableIndexedEXT"))
+			 && (glGetBooleanIndexedvEXT = (PFNGLGETBOOLEANINDEXEDVEXTPROC)SDL_GL_GetProcAddress("glGetBooleanIndexedvEXT"))
+			 && (glGetIntegerIndexedvEXT = (PFNGLGETINTEGERINDEXEDVEXTPROC)SDL_GL_GetProcAddress("glGetIntegerIndexedvEXT"))
+			 && (glIsEnabledIndexedEXT = (PFNGLISENABLEDINDEXEDEXTPROC)SDL_GL_GetProcAddress("glIsEnabledIndexedEXT"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_draw_buffers2 fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_draw_buffers2 fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_draw_buffers2() {
+		return loaded;
+	}
+	void GL_EXT_draw_buffers2_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_draw_buffers2_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_draw_buffers2_NAMESPACE
+
+//  ...for GL_EXT_draw_instanced:
+namespace GL_EXT_draw_instanced_NAMESPACE {
+PFNGLDRAWARRAYSINSTANCEDEXTPROC glDrawArraysInstancedEXT = NULL;
+PFNGLDRAWELEMENTSINSTANCEDEXTPROC glDrawElementsInstancedEXT = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glDrawArraysInstancedEXT = (PFNGLDRAWARRAYSINSTANCEDEXTPROC)SDL_GL_GetProcAddress("glDrawArraysInstancedEXT"))
+			 && (glDrawElementsInstancedEXT = (PFNGLDRAWELEMENTSINSTANCEDEXTPROC)SDL_GL_GetProcAddress("glDrawElementsInstancedEXT"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_draw_instanced fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_draw_instanced fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_draw_instanced() {
+		return loaded;
+	}
+	void GL_EXT_draw_instanced_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_draw_instanced_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_draw_instanced_NAMESPACE
+
 //  ...for GL_EXT_draw_range_elements:
 namespace GL_EXT_draw_range_elements_NAMESPACE {
 PFNGLDRAWRANGEELEMENTSEXTPROC glDrawRangeElementsEXT = NULL;
@@ -4024,6 +5557,92 @@ PFNGLFOGCOORDPOINTEREXTPROC glFogCoordPointerEXT = NULL;
 	}
 } //namespace GL_EXT_fog_coord_NAMESPACE
 
+//  ...for GL_EXT_framebuffer_blit:
+namespace GL_EXT_framebuffer_blit_NAMESPACE {
+PFNGLBLITFRAMEBUFFEREXTPROC glBlitFramebufferEXT = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glBlitFramebufferEXT = (PFNGLBLITFRAMEBUFFEREXTPROC)SDL_GL_GetProcAddress("glBlitFramebufferEXT"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_framebuffer_blit fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_framebuffer_blit fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_framebuffer_blit() {
+		return loaded;
+	}
+	void GL_EXT_framebuffer_blit_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_framebuffer_blit_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_framebuffer_blit_NAMESPACE
+
+//  ...for GL_EXT_framebuffer_multisample:
+namespace GL_EXT_framebuffer_multisample_NAMESPACE {
+PFNGLRENDERBUFFERSTORAGEMULTISAMPLEEXTPROC glRenderbufferStorageMultisampleEXT = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glRenderbufferStorageMultisampleEXT = (PFNGLRENDERBUFFERSTORAGEMULTISAMPLEEXTPROC)SDL_GL_GetProcAddress("glRenderbufferStorageMultisampleEXT"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_framebuffer_multisample fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_framebuffer_multisample fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_framebuffer_multisample() {
+		return loaded;
+	}
+	void GL_EXT_framebuffer_multisample_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_framebuffer_multisample_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_framebuffer_multisample_NAMESPACE
+
 //  ...for GL_EXT_framebuffer_object:
 namespace GL_EXT_framebuffer_object_NAMESPACE {
 PFNGLBINDFRAMEBUFFEREXTPROC glBindFramebufferEXT = NULL;
@@ -4098,6 +5717,198 @@ PFNGLRENDERBUFFERSTORAGEEXTPROC glRenderbufferStorageEXT = NULL;
 		}
 	}
 } //namespace GL_EXT_framebuffer_object_NAMESPACE
+
+//  ...for GL_EXT_framebuffer_s:
+namespace GL_EXT_framebuffer_s_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_framebuffer_s fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_framebuffer_s fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_framebuffer_s() {
+		return loaded;
+	}
+	void GL_EXT_framebuffer_s_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_framebuffer_s_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_framebuffer_s_NAMESPACE
+
+//  ...for GL_EXT_geometry_shader4:
+namespace GL_EXT_geometry_shader4_NAMESPACE {
+PFNGLPROGRAMPARAMETERIEXTPROC glProgramParameteriEXT = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glProgramParameteriEXT = (PFNGLPROGRAMPARAMETERIEXTPROC)SDL_GL_GetProcAddress("glProgramParameteriEXT"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_geometry_shader4 fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_geometry_shader4 fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_geometry_shader4() {
+		return loaded;
+	}
+	void GL_EXT_geometry_shader4_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_geometry_shader4_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_geometry_shader4_NAMESPACE
+
+//  ...for GL_EXT_gpu_program_parameters:
+namespace GL_EXT_gpu_program_parameters_NAMESPACE {
+PFNGLPROGRAMENVPARAMETERS4FVEXTPROC glProgramEnvParameters4fvEXT = NULL;
+PFNGLPROGRAMLOCALPARAMETERS4FVEXTPROC glProgramLocalParameters4fvEXT = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glProgramEnvParameters4fvEXT = (PFNGLPROGRAMENVPARAMETERS4FVEXTPROC)SDL_GL_GetProcAddress("glProgramEnvParameters4fvEXT"))
+			 && (glProgramLocalParameters4fvEXT = (PFNGLPROGRAMLOCALPARAMETERS4FVEXTPROC)SDL_GL_GetProcAddress("glProgramLocalParameters4fvEXT"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_gpu_program_parameters fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_gpu_program_parameters fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_gpu_program_parameters() {
+		return loaded;
+	}
+	void GL_EXT_gpu_program_parameters_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_gpu_program_parameters_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_gpu_program_parameters_NAMESPACE
+
+//  ...for GL_EXT_gpu_shader4:
+namespace GL_EXT_gpu_shader4_NAMESPACE {
+PFNGLBINDFRAGDATALOCATIONEXTPROC glBindFragDataLocationEXT = NULL;
+PFNGLGETFRAGDATALOCATIONEXTPROC glGetFragDataLocationEXT = NULL;
+PFNGLGETUNIFORMUIVEXTPROC glGetUniformuivEXT = NULL;
+PFNGLUNIFORM1UIEXTPROC glUniform1uiEXT = NULL;
+PFNGLUNIFORM1UIVEXTPROC glUniform1uivEXT = NULL;
+PFNGLUNIFORM2UIEXTPROC glUniform2uiEXT = NULL;
+PFNGLUNIFORM2UIVEXTPROC glUniform2uivEXT = NULL;
+PFNGLUNIFORM3UIEXTPROC glUniform3uiEXT = NULL;
+PFNGLUNIFORM3UIVEXTPROC glUniform3uivEXT = NULL;
+PFNGLUNIFORM4UIEXTPROC glUniform4uiEXT = NULL;
+PFNGLUNIFORM4UIVEXTPROC glUniform4uivEXT = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glBindFragDataLocationEXT = (PFNGLBINDFRAGDATALOCATIONEXTPROC)SDL_GL_GetProcAddress("glBindFragDataLocationEXT"))
+			 && (glGetFragDataLocationEXT = (PFNGLGETFRAGDATALOCATIONEXTPROC)SDL_GL_GetProcAddress("glGetFragDataLocationEXT"))
+			 && (glGetUniformuivEXT = (PFNGLGETUNIFORMUIVEXTPROC)SDL_GL_GetProcAddress("glGetUniformuivEXT"))
+			 && (glUniform1uiEXT = (PFNGLUNIFORM1UIEXTPROC)SDL_GL_GetProcAddress("glUniform1uiEXT"))
+			 && (glUniform1uivEXT = (PFNGLUNIFORM1UIVEXTPROC)SDL_GL_GetProcAddress("glUniform1uivEXT"))
+			 && (glUniform2uiEXT = (PFNGLUNIFORM2UIEXTPROC)SDL_GL_GetProcAddress("glUniform2uiEXT"))
+			 && (glUniform2uivEXT = (PFNGLUNIFORM2UIVEXTPROC)SDL_GL_GetProcAddress("glUniform2uivEXT"))
+			 && (glUniform3uiEXT = (PFNGLUNIFORM3UIEXTPROC)SDL_GL_GetProcAddress("glUniform3uiEXT"))
+			 && (glUniform3uivEXT = (PFNGLUNIFORM3UIVEXTPROC)SDL_GL_GetProcAddress("glUniform3uivEXT"))
+			 && (glUniform4uiEXT = (PFNGLUNIFORM4UIEXTPROC)SDL_GL_GetProcAddress("glUniform4uiEXT"))
+			 && (glUniform4uivEXT = (PFNGLUNIFORM4UIVEXTPROC)SDL_GL_GetProcAddress("glUniform4uivEXT"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_gpu_shader4 fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_gpu_shader4 fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_gpu_shader4() {
+		return loaded;
+	}
+	void GL_EXT_gpu_shader4_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_gpu_shader4_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_gpu_shader4_NAMESPACE
 
 //  ...for GL_EXT_histogram:
 namespace GL_EXT_histogram_NAMESPACE {
@@ -4506,6 +6317,88 @@ PFNGLSAMPLEPATTERNEXTPROC glSamplePatternEXT = NULL;
 	}
 } //namespace GL_EXT_multisample_NAMESPACE
 
+//  ...for GL_EXT_packed_depth_stencil:
+namespace GL_EXT_packed_depth_stencil_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_packed_depth_stencil fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_packed_depth_stencil fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_packed_depth_stencil() {
+		return loaded;
+	}
+	void GL_EXT_packed_depth_stencil_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_packed_depth_stencil_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_packed_depth_stencil_NAMESPACE
+
+//  ...for GL_EXT_packed_float:
+namespace GL_EXT_packed_float_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_packed_float fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_packed_float fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_packed_float() {
+		return loaded;
+	}
+	void GL_EXT_packed_float_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_packed_float_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_packed_float_NAMESPACE
+
 //  ...for GL_EXT_packed_pixels:
 namespace GL_EXT_packed_pixels_NAMESPACE {
 	namespace {
@@ -4815,6 +6708,49 @@ PFNGLPOLYGONOFFSETEXTPROC glPolygonOffsetEXT = NULL;
 	}
 } //namespace GL_EXT_polygon_offset_NAMESPACE
 
+//  ...for GL_EXT_provoking_vertex:
+namespace GL_EXT_provoking_vertex_NAMESPACE {
+PFNGLPROVOKINGVERTEXEXTPROC glProvokingVertexEXT = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glProvokingVertexEXT = (PFNGLPROVOKINGVERTEXEXTPROC)SDL_GL_GetProcAddress("glProvokingVertexEXT"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_provoking_vertex fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_provoking_vertex fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_provoking_vertex() {
+		return loaded;
+	}
+	void GL_EXT_provoking_vertex_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_provoking_vertex_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_provoking_vertex_NAMESPACE
+
 //  ...for GL_EXT_rescale_normal:
 namespace GL_EXT_rescale_normal_NAMESPACE {
 	namespace {
@@ -5054,6 +6990,49 @@ namespace GL_EXT_shared_texture_palette_NAMESPACE {
 	}
 } //namespace GL_EXT_shared_texture_palette_NAMESPACE
 
+//  ...for GL_EXT_stencil_clear_tag:
+namespace GL_EXT_stencil_clear_tag_NAMESPACE {
+PFNGLSTENCILCLEARTAGEXTPROC glStencilClearTagEXT = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glStencilClearTagEXT = (PFNGLSTENCILCLEARTAGEXTPROC)SDL_GL_GetProcAddress("glStencilClearTagEXT"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_stencil_clear_tag fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_stencil_clear_tag fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_stencil_clear_tag() {
+		return loaded;
+	}
+	void GL_EXT_stencil_clear_tag_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_stencil_clear_tag_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_stencil_clear_tag_NAMESPACE
+
 //  ...for GL_EXT_stencil_two_side:
 namespace GL_EXT_stencil_two_side_NAMESPACE {
 PFNGLACTIVESTENCILFACEEXTPROC glActiveStencilFaceEXT = NULL;
@@ -5268,6 +7247,172 @@ PFNGLTEXSUBIMAGE3DEXTPROC glTexSubImage3DEXT = NULL;
 		}
 	}
 } //namespace GL_EXT_texture3_NAMESPACE
+
+//  ...for GL_EXT_texture_array:
+namespace GL_EXT_texture_array_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_texture_array fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_texture_array fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_texture_array() {
+		return loaded;
+	}
+	void GL_EXT_texture_array_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_texture_array_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_texture_array_NAMESPACE
+
+//  ...for GL_EXT_texture_buffer_object:
+namespace GL_EXT_texture_buffer_object_NAMESPACE {
+PFNGLTEXBUFFEREXTPROC glTexBufferEXT = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glTexBufferEXT = (PFNGLTEXBUFFEREXTPROC)SDL_GL_GetProcAddress("glTexBufferEXT"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_texture_buffer_object fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_texture_buffer_object fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_texture_buffer_object() {
+		return loaded;
+	}
+	void GL_EXT_texture_buffer_object_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_texture_buffer_object_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_texture_buffer_object_NAMESPACE
+
+//  ...for GL_EXT_texture_compression_latc:
+namespace GL_EXT_texture_compression_latc_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_texture_compression_latc fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_texture_compression_latc fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_texture_compression_latc() {
+		return loaded;
+	}
+	void GL_EXT_texture_compression_latc_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_texture_compression_latc_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_texture_compression_latc_NAMESPACE
+
+//  ...for GL_EXT_texture_compression_rgtc:
+namespace GL_EXT_texture_compression_rgtc_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_texture_compression_rgtc fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_texture_compression_rgtc fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_texture_compression_rgtc() {
+		return loaded;
+	}
+	void GL_EXT_texture_compression_rgtc_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_texture_compression_rgtc_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_texture_compression_rgtc_NAMESPACE
 
 //  ...for GL_EXT_texture_compression_s3tc:
 namespace GL_EXT_texture_compression_s3tc_NAMESPACE {
@@ -5515,6 +7660,59 @@ namespace GL_EXT_texture_filter_anisotropic_NAMESPACE {
 	}
 } //namespace GL_EXT_texture_filter_anisotropic_NAMESPACE
 
+//  ...for GL_EXT_texture_integer:
+namespace GL_EXT_texture_integer_NAMESPACE {
+PFNGLCLEARCOLORIIEXTPROC glClearColorIiEXT = NULL;
+PFNGLCLEARCOLORIUIEXTPROC glClearColorIuiEXT = NULL;
+PFNGLGETTEXPARAMETERIIVEXTPROC glGetTexParameterIivEXT = NULL;
+PFNGLGETTEXPARAMETERIUIVEXTPROC glGetTexParameterIuivEXT = NULL;
+PFNGLTEXPARAMETERIIVEXTPROC glTexParameterIivEXT = NULL;
+PFNGLTEXPARAMETERIUIVEXTPROC glTexParameterIuivEXT = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glClearColorIiEXT = (PFNGLCLEARCOLORIIEXTPROC)SDL_GL_GetProcAddress("glClearColorIiEXT"))
+			 && (glClearColorIuiEXT = (PFNGLCLEARCOLORIUIEXTPROC)SDL_GL_GetProcAddress("glClearColorIuiEXT"))
+			 && (glGetTexParameterIivEXT = (PFNGLGETTEXPARAMETERIIVEXTPROC)SDL_GL_GetProcAddress("glGetTexParameterIivEXT"))
+			 && (glGetTexParameterIuivEXT = (PFNGLGETTEXPARAMETERIUIVEXTPROC)SDL_GL_GetProcAddress("glGetTexParameterIuivEXT"))
+			 && (glTexParameterIivEXT = (PFNGLTEXPARAMETERIIVEXTPROC)SDL_GL_GetProcAddress("glTexParameterIivEXT"))
+			 && (glTexParameterIuivEXT = (PFNGLTEXPARAMETERIUIVEXTPROC)SDL_GL_GetProcAddress("glTexParameterIuivEXT"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_texture_integer fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_texture_integer fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_texture_integer() {
+		return loaded;
+	}
+	void GL_EXT_texture_integer_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_texture_integer_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_texture_integer_NAMESPACE
+
 //  ...for GL_EXT_texture_lod_bias:
 namespace GL_EXT_texture_lod_bias_NAMESPACE {
 	namespace {
@@ -5693,6 +7891,229 @@ PFNGLTEXTURENORMALEXTPROC glTextureNormalEXT = NULL;
 	}
 } //namespace GL_EXT_texture_perturb_normal_NAMESPACE
 
+//  ...for GL_EXT_texture_s:
+namespace GL_EXT_texture_s_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_texture_s fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_texture_s fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_texture_s() {
+		return loaded;
+	}
+	void GL_EXT_texture_s_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_texture_s_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_texture_s_NAMESPACE
+
+//  ...for GL_EXT_texture_shared_exponent:
+namespace GL_EXT_texture_shared_exponent_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_texture_shared_exponent fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_texture_shared_exponent fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_texture_shared_exponent() {
+		return loaded;
+	}
+	void GL_EXT_texture_shared_exponent_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_texture_shared_exponent_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_texture_shared_exponent_NAMESPACE
+
+//  ...for GL_EXT_texture_swizzle:
+namespace GL_EXT_texture_swizzle_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_texture_swizzle fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_texture_swizzle fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_texture_swizzle() {
+		return loaded;
+	}
+	void GL_EXT_texture_swizzle_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_texture_swizzle_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_texture_swizzle_NAMESPACE
+
+//  ...for GL_EXT_timer_query:
+namespace GL_EXT_timer_query_NAMESPACE {
+PFNGLGETQUERYOBJECTI64VEXTPROC glGetQueryObjecti64vEXT = NULL;
+PFNGLGETQUERYOBJECTUI64VEXTPROC glGetQueryObjectui64vEXT = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glGetQueryObjecti64vEXT = (PFNGLGETQUERYOBJECTI64VEXTPROC)SDL_GL_GetProcAddress("glGetQueryObjecti64vEXT"))
+			 && (glGetQueryObjectui64vEXT = (PFNGLGETQUERYOBJECTUI64VEXTPROC)SDL_GL_GetProcAddress("glGetQueryObjectui64vEXT"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_timer_query fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_timer_query fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_timer_query() {
+		return loaded;
+	}
+	void GL_EXT_timer_query_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_timer_query_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_timer_query_NAMESPACE
+
+//  ...for GL_EXT_transform_feedback:
+namespace GL_EXT_transform_feedback_NAMESPACE {
+PFNGLBEGINTRANSFORMFEEDBACKEXTPROC glBeginTransformFeedbackEXT = NULL;
+PFNGLBINDBUFFERBASEEXTPROC glBindBufferBaseEXT = NULL;
+PFNGLBINDBUFFEROFFSETEXTPROC glBindBufferOffsetEXT = NULL;
+PFNGLBINDBUFFERRANGEEXTPROC glBindBufferRangeEXT = NULL;
+PFNGLENDTRANSFORMFEEDBACKEXTPROC glEndTransformFeedbackEXT = NULL;
+PFNGLGETTRANSFORMFEEDBACKVARYINGEXTPROC glGetTransformFeedbackVaryingEXT = NULL;
+PFNGLTRANSFORMFEEDBACKVARYINGSEXTPROC glTransformFeedbackVaryingsEXT = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glBeginTransformFeedbackEXT = (PFNGLBEGINTRANSFORMFEEDBACKEXTPROC)SDL_GL_GetProcAddress("glBeginTransformFeedbackEXT"))
+			 && (glBindBufferBaseEXT = (PFNGLBINDBUFFERBASEEXTPROC)SDL_GL_GetProcAddress("glBindBufferBaseEXT"))
+			 && (glBindBufferOffsetEXT = (PFNGLBINDBUFFEROFFSETEXTPROC)SDL_GL_GetProcAddress("glBindBufferOffsetEXT"))
+			 && (glBindBufferRangeEXT = (PFNGLBINDBUFFERRANGEEXTPROC)SDL_GL_GetProcAddress("glBindBufferRangeEXT"))
+			 && (glEndTransformFeedbackEXT = (PFNGLENDTRANSFORMFEEDBACKEXTPROC)SDL_GL_GetProcAddress("glEndTransformFeedbackEXT"))
+			 && (glGetTransformFeedbackVaryingEXT = (PFNGLGETTRANSFORMFEEDBACKVARYINGEXTPROC)SDL_GL_GetProcAddress("glGetTransformFeedbackVaryingEXT"))
+			 && (glTransformFeedbackVaryingsEXT = (PFNGLTRANSFORMFEEDBACKVARYINGSEXTPROC)SDL_GL_GetProcAddress("glTransformFeedbackVaryingsEXT"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_transform_feedback fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_transform_feedback fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_transform_feedback() {
+		return loaded;
+	}
+	void GL_EXT_transform_feedback_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_transform_feedback_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_transform_feedback_NAMESPACE
+
 //  ...for GL_EXT_vertex_array:
 namespace GL_EXT_vertex_array_NAMESPACE {
 PFNGLARRAYELEMENTEXTPROC glArrayElementEXT = NULL;
@@ -5751,6 +8172,47 @@ PFNGLVERTEXPOINTEREXTPROC glVertexPointerEXT = NULL;
 		}
 	}
 } //namespace GL_EXT_vertex_array_NAMESPACE
+
+//  ...for GL_EXT_vertex_array_bgra:
+namespace GL_EXT_vertex_array_bgra_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_EXT_vertex_array_bgra fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_EXT_vertex_array_bgra fails." << endl;
+			}
+		}
+	}
+	bool have_EXT_vertex_array_bgra() {
+		return loaded;
+	}
+	void GL_EXT_vertex_array_bgra_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_EXT_vertex_array_bgra_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_EXT_vertex_array_bgra_NAMESPACE
 
 //  ...for GL_EXT_vertex_shader:
 namespace GL_EXT_vertex_shader_NAMESPACE {
@@ -5923,6 +8385,49 @@ PFNGLVERTEXWEIGHTPOINTEREXTPROC glVertexWeightPointerEXT = NULL;
 		}
 	}
 } //namespace GL_EXT_vertex_weighting_NAMESPACE
+
+//  ...for GL_GREMEDY_frame_terminator:
+namespace GL_GREMEDY_frame_terminator_NAMESPACE {
+PFNGLFRAMETERMINATORGREMEDYPROC glFrameTerminatorGREMEDY = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glFrameTerminatorGREMEDY = (PFNGLFRAMETERMINATORGREMEDYPROC)SDL_GL_GetProcAddress("glFrameTerminatorGREMEDY"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_GREMEDY_frame_terminator fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_GREMEDY_frame_terminator fails." << endl;
+			}
+		}
+	}
+	bool have_GREMEDY_frame_terminator() {
+		return loaded;
+	}
+	void GL_GREMEDY_frame_terminator_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_GREMEDY_frame_terminator_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_GREMEDY_frame_terminator_NAMESPACE
 
 //  ...for GL_GREMEDY_string_marker:
 namespace GL_GREMEDY_string_marker_NAMESPACE {
@@ -6624,6 +9129,47 @@ namespace GL_INTEL_texture_scissor_NAMESPACE {
 	}
 } //namespace GL_INTEL_texture_scissor_NAMESPACE
 
+//  ...for GL_MESAX_texture_stack:
+namespace GL_MESAX_texture_stack_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_MESAX_texture_stack fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_MESAX_texture_stack fails." << endl;
+			}
+		}
+	}
+	bool have_MESAX_texture_stack() {
+		return loaded;
+	}
+	void GL_MESAX_texture_stack_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_MESAX_texture_stack_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_MESAX_texture_stack_NAMESPACE
+
 //  ...for GL_MESA_pack_invert:
 namespace GL_MESA_pack_invert_NAMESPACE {
 	namespace {
@@ -6879,6 +9425,51 @@ namespace GL_NV_blend_square_NAMESPACE {
 	}
 } //namespace GL_NV_blend_square_NAMESPACE
 
+//  ...for GL_NV_conditional_render:
+namespace GL_NV_conditional_render_NAMESPACE {
+PFNGLBEGINCONDITIONALRENDERNVPROC glBeginConditionalRenderNV = NULL;
+PFNGLENDCONDITIONALRENDERNVPROC glEndConditionalRenderNV = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glBeginConditionalRenderNV = (PFNGLBEGINCONDITIONALRENDERNVPROC)SDL_GL_GetProcAddress("glBeginConditionalRenderNV"))
+			 && (glEndConditionalRenderNV = (PFNGLENDCONDITIONALRENDERNVPROC)SDL_GL_GetProcAddress("glEndConditionalRenderNV"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_NV_conditional_render fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_NV_conditional_render fails." << endl;
+			}
+		}
+	}
+	bool have_NV_conditional_render() {
+		return loaded;
+	}
+	void GL_NV_conditional_render_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_NV_conditional_render_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_NV_conditional_render_NAMESPACE
+
 //  ...for GL_NV_copy_depth_to_color:
 namespace GL_NV_copy_depth_to_color_NAMESPACE {
 	namespace {
@@ -6919,6 +9510,53 @@ namespace GL_NV_copy_depth_to_color_NAMESPACE {
 		}
 	}
 } //namespace GL_NV_copy_depth_to_color_NAMESPACE
+
+//  ...for GL_NV_depth_buffer_float:
+namespace GL_NV_depth_buffer_float_NAMESPACE {
+PFNGLCLEARDEPTHDNVPROC glClearDepthdNV = NULL;
+PFNGLDEPTHBOUNDSDNVPROC glDepthBoundsdNV = NULL;
+PFNGLDEPTHRANGEDNVPROC glDepthRangedNV = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glClearDepthdNV = (PFNGLCLEARDEPTHDNVPROC)SDL_GL_GetProcAddress("glClearDepthdNV"))
+			 && (glDepthBoundsdNV = (PFNGLDEPTHBOUNDSDNVPROC)SDL_GL_GetProcAddress("glDepthBoundsdNV"))
+			 && (glDepthRangedNV = (PFNGLDEPTHRANGEDNVPROC)SDL_GL_GetProcAddress("glDepthRangedNV"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_NV_depth_buffer_float fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_NV_depth_buffer_float fails." << endl;
+			}
+		}
+	}
+	bool have_NV_depth_buffer_float() {
+		return loaded;
+	}
+	void GL_NV_depth_buffer_float_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_NV_depth_buffer_float_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_NV_depth_buffer_float_NAMESPACE
 
 //  ...for GL_NV_depth_clamp:
 namespace GL_NV_depth_clamp_NAMESPACE {
@@ -7019,6 +9657,53 @@ PFNGLMAPPARAMETERIVNVPROC glMapParameterivNV = NULL;
 		}
 	}
 } //namespace GL_NV_evaluators_NAMESPACE
+
+//  ...for GL_NV_explicit_multisample:
+namespace GL_NV_explicit_multisample_NAMESPACE {
+PFNGLGETMULTISAMPLEFVNVPROC glGetMultisamplefvNV = NULL;
+PFNGLSAMPLEMASKINDEXEDNVPROC glSampleMaskIndexedNV = NULL;
+PFNGLTEXRENDERBUFFERNVPROC glTexRenderbufferNV = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glGetMultisamplefvNV = (PFNGLGETMULTISAMPLEFVNVPROC)SDL_GL_GetProcAddress("glGetMultisamplefvNV"))
+			 && (glSampleMaskIndexedNV = (PFNGLSAMPLEMASKINDEXEDNVPROC)SDL_GL_GetProcAddress("glSampleMaskIndexedNV"))
+			 && (glTexRenderbufferNV = (PFNGLTEXRENDERBUFFERNVPROC)SDL_GL_GetProcAddress("glTexRenderbufferNV"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_NV_explicit_multisample fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_NV_explicit_multisample fails." << endl;
+			}
+		}
+	}
+	bool have_NV_explicit_multisample() {
+		return loaded;
+	}
+	void GL_NV_explicit_multisample_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_NV_explicit_multisample_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_NV_explicit_multisample_NAMESPACE
 
 //  ...for GL_NV_fence:
 namespace GL_NV_fence_NAMESPACE {
@@ -7251,6 +9936,47 @@ namespace GL_NV_fragment_program2_NAMESPACE {
 	}
 } //namespace GL_NV_fragment_program2_NAMESPACE
 
+//  ...for GL_NV_fragment_program4:
+namespace GL_NV_fragment_program4_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_NV_fragment_program4 fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_NV_fragment_program4 fails." << endl;
+			}
+		}
+	}
+	bool have_NV_fragment_program4() {
+		return loaded;
+	}
+	void GL_NV_fragment_program4_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_NV_fragment_program4_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_NV_fragment_program4_NAMESPACE
+
 //  ...for GL_NV_fragment_program_option:
 namespace GL_NV_fragment_program_option_NAMESPACE {
 	namespace {
@@ -7291,6 +10017,212 @@ namespace GL_NV_fragment_program_option_NAMESPACE {
 		}
 	}
 } //namespace GL_NV_fragment_program_option_NAMESPACE
+
+//  ...for GL_NV_framebuffer_multisample_coverage:
+namespace GL_NV_framebuffer_multisample_coverage_NAMESPACE {
+PFNGLRENDERBUFFERSTORAGEMULTISAMPLECOVERAGENVPROC glRenderbufferStorageMultisampleCoverageNV = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glRenderbufferStorageMultisampleCoverageNV = (PFNGLRENDERBUFFERSTORAGEMULTISAMPLECOVERAGENVPROC)SDL_GL_GetProcAddress("glRenderbufferStorageMultisampleCoverageNV"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_NV_framebuffer_multisample_coverage fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_NV_framebuffer_multisample_coverage fails." << endl;
+			}
+		}
+	}
+	bool have_NV_framebuffer_multisample_coverage() {
+		return loaded;
+	}
+	void GL_NV_framebuffer_multisample_coverage_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_NV_framebuffer_multisample_coverage_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_NV_framebuffer_multisample_coverage_NAMESPACE
+
+//  ...for GL_NV_geometry_program4:
+namespace GL_NV_geometry_program4_NAMESPACE {
+PFNGLFRAMEBUFFERTEXTUREEXTPROC glFramebufferTextureEXT = NULL;
+PFNGLFRAMEBUFFERTEXTUREFACEEXTPROC glFramebufferTextureFaceEXT = NULL;
+PFNGLFRAMEBUFFERTEXTURELAYEREXTPROC glFramebufferTextureLayerEXT = NULL;
+PFNGLPROGRAMVERTEXLIMITNVPROC glProgramVertexLimitNV = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glFramebufferTextureEXT = (PFNGLFRAMEBUFFERTEXTUREEXTPROC)SDL_GL_GetProcAddress("glFramebufferTextureEXT"))
+			 && (glFramebufferTextureFaceEXT = (PFNGLFRAMEBUFFERTEXTUREFACEEXTPROC)SDL_GL_GetProcAddress("glFramebufferTextureFaceEXT"))
+			 && (glFramebufferTextureLayerEXT = (PFNGLFRAMEBUFFERTEXTURELAYEREXTPROC)SDL_GL_GetProcAddress("glFramebufferTextureLayerEXT"))
+			 && (glProgramVertexLimitNV = (PFNGLPROGRAMVERTEXLIMITNVPROC)SDL_GL_GetProcAddress("glProgramVertexLimitNV"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_NV_geometry_program4 fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_NV_geometry_program4 fails." << endl;
+			}
+		}
+	}
+	bool have_NV_geometry_program4() {
+		return loaded;
+	}
+	void GL_NV_geometry_program4_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_NV_geometry_program4_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_NV_geometry_program4_NAMESPACE
+
+//  ...for GL_NV_geometry_shader4:
+namespace GL_NV_geometry_shader4_NAMESPACE {
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_NV_geometry_shader4 fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_NV_geometry_shader4 fails." << endl;
+			}
+		}
+	}
+	bool have_NV_geometry_shader4() {
+		return loaded;
+	}
+	void GL_NV_geometry_shader4_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_NV_geometry_shader4_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_NV_geometry_shader4_NAMESPACE
+
+//  ...for GL_NV_gpu_program4:
+namespace GL_NV_gpu_program4_NAMESPACE {
+PFNGLGETPROGRAMENVPARAMETERIIVNVPROC glGetProgramEnvParameterIivNV = NULL;
+PFNGLGETPROGRAMENVPARAMETERIUIVNVPROC glGetProgramEnvParameterIuivNV = NULL;
+PFNGLGETPROGRAMLOCALPARAMETERIIVNVPROC glGetProgramLocalParameterIivNV = NULL;
+PFNGLGETPROGRAMLOCALPARAMETERIUIVNVPROC glGetProgramLocalParameterIuivNV = NULL;
+PFNGLPROGRAMENVPARAMETERI4INVPROC glProgramEnvParameterI4iNV = NULL;
+PFNGLPROGRAMENVPARAMETERI4IVNVPROC glProgramEnvParameterI4ivNV = NULL;
+PFNGLPROGRAMENVPARAMETERI4UINVPROC glProgramEnvParameterI4uiNV = NULL;
+PFNGLPROGRAMENVPARAMETERI4UIVNVPROC glProgramEnvParameterI4uivNV = NULL;
+PFNGLPROGRAMENVPARAMETERSI4IVNVPROC glProgramEnvParametersI4ivNV = NULL;
+PFNGLPROGRAMENVPARAMETERSI4UIVNVPROC glProgramEnvParametersI4uivNV = NULL;
+PFNGLPROGRAMLOCALPARAMETERI4INVPROC glProgramLocalParameterI4iNV = NULL;
+PFNGLPROGRAMLOCALPARAMETERI4IVNVPROC glProgramLocalParameterI4ivNV = NULL;
+PFNGLPROGRAMLOCALPARAMETERI4UINVPROC glProgramLocalParameterI4uiNV = NULL;
+PFNGLPROGRAMLOCALPARAMETERI4UIVNVPROC glProgramLocalParameterI4uivNV = NULL;
+PFNGLPROGRAMLOCALPARAMETERSI4IVNVPROC glProgramLocalParametersI4ivNV = NULL;
+PFNGLPROGRAMLOCALPARAMETERSI4UIVNVPROC glProgramLocalParametersI4uivNV = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glGetProgramEnvParameterIivNV = (PFNGLGETPROGRAMENVPARAMETERIIVNVPROC)SDL_GL_GetProcAddress("glGetProgramEnvParameterIivNV"))
+			 && (glGetProgramEnvParameterIuivNV = (PFNGLGETPROGRAMENVPARAMETERIUIVNVPROC)SDL_GL_GetProcAddress("glGetProgramEnvParameterIuivNV"))
+			 && (glGetProgramLocalParameterIivNV = (PFNGLGETPROGRAMLOCALPARAMETERIIVNVPROC)SDL_GL_GetProcAddress("glGetProgramLocalParameterIivNV"))
+			 && (glGetProgramLocalParameterIuivNV = (PFNGLGETPROGRAMLOCALPARAMETERIUIVNVPROC)SDL_GL_GetProcAddress("glGetProgramLocalParameterIuivNV"))
+			 && (glProgramEnvParameterI4iNV = (PFNGLPROGRAMENVPARAMETERI4INVPROC)SDL_GL_GetProcAddress("glProgramEnvParameterI4iNV"))
+			 && (glProgramEnvParameterI4ivNV = (PFNGLPROGRAMENVPARAMETERI4IVNVPROC)SDL_GL_GetProcAddress("glProgramEnvParameterI4ivNV"))
+			 && (glProgramEnvParameterI4uiNV = (PFNGLPROGRAMENVPARAMETERI4UINVPROC)SDL_GL_GetProcAddress("glProgramEnvParameterI4uiNV"))
+			 && (glProgramEnvParameterI4uivNV = (PFNGLPROGRAMENVPARAMETERI4UIVNVPROC)SDL_GL_GetProcAddress("glProgramEnvParameterI4uivNV"))
+			 && (glProgramEnvParametersI4ivNV = (PFNGLPROGRAMENVPARAMETERSI4IVNVPROC)SDL_GL_GetProcAddress("glProgramEnvParametersI4ivNV"))
+			 && (glProgramEnvParametersI4uivNV = (PFNGLPROGRAMENVPARAMETERSI4UIVNVPROC)SDL_GL_GetProcAddress("glProgramEnvParametersI4uivNV"))
+			 && (glProgramLocalParameterI4iNV = (PFNGLPROGRAMLOCALPARAMETERI4INVPROC)SDL_GL_GetProcAddress("glProgramLocalParameterI4iNV"))
+			 && (glProgramLocalParameterI4ivNV = (PFNGLPROGRAMLOCALPARAMETERI4IVNVPROC)SDL_GL_GetProcAddress("glProgramLocalParameterI4ivNV"))
+			 && (glProgramLocalParameterI4uiNV = (PFNGLPROGRAMLOCALPARAMETERI4UINVPROC)SDL_GL_GetProcAddress("glProgramLocalParameterI4uiNV"))
+			 && (glProgramLocalParameterI4uivNV = (PFNGLPROGRAMLOCALPARAMETERI4UIVNVPROC)SDL_GL_GetProcAddress("glProgramLocalParameterI4uivNV"))
+			 && (glProgramLocalParametersI4ivNV = (PFNGLPROGRAMLOCALPARAMETERSI4IVNVPROC)SDL_GL_GetProcAddress("glProgramLocalParametersI4ivNV"))
+			 && (glProgramLocalParametersI4uivNV = (PFNGLPROGRAMLOCALPARAMETERSI4UIVNVPROC)SDL_GL_GetProcAddress("glProgramLocalParametersI4uivNV"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_NV_gpu_program4 fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_NV_gpu_program4 fails." << endl;
+			}
+		}
+	}
+	bool have_NV_gpu_program4() {
+		return loaded;
+	}
+	void GL_NV_gpu_program4_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_NV_gpu_program4_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_NV_gpu_program4_NAMESPACE
 
 //  ...for GL_NV_half_float:
 namespace GL_NV_half_float_NAMESPACE {
@@ -7603,6 +10535,53 @@ namespace GL_NV_packed_depth_stencil_NAMESPACE {
 	}
 } //namespace GL_NV_packed_depth_stencil_NAMESPACE
 
+//  ...for GL_NV_parameter_buffer_object:
+namespace GL_NV_parameter_buffer_object_NAMESPACE {
+PFNGLPROGRAMBUFFERPARAMETERSFVNVPROC glProgramBufferParametersfvNV = NULL;
+PFNGLPROGRAMBUFFERPARAMETERSIIVNVPROC glProgramBufferParametersIivNV = NULL;
+PFNGLPROGRAMBUFFERPARAMETERSIUIVNVPROC glProgramBufferParametersIuivNV = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glProgramBufferParametersfvNV = (PFNGLPROGRAMBUFFERPARAMETERSFVNVPROC)SDL_GL_GetProcAddress("glProgramBufferParametersfvNV"))
+			 && (glProgramBufferParametersIivNV = (PFNGLPROGRAMBUFFERPARAMETERSIIVNVPROC)SDL_GL_GetProcAddress("glProgramBufferParametersIivNV"))
+			 && (glProgramBufferParametersIuivNV = (PFNGLPROGRAMBUFFERPARAMETERSIUIVNVPROC)SDL_GL_GetProcAddress("glProgramBufferParametersIuivNV"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_NV_parameter_buffer_object fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_NV_parameter_buffer_object fails." << endl;
+			}
+		}
+	}
+	bool have_NV_parameter_buffer_object() {
+		return loaded;
+	}
+	void GL_NV_parameter_buffer_object_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_NV_parameter_buffer_object_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_NV_parameter_buffer_object_NAMESPACE
+
 //  ...for GL_NV_pixel_data_range:
 namespace GL_NV_pixel_data_range_NAMESPACE {
 PFNGLFLUSHPIXELDATARANGENVPROC glFlushPixelDataRangeNV = NULL;
@@ -7692,6 +10671,59 @@ PFNGLPOINTPARAMETERIVNVPROC glPointParameterivNV = NULL;
 		}
 	}
 } //namespace GL_NV_point_sprite_NAMESPACE
+
+//  ...for GL_NV_present_video:
+namespace GL_NV_present_video_NAMESPACE {
+PFNGLGETVIDEOI64VNVPROC glGetVideoi64vNV = NULL;
+PFNGLGETVIDEOIVNVPROC glGetVideoivNV = NULL;
+PFNGLGETVIDEOUI64VNVPROC glGetVideoui64vNV = NULL;
+PFNGLGETVIDEOUIVNVPROC glGetVideouivNV = NULL;
+PFNGLPRESENTFRAMEDUALFILLNVPROC glPresentFrameDualFillNV = NULL;
+PFNGLPRESENTFRAMEKEYEDNVPROC glPresentFrameKeyedNV = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glGetVideoi64vNV = (PFNGLGETVIDEOI64VNVPROC)SDL_GL_GetProcAddress("glGetVideoi64vNV"))
+			 && (glGetVideoivNV = (PFNGLGETVIDEOIVNVPROC)SDL_GL_GetProcAddress("glGetVideoivNV"))
+			 && (glGetVideoui64vNV = (PFNGLGETVIDEOUI64VNVPROC)SDL_GL_GetProcAddress("glGetVideoui64vNV"))
+			 && (glGetVideouivNV = (PFNGLGETVIDEOUIVNVPROC)SDL_GL_GetProcAddress("glGetVideouivNV"))
+			 && (glPresentFrameDualFillNV = (PFNGLPRESENTFRAMEDUALFILLNVPROC)SDL_GL_GetProcAddress("glPresentFrameDualFillNV"))
+			 && (glPresentFrameKeyedNV = (PFNGLPRESENTFRAMEKEYEDNVPROC)SDL_GL_GetProcAddress("glPresentFrameKeyedNV"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_NV_present_video fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_NV_present_video fails." << endl;
+			}
+		}
+	}
+	bool have_NV_present_video() {
+		return loaded;
+	}
+	void GL_NV_present_video_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_NV_present_video_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_NV_present_video_NAMESPACE
 
 //  ...for GL_NV_primitive_restart:
 namespace GL_NV_primitive_restart_NAMESPACE {
@@ -8219,6 +11251,124 @@ namespace GL_NV_texture_shader3_NAMESPACE {
 	}
 } //namespace GL_NV_texture_shader3_NAMESPACE
 
+//  ...for GL_NV_transform_feedback:
+namespace GL_NV_transform_feedback_NAMESPACE {
+PFNGLACTIVEVARYINGNVPROC glActiveVaryingNV = NULL;
+PFNGLBEGINTRANSFORMFEEDBACKNVPROC glBeginTransformFeedbackNV = NULL;
+PFNGLBINDBUFFERBASENVPROC glBindBufferBaseNV = NULL;
+PFNGLBINDBUFFEROFFSETNVPROC glBindBufferOffsetNV = NULL;
+PFNGLBINDBUFFERRANGENVPROC glBindBufferRangeNV = NULL;
+PFNGLENDTRANSFORMFEEDBACKNVPROC glEndTransformFeedbackNV = NULL;
+PFNGLGETACTIVEVARYINGNVPROC glGetActiveVaryingNV = NULL;
+PFNGLGETTRANSFORMFEEDBACKVARYINGNVPROC glGetTransformFeedbackVaryingNV = NULL;
+PFNGLGETVARYINGLOCATIONNVPROC glGetVaryingLocationNV = NULL;
+PFNGLTRANSFORMFEEDBACKATTRIBSNVPROC glTransformFeedbackAttribsNV = NULL;
+PFNGLTRANSFORMFEEDBACKVARYINGSNVPROC glTransformFeedbackVaryingsNV = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glActiveVaryingNV = (PFNGLACTIVEVARYINGNVPROC)SDL_GL_GetProcAddress("glActiveVaryingNV"))
+			 && (glBeginTransformFeedbackNV = (PFNGLBEGINTRANSFORMFEEDBACKNVPROC)SDL_GL_GetProcAddress("glBeginTransformFeedbackNV"))
+			 && (glBindBufferBaseNV = (PFNGLBINDBUFFERBASENVPROC)SDL_GL_GetProcAddress("glBindBufferBaseNV"))
+			 && (glBindBufferOffsetNV = (PFNGLBINDBUFFEROFFSETNVPROC)SDL_GL_GetProcAddress("glBindBufferOffsetNV"))
+			 && (glBindBufferRangeNV = (PFNGLBINDBUFFERRANGENVPROC)SDL_GL_GetProcAddress("glBindBufferRangeNV"))
+			 && (glEndTransformFeedbackNV = (PFNGLENDTRANSFORMFEEDBACKNVPROC)SDL_GL_GetProcAddress("glEndTransformFeedbackNV"))
+			 && (glGetActiveVaryingNV = (PFNGLGETACTIVEVARYINGNVPROC)SDL_GL_GetProcAddress("glGetActiveVaryingNV"))
+			 && (glGetTransformFeedbackVaryingNV = (PFNGLGETTRANSFORMFEEDBACKVARYINGNVPROC)SDL_GL_GetProcAddress("glGetTransformFeedbackVaryingNV"))
+			 && (glGetVaryingLocationNV = (PFNGLGETVARYINGLOCATIONNVPROC)SDL_GL_GetProcAddress("glGetVaryingLocationNV"))
+			 && (glTransformFeedbackAttribsNV = (PFNGLTRANSFORMFEEDBACKATTRIBSNVPROC)SDL_GL_GetProcAddress("glTransformFeedbackAttribsNV"))
+			 && (glTransformFeedbackVaryingsNV = (PFNGLTRANSFORMFEEDBACKVARYINGSNVPROC)SDL_GL_GetProcAddress("glTransformFeedbackVaryingsNV"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_NV_transform_feedback fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_NV_transform_feedback fails." << endl;
+			}
+		}
+	}
+	bool have_NV_transform_feedback() {
+		return loaded;
+	}
+	void GL_NV_transform_feedback_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_NV_transform_feedback_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_NV_transform_feedback_NAMESPACE
+
+//  ...for GL_NV_transform_feedback2:
+namespace GL_NV_transform_feedback2_NAMESPACE {
+PFNGLBINDTRANSFORMFEEDBACKNVPROC glBindTransformFeedbackNV = NULL;
+PFNGLDELETETRANSFORMFEEDBACKSNVPROC glDeleteTransformFeedbacksNV = NULL;
+PFNGLDRAWTRANSFORMFEEDBACKNVPROC glDrawTransformFeedbackNV = NULL;
+PFNGLGENTRANSFORMFEEDBACKSNVPROC glGenTransformFeedbacksNV = NULL;
+PFNGLISTRANSFORMFEEDBACKNVPROC glIsTransformFeedbackNV = NULL;
+PFNGLPAUSETRANSFORMFEEDBACKNVPROC glPauseTransformFeedbackNV = NULL;
+PFNGLRESUMETRANSFORMFEEDBACKNVPROC glResumeTransformFeedbackNV = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glBindTransformFeedbackNV = (PFNGLBINDTRANSFORMFEEDBACKNVPROC)SDL_GL_GetProcAddress("glBindTransformFeedbackNV"))
+			 && (glDeleteTransformFeedbacksNV = (PFNGLDELETETRANSFORMFEEDBACKSNVPROC)SDL_GL_GetProcAddress("glDeleteTransformFeedbacksNV"))
+			 && (glDrawTransformFeedbackNV = (PFNGLDRAWTRANSFORMFEEDBACKNVPROC)SDL_GL_GetProcAddress("glDrawTransformFeedbackNV"))
+			 && (glGenTransformFeedbacksNV = (PFNGLGENTRANSFORMFEEDBACKSNVPROC)SDL_GL_GetProcAddress("glGenTransformFeedbacksNV"))
+			 && (glIsTransformFeedbackNV = (PFNGLISTRANSFORMFEEDBACKNVPROC)SDL_GL_GetProcAddress("glIsTransformFeedbackNV"))
+			 && (glPauseTransformFeedbackNV = (PFNGLPAUSETRANSFORMFEEDBACKNVPROC)SDL_GL_GetProcAddress("glPauseTransformFeedbackNV"))
+			 && (glResumeTransformFeedbackNV = (PFNGLRESUMETRANSFORMFEEDBACKNVPROC)SDL_GL_GetProcAddress("glResumeTransformFeedbackNV"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_NV_transform_feedback2 fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_NV_transform_feedback2 fails." << endl;
+			}
+		}
+	}
+	bool have_NV_transform_feedback2() {
+		return loaded;
+	}
+	void GL_NV_transform_feedback2_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_NV_transform_feedback2_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_NV_transform_feedback2_NAMESPACE
+
 //  ...for GL_NV_vertex_array_range:
 namespace GL_NV_vertex_array_range_NAMESPACE {
 PFNGLFLUSHVERTEXARRAYRANGENVPROC glFlushVertexArrayRangeNV = NULL;
@@ -8637,6 +11787,93 @@ namespace GL_NV_vertex_program3_NAMESPACE {
 		}
 	}
 } //namespace GL_NV_vertex_program3_NAMESPACE
+
+//  ...for GL_NV_vertex_program4:
+namespace GL_NV_vertex_program4_NAMESPACE {
+PFNGLGETVERTEXATTRIBIIVEXTPROC glGetVertexAttribIivEXT = NULL;
+PFNGLGETVERTEXATTRIBIUIVEXTPROC glGetVertexAttribIuivEXT = NULL;
+PFNGLVERTEXATTRIBI1IEXTPROC glVertexAttribI1iEXT = NULL;
+PFNGLVERTEXATTRIBI1IVEXTPROC glVertexAttribI1ivEXT = NULL;
+PFNGLVERTEXATTRIBI1UIEXTPROC glVertexAttribI1uiEXT = NULL;
+PFNGLVERTEXATTRIBI1UIVEXTPROC glVertexAttribI1uivEXT = NULL;
+PFNGLVERTEXATTRIBI2IEXTPROC glVertexAttribI2iEXT = NULL;
+PFNGLVERTEXATTRIBI2IVEXTPROC glVertexAttribI2ivEXT = NULL;
+PFNGLVERTEXATTRIBI2UIEXTPROC glVertexAttribI2uiEXT = NULL;
+PFNGLVERTEXATTRIBI2UIVEXTPROC glVertexAttribI2uivEXT = NULL;
+PFNGLVERTEXATTRIBI3IEXTPROC glVertexAttribI3iEXT = NULL;
+PFNGLVERTEXATTRIBI3IVEXTPROC glVertexAttribI3ivEXT = NULL;
+PFNGLVERTEXATTRIBI3UIEXTPROC glVertexAttribI3uiEXT = NULL;
+PFNGLVERTEXATTRIBI3UIVEXTPROC glVertexAttribI3uivEXT = NULL;
+PFNGLVERTEXATTRIBI4BVEXTPROC glVertexAttribI4bvEXT = NULL;
+PFNGLVERTEXATTRIBI4IEXTPROC glVertexAttribI4iEXT = NULL;
+PFNGLVERTEXATTRIBI4IVEXTPROC glVertexAttribI4ivEXT = NULL;
+PFNGLVERTEXATTRIBI4SVEXTPROC glVertexAttribI4svEXT = NULL;
+PFNGLVERTEXATTRIBI4UBVEXTPROC glVertexAttribI4ubvEXT = NULL;
+PFNGLVERTEXATTRIBI4UIEXTPROC glVertexAttribI4uiEXT = NULL;
+PFNGLVERTEXATTRIBI4UIVEXTPROC glVertexAttribI4uivEXT = NULL;
+PFNGLVERTEXATTRIBI4USVEXTPROC glVertexAttribI4usvEXT = NULL;
+PFNGLVERTEXATTRIBIPOINTEREXTPROC glVertexAttribIPointerEXT = NULL;
+	namespace {
+		bool loaded = false;
+		void load() {
+			loaded = true
+			 && (glGetVertexAttribIivEXT = (PFNGLGETVERTEXATTRIBIIVEXTPROC)SDL_GL_GetProcAddress("glGetVertexAttribIivEXT"))
+			 && (glGetVertexAttribIuivEXT = (PFNGLGETVERTEXATTRIBIUIVEXTPROC)SDL_GL_GetProcAddress("glGetVertexAttribIuivEXT"))
+			 && (glVertexAttribI1iEXT = (PFNGLVERTEXATTRIBI1IEXTPROC)SDL_GL_GetProcAddress("glVertexAttribI1iEXT"))
+			 && (glVertexAttribI1ivEXT = (PFNGLVERTEXATTRIBI1IVEXTPROC)SDL_GL_GetProcAddress("glVertexAttribI1ivEXT"))
+			 && (glVertexAttribI1uiEXT = (PFNGLVERTEXATTRIBI1UIEXTPROC)SDL_GL_GetProcAddress("glVertexAttribI1uiEXT"))
+			 && (glVertexAttribI1uivEXT = (PFNGLVERTEXATTRIBI1UIVEXTPROC)SDL_GL_GetProcAddress("glVertexAttribI1uivEXT"))
+			 && (glVertexAttribI2iEXT = (PFNGLVERTEXATTRIBI2IEXTPROC)SDL_GL_GetProcAddress("glVertexAttribI2iEXT"))
+			 && (glVertexAttribI2ivEXT = (PFNGLVERTEXATTRIBI2IVEXTPROC)SDL_GL_GetProcAddress("glVertexAttribI2ivEXT"))
+			 && (glVertexAttribI2uiEXT = (PFNGLVERTEXATTRIBI2UIEXTPROC)SDL_GL_GetProcAddress("glVertexAttribI2uiEXT"))
+			 && (glVertexAttribI2uivEXT = (PFNGLVERTEXATTRIBI2UIVEXTPROC)SDL_GL_GetProcAddress("glVertexAttribI2uivEXT"))
+			 && (glVertexAttribI3iEXT = (PFNGLVERTEXATTRIBI3IEXTPROC)SDL_GL_GetProcAddress("glVertexAttribI3iEXT"))
+			 && (glVertexAttribI3ivEXT = (PFNGLVERTEXATTRIBI3IVEXTPROC)SDL_GL_GetProcAddress("glVertexAttribI3ivEXT"))
+			 && (glVertexAttribI3uiEXT = (PFNGLVERTEXATTRIBI3UIEXTPROC)SDL_GL_GetProcAddress("glVertexAttribI3uiEXT"))
+			 && (glVertexAttribI3uivEXT = (PFNGLVERTEXATTRIBI3UIVEXTPROC)SDL_GL_GetProcAddress("glVertexAttribI3uivEXT"))
+			 && (glVertexAttribI4bvEXT = (PFNGLVERTEXATTRIBI4BVEXTPROC)SDL_GL_GetProcAddress("glVertexAttribI4bvEXT"))
+			 && (glVertexAttribI4iEXT = (PFNGLVERTEXATTRIBI4IEXTPROC)SDL_GL_GetProcAddress("glVertexAttribI4iEXT"))
+			 && (glVertexAttribI4ivEXT = (PFNGLVERTEXATTRIBI4IVEXTPROC)SDL_GL_GetProcAddress("glVertexAttribI4ivEXT"))
+			 && (glVertexAttribI4svEXT = (PFNGLVERTEXATTRIBI4SVEXTPROC)SDL_GL_GetProcAddress("glVertexAttribI4svEXT"))
+			 && (glVertexAttribI4ubvEXT = (PFNGLVERTEXATTRIBI4UBVEXTPROC)SDL_GL_GetProcAddress("glVertexAttribI4ubvEXT"))
+			 && (glVertexAttribI4uiEXT = (PFNGLVERTEXATTRIBI4UIEXTPROC)SDL_GL_GetProcAddress("glVertexAttribI4uiEXT"))
+			 && (glVertexAttribI4uivEXT = (PFNGLVERTEXATTRIBI4UIVEXTPROC)SDL_GL_GetProcAddress("glVertexAttribI4uivEXT"))
+			 && (glVertexAttribI4usvEXT = (PFNGLVERTEXATTRIBI4USVEXTPROC)SDL_GL_GetProcAddress("glVertexAttribI4usvEXT"))
+			 && (glVertexAttribIPointerEXT = (PFNGLVERTEXATTRIBIPOINTEREXTPROC)SDL_GL_GetProcAddress("glVertexAttribIPointerEXT"))
+		;
+		}
+		void assert_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading required extension GL_NV_vertex_program4 fails." << endl;
+			}
+			assert(loaded);
+		}
+		void optional_load(void *) {
+			load();
+			if (!loaded) {
+				cerr << "Loading (optional) extension GL_NV_vertex_program4 fails." << endl;
+			}
+		}
+	}
+	bool have_NV_vertex_program4() {
+		return loaded;
+	}
+	void GL_NV_vertex_program4_INTERNALS::require() {
+		if (Graphics::initialized()) {
+			assert_load(NULL);
+		} else {
+			Graphics::on_init(assert_load, NULL);
+		}
+	}
+	void GL_NV_vertex_program4_INTERNALS::request() {
+		if (Graphics::initialized()) {
+			optional_load(NULL);
+		} else {
+			Graphics::on_init(optional_load, NULL);
+		}
+	}
+} //namespace GL_NV_vertex_program4_NAMESPACE
 
 //  ...for GL_OES_read_format:
 namespace GL_OES_read_format_NAMESPACE {

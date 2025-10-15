@@ -7,6 +7,8 @@
 
 #include <vector>
 
+#include <cassert>
+
 using std::vector;
 
 Screen::Screen() {
@@ -51,6 +53,7 @@ static void run() {
 	while (!layers.empty() && !layers.back().quit_flag) {
 
 		Screen *current = layers.back().screen;
+		assert(current);
 
 		//Find elapsed milliseconds, delaying and clamping as needed.
 		env_et = SDL_GetTicks() - env_t;
@@ -70,9 +73,15 @@ static void run() {
 				&& event.key.keysym.sym == SDLK_ESCAPE
 				&& (event.key.keysym.mod & KMOD_ALT))
 			 || event.type == SDL_QUIT) {
-				layers.clear(); //global quit!
+				//everything must quit:
+				for (unsigned int l = 0; l < layers.size(); ++l) {
+					layers[l].quit_flag = true;
+				}
+				current = NULL; //signal that it is time to stop processing.
 			}
 		}
+
+		if (!current) break;
 	
 		//update the world
 		current->update(env_et / 1000.0f);
@@ -84,7 +93,7 @@ static void run() {
 		SDL_GL_SwapBuffers();
 	}
 
-	if (!layers.empty() && layers.back().quit_flag) {
+	while (!layers.empty() && layers.back().quit_flag) {
 		layers.pop_back();
 	}
 }
@@ -95,13 +104,35 @@ void start_screen(Screen *screen) {
 }
 
 void quit_screen(Screen *me) {
-	if (layers.empty()) {
-		LOG_ERROR( "trying to quit an empty layer." );
+	unsigned int l = layers.size() - 1;
+	while (l < layers.size() && layers[l].quit_flag) --l;
+	if (l >= layers.size()) {
+		LOG_ERROR( "trying to quit, and all layers already quit." );
 		return;
 	}
-	if (me != layers.back().screen) {
+	if (me != layers[l].screen) {
 		LOG_ERROR( "trying to quit the wrong screen." );
 		return;
 	}
-	layers.back().quit_flag = true;
+	layers[l].quit_flag = true;
+}
+
+Screen *prev_screen( Screen *me ) {
+	for (unsigned int l = layers.size() - 1; l < layers.size(); --l) {
+		if (layers[l].screen == me) {
+			if (l > 0) return layers[l-1].screen;
+			else return NULL;
+		}
+	}
+	return NULL;
+}
+
+Screen *next_screen( Screen *me ) {
+	for (unsigned int l = 0; l < layers.size(); ++l) {
+		if (layers[l].screen == me) {
+			if (l + 1 < layers.size()) return layers[l+1].screen;
+			else return NULL;
+		}
+	}
+	return NULL;
 }

@@ -16,7 +16,7 @@ REQUIRE_GL_EXTENSION( GL_ARB_pixel_buffer_object )
 REQUIRE_GL_EXTENSION( GL_ARB_vertex_buffer_object )
 REQUIRE_GL_EXTENSION( GL_EXT_framebuffer_object )
 REQUIRE_GL_EXTENSION( GL_ARB_texture_float )
-REQUIRE_GL_EXTENSION( GL_ARB_color_buffer_float )
+REQUEST_GL_EXTENSION( GL_ARB_color_buffer_float )
 REQUIRE_GL_EXTENSION( GL_ARB_shader_objects )
 REQUIRE_GL_EXTENSION( GL_ARB_multitexture )
 REQUIRE_GL_EXTENSION( GL_EXT_blend_func_separate )
@@ -90,33 +90,43 @@ TexFb::TexFb(unsigned int _width, unsigned int _height) : width(_width), height(
 	alloc_2d_fb(tex, fb);
 }
 
-Guidance::Guidance(unsigned int _width, unsigned int _height, vector< Vector3f > const &_motion) {
-	width = _width;
-	height = _height;
-	assert(_motion.size() == width * height);
-	glGenTextures(1, &tex);
-	glBindTexture(GL_TEXTURE_RECTANGLE_ARB, tex);
-	glTexParameteri(GL_TEXTURE_RECTANGLE_ARB, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-	glTexParameteri(GL_TEXTURE_RECTANGLE_ARB, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-	glTexImage2D(GL_TEXTURE_RECTANGLE_ARB, 0, GL_RGB16F_ARB, width, height, 0, GL_RGB, GL_FLOAT, &_motion[0]);
-	glBindTexture(GL_TEXTURE_RECTANGLE_ARB, 0);
-	Graphics::gl_errors("add frame");
+extern CvCapture *capture;
+
+IplImage *frame = NULL;
+SDL_semaphore *needs_frame = NULL;
+SDL_semaphore *has_frame = NULL;
+SDL_Thread *frame_thread = NULL;
+bool quit_frame_thread = false;
+
+int frame_thread_main(void *) {
+	while (!quit_frame_thread) {
+		if (!capture) return 0;
+		SDL_SemWait(needs_frame);
+		frame = cvQueryFrame( capture );
+		SDL_SemPost(has_frame);
+		SDL_Delay(100); //limit capture rate.
+	}
+	return 0;
+}
+
+Player::~Player() {
+	quit_frame_thread = true;
+	SDL_SemPost(needs_frame);
+	SDL_WaitThread(frame_thread, NULL);
 }
 
 Player::Player() : field_color(FieldWidth, FieldHeight), time_acc(0.0f) {
+
+	assert(frame_thread == NULL);
+	needs_frame = SDL_CreateSemaphore(1);
+	has_frame = SDL_CreateSemaphore(0);
+	frame_thread = SDL_CreateThread(frame_thread_main, NULL);
 
 	sum_width = 32;
 	sum_height = 32;
 
 	world_size.x = FieldWidth / float(FieldHeight) * 2.0f;
 	world_size.y = 2.0f;
-	if (world_size.x > 2.0f * Graphics::aspectf()) {
-		world_size.x = 2.0f * Graphics::aspectf();
-		world_size.y = FieldHeight / float(FieldWidth) * 2.0f * Graphics::aspectf();
-	}
-
-	assert(world_size.x <= 2.0f * Graphics::aspectf());
-	assert(world_size.y <= 2.0f);
 
 	spawn_point = 0;
 	//various particle buffers:
@@ -173,9 +183,13 @@ Player::Player() : field_color(FieldWidth, FieldHeight), time_acc(0.0f) {
 	alloc_fb(sum_tex, sum_fb);
 	alloc_fb(sum_temp_tex, sum_temp_fb);
 	//set clamping "right":
-	glClampColorARB(GL_CLAMP_VERTEX_COLOR_ARB, GL_FALSE);
-	glClampColorARB(GL_CLAMP_FRAGMENT_COLOR_ARB, GL_FALSE);
-	glClampColorARB(GL_CLAMP_READ_COLOR_ARB, GL_FALSE);
+	if (have_ARB_color_buffer_float()) {
+		glClampColorARB(GL_CLAMP_VERTEX_COLOR_ARB, GL_FALSE);
+		glClampColorARB(GL_CLAMP_FRAGMENT_COLOR_ARB, GL_FALSE);
+		glClampColorARB(GL_CLAMP_READ_COLOR_ARB, GL_FALSE);
+	} else {
+		LOG_WARNING("No color buffer float.");
+	}
 	//load update shaders:
 	{
 		Graphics::ShaderObjectRef frag = Graphics::get_shader_object("shaders/spawn_posvel.glsl", GL_FRAGMENT_SHADER_ARB);
@@ -288,52 +302,6 @@ Player::Player() : field_color(FieldWidth, FieldHeight), time_acc(0.0f) {
 		glUniform1iARB(glGetUniformLocationARB(difference_shader->handle, "field_tex"), 0);
 		glUseProgramObjectARB(0);
 	}
-	//Some guidance, perhaps:
-
-	{
-		const unsigned int Width = 32;
-		const unsigned int Height = 29;
-		vector< Vector3f > motion(Width * Height);
-		for (unsigned int x = 0; x < Width; ++x) {
-			for (unsigned int y = 0; y < Height; ++y) {
-				motion[y * Width + x] = make_vector(0.1f, 0.0f, 1.0f);
-			}
-		}
-		guidance.push_back(Guidance(Width, Height, motion));
-	}
-
-	{
-		const unsigned int Width = 16;
-		const unsigned int Height = 16;
-		vector< Vector3f > motion(Width * Height);
-		for (unsigned int x = 0; x < Width; ++x) {
-			for (unsigned int y = 0; y < Height; ++y) {
-				Vector2f pos;
-				pos.x = (x / float(Width - 1) - 0.5f) * 2.0f;
-				pos.y = (y / float(Height - 1) - 0.5f) * 2.0f * float(Height) / float(Width);
-				float str = 1.0f - length(pos);
-				if (str < 0.0f) str = 0.0f;
-				motion[y * Width + x] = make_vector(normalize(pos) * 0.1f, str);
-			}
-		}
-		guidance.push_back(Guidance(Width, Height, motion));
-	}
-	{
-		const unsigned int Width = 32;
-		const unsigned int Height = 32;
-		vector< Vector3f > motion(Width * Height);
-		for (unsigned int x = 0; x < Width; ++x) {
-			for (unsigned int y = 0; y < Height; ++y) {
-				Vector2f pos;
-				pos.x = (x / float(Width - 1) - 0.5f) * 2.0f;
-				pos.y = (y / float(Height - 1) - 0.5f) * 2.0f * float(Height) / float(Width);
-				float str = 1.0f - length(pos);
-				if (str < 0.0f) str = 0.0f;
-				motion[y * Width + x] = make_vector(perpendicular(pos) * 0.5f - 0.5f * pos, str);
-			}
-		}
-		guidance.push_back(Guidance(Width, Height, motion));
-	}
 
 	mouse_pos = world_size * 0.5f;
 	mouse_rot = 0.0f;
@@ -344,21 +312,51 @@ Player::Player() : field_color(FieldWidth, FieldHeight), time_acc(0.0f) {
 	cam_image = 0;
 	cam_weight = 0.0f;
 	cam_color = 0;
+
 	cam_width = 1;
 	cam_height = 1;
 	cam_color_width = 1;
 	cam_color_height = 1;
 
+	{ //allocate cam_color texture and put static image in:
+		glGenTextures(1, &cam_color);
+		glBindTexture(GL_TEXTURE_2D, cam_color);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_BASE_LEVEL, 0);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, 0);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
+		vector< uint8_t > data;
+		data.push_back(0x00);
+		data.push_back(0x00);
+		data.push_back(0x00);
+		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, cam_color_width, cam_color_height, 0, GL_BGR, GL_UNSIGNED_BYTE, &data[0]);
+		glBindTexture(GL_TEXTURE_2D, 0);
+	}
+
+	{ //allocate cam_image texture and add boring (zero) motion:
+		glGenTextures(1, &cam_image);
+		glBindTexture(GL_TEXTURE_RECTANGLE_ARB, cam_image);
+		vector< Vector3f > data;
+		data.push_back(make_vector(0.0f, 0.0f, 0.0f));
+		glTexImage2D(GL_TEXTURE_RECTANGLE_ARB, 0, GL_RGB16F_ARB, cam_width, cam_height, 0, GL_RGB, GL_FLOAT, &data[0]);
+		glBindTexture(GL_TEXTURE_RECTANGLE_ARB, 0);
+	}
+
+
 	init();
 }
 
-Player::~Player() {
-}
+extern bool flip_frame;
 
 void Player::handle_event(SDL_Event const &event) {
 	if (event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_SPACE) {
 		init();
 		show_boxes = !show_boxes;
+	}
+	if (event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_f) {
+		flip_frame = !flip_frame; 
 	}
 	if (event.type == SDL_MOUSEMOTION) {
 		mouse_pos.x = (event.motion.x / float(Graphics::screen_x) - 0.5f) * 2.0f * Graphics::aspectf() / 0.9f;
@@ -371,21 +369,10 @@ void Player::handle_event(SDL_Event const &event) {
 	if (event.type == SDL_MOUSEBUTTONDOWN && event.button.button == SDL_BUTTON_WHEELDOWN) {
 		mouse_rot -= 0.1f * M_PI;
 	}
-	if (event.type == SDL_MOUSEBUTTONDOWN && event.button.button == SDL_BUTTON_LEFT) {
-		instances.push_back(Instance());
-		instances.back().source = rand() % guidance.size();
-		instances.back().pos = mouse_pos;
-		instances.back().rot = mouse_rot;
-		instances.back().scale = mouse_scale;
-		instances.back().lifetime = 0.0f;
-	}
 }
-
-extern CvCapture *capture;
 
 void Player::new_frame() {
 	if (!capture) return;
-	IplImage *frame = cvQueryFrame( capture );
 	if (!frame) {
 		//quit = true;
 		return;
@@ -402,14 +389,31 @@ void Player::new_frame() {
 		LOG_ERROR("Frame isn't interleaved.");
 		return;
 	}
+	if (flip_frame) {
+		cvFlip(frame, NULL, 0);
+	}
 	cam_width = frame->width / 4;
 	cam_height = frame->height / 4;
 	static IplImage *grey = cvCreateImage(cvSize(frame->width, frame->height), IPL_DEPTH_8U, 1);
 	cvCvtColor(frame, grey, CV_RGB2GRAY);
 	static IplImage *a = cvCreateImage(cvSize(cam_width, cam_height), IPL_DEPTH_8U, 1);
 	static IplImage *b = cvCreateImage(cvSize(cam_width, cam_height), IPL_DEPTH_8U, 1);
-	static IplImage *velx = cvCreateImage(cvSize(cam_width, cam_height), IPL_DEPTH_32F, 1);
-	static IplImage *vely = cvCreateImage(cvSize(cam_width, cam_height), IPL_DEPTH_32F, 1);
+	static IplImage *velx = NULL;
+	if (!velx) {
+		velx = cvCreateImage(cvSize(cam_width, cam_height), IPL_DEPTH_32F, 1);
+		assert(velx);
+		for (unsigned int i = 0; i < cam_width*cam_height; ++i) {
+			((float *)velx->imageData)[i] = 0.0f;
+		}
+	}
+	static IplImage *vely = NULL;
+	if (!vely) {
+		vely = cvCreateImage(cvSize(cam_width, cam_height), IPL_DEPTH_32F, 1);
+		assert(vely);
+		for (unsigned int i = 0; i < cam_width*cam_height; ++i) {
+			((float *)vely->imageData)[i] = 0.0f;
+		}
+	}
 	//Assumption being that all frames are the same size:
 	assert((unsigned)a->width == cam_width);
 	assert((unsigned)a->height == cam_height);
@@ -426,8 +430,16 @@ void Player::new_frame() {
 	cvCalcOpticalFlowHS( b, a, 1, velx, vely, 1.0f, cvTermCriteria(CV_TERMCRIT_ITER, 10, 0.1f));
 	assert((unsigned)velx->widthStep == cam_width * sizeof(float));
 	static vector< Vector3f > tex_src(cam_width*cam_height);
+	assert(tex_src.size() == cam_width*cam_height);
 	float inv = 1.0f / 10.0f; //float(cam_width);
 	for (unsigned int i = 0; i < tex_src.size(); ++i) {
+		float *vx = ((float *)velx->imageData) + i;
+		float *vy = ((float *)vely->imageData) + i;
+		const float MaxVel = 20.0f;
+		if (*vx < -MaxVel) *vx = -MaxVel;
+		if (*vx >  MaxVel) *vx =  MaxVel;
+		if (*vy < -MaxVel) *vy = -MaxVel;
+		if (*vy >  MaxVel) *vy =  MaxVel;
 		tex_src[i].x = ((float*)velx->imageData)[i] * inv;
 		//((uint8_t *)a->imageData)[i] / 255.0f;
 		tex_src[i].y = ((float*)vely->imageData)[i] * inv;
@@ -437,15 +449,20 @@ void Player::new_frame() {
 		glGenTextures(1, &cam_image);
 	}
 	cam_weight = 1.0f;
+
 	glBindTexture(GL_TEXTURE_RECTANGLE_ARB, cam_image);
-	glTexImage2D(GL_TEXTURE_RECTANGLE_ARB, 0, GL_RGB16F_ARB, cam_width, cam_height, 0, GL_RGB, GL_FLOAT, &tex_src[0]);
+	unsigned int old_cam_height = cam_height;
+	cam_height = (int)(cam_width * world_size.y / world_size.x);
+	assert(cam_height <= old_cam_height);
+	glTexImage2D(GL_TEXTURE_RECTANGLE_ARB, 0, GL_RGB16F_ARB, cam_width, cam_height, 0, GL_RGB, GL_FLOAT, &tex_src[0] + (old_cam_height - cam_height) / 2 * cam_width);
 
 	glBindTexture(GL_TEXTURE_RECTANGLE_ARB, 0);
 	if (cam_color == 0) {
 		glGenTextures(1, &cam_color);
 	}
 	cam_color_width = frame->width;
-	cam_color_height = frame->height;
+	cam_color_height = (int)(frame->width * world_size.y / world_size.x);
+	assert(cam_color_height <= (unsigned)frame->height);
 	glBindTexture(GL_TEXTURE_2D, cam_color);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
@@ -453,19 +470,33 @@ void Player::new_frame() {
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, 0);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
-	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, cam_color_width, cam_color_height, 0, GL_BGR, GL_UNSIGNED_BYTE, frame->imageData);
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, cam_color_width, cam_color_height, 0, GL_BGR, GL_UNSIGNED_BYTE, frame->imageData + (frame->height - cam_color_height) / 2 * frame->width);
 	glBindTexture(GL_TEXTURE_2D, 0);
 
 
 }
 
 void Player::update(float elapsed_time) {
-	static bool skip = false;
-	if (!skip) {
+	static float cap_avg = 1.0f;
+	static float cap_elapsed = 0;
+	cap_elapsed += elapsed_time;
+	if (SDL_SemTryWait(has_frame)) {
 		new_frame();
-		skip = true;
-	} else {
-		skip = false;
+		cap_avg += 0.1f * (cap_elapsed - cap_avg);
+		cap_elapsed = 0.0f;
+		SDL_SemPost(needs_frame);
+	}
+
+	static float frame_avg = 1.0f;
+	frame_avg += 0.1f * (elapsed_time - frame_avg);
+
+	{
+		static float report_elapsed = 0.0f;
+		report_elapsed += elapsed_time;
+		if (report_elapsed > 1.0f) {
+			report_elapsed = 0.0f;
+			LOG_INFO("Capture FPS: " << 1.0f / cap_avg << ", Update FPS: " << 1.0f / frame_avg);
+		}
 	}
 
 	time_acc += elapsed_time;
@@ -481,7 +512,12 @@ void Player::draw() {
 
 	glMatrixMode(GL_PROJECTION);
 	glLoadIdentity();
-	glScalef(0.9f / Graphics::aspectf(), 0.9f, 1.0f);
+	glScalef(1.0f / Graphics::aspectf(), 1.0f, 1.0f);
+	float scale = (Graphics::aspectf() - float(Margin) / float(Graphics::screen_y)) / (0.5f * world_size.x);
+	if (scale * 0.5f * world_size.y > 1.0f - float(Margin) / Graphics::screen_y) {
+		scale = (1.0f - float(Margin) / Graphics::screen_y) / (0.5f * world_size.y);
+	}
+	glScalef(scale, scale, 1.0f);
 	glTranslatef(-0.5f * world_size.x, -0.5f * world_size.y, 0.0f);
 	glMatrixMode(GL_MODELVIEW);
 	glLoadIdentity();
@@ -507,7 +543,6 @@ void Player::draw() {
 	glDisable(GL_TEXTURE_2D);
 	glEnable(GL_BLEND);
 
-	glPointSize(5.0f);
 	glEnable(GL_BLEND);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 	//render vbo's:
@@ -518,7 +553,13 @@ void Player::draw() {
 	glBindBufferARB(GL_ARRAY_BUFFER_ARB, 0);
 	glEnableClientState(GL_VERTEX_ARRAY);
 	glEnableClientState(GL_COLOR_ARRAY);
-	glDrawArrays(GL_POINTS, 0, ParticlesWidth * ParticlesHeight);
+	{
+		unsigned int total = ParticlesWidth * ParticlesHeight;
+		glPointSize(5.0f);
+		glDrawArrays(GL_POINTS, 0, total / 2);
+		glPointSize(10.0f);
+		glDrawArrays(GL_POINTS, total / 2, total - (total / 2));
+	}
 	glDisableClientState(GL_VERTEX_ARRAY);
 	glDisableClientState(GL_COLOR_ARRAY);
 	Graphics::gl_errors("Render vbo");
@@ -549,21 +590,6 @@ void Player::draw() {
 
 
 	//show instances:
-	if (show_boxes) {
-		for (vector< Instance >::const_iterator i = instances.begin(); i != instances.end(); ++i) {
-			Vector2f dir = make_vector(cosf(i->rot), sinf(i->rot));
-			Vector2f perp = perpendicular(dir);
-			dir *= 0.5f * i->scale;
-			perp *= 0.5f * i->scale / guidance[i->source].width * guidance[i->source].height;
-			glBegin(GL_LINE_LOOP);
-			glColor3f(0.0f, 0.0f, 1.0f);
-			glVertex(i->pos-dir-perp);
-			glVertex(i->pos+dir-perp);
-			glVertex(i->pos+dir+perp);
-			glVertex(i->pos-dir+perp);
-			glEnd();
-		}
-	}
 	if (show_boxes) {
 		Vector2f dir = make_vector(cosf(mouse_rot), sinf(mouse_rot));
 		Vector2f perp = perpendicular(dir);
@@ -598,25 +624,50 @@ void Player::draw() {
 */
 	}
 
-/*
-	if (cam_image) {
-		glEnable(GL_TEXTURE_RECTANGLE_ARB);
-		glBindTexture(GL_TEXTURE_RECTANGLE_ARB, cam_image);
-		glColor3f(1.0f, 1.0f, 1.0f);
-		glBegin(GL_QUADS);
-		glTexCoord2f(0,0);
-		glVertex2f(0.0f, world_size.y);
-		glTexCoord2f(cam_width,0);
-		glVertex2f(1.0f, world_size.y);
-		glTexCoord2f(cam_width,cam_height);
-		glVertex2f(1.0f, world_size.y * 1.5);
-		glTexCoord2f(0,cam_height);
-		glVertex2f(0.0f, world_size.y * 1.5);
-		glEnd();
-		glBindTexture(GL_TEXTURE_RECTANGLE_ARB, 0);
-		glDisable(GL_TEXTURE_RECTANGLE_ARB);
+	glAccum(GL_MULT, 0.1f);
+	glAccum(GL_ACCUM, 0.9f);
+	glAccum(GL_RETURN, 1.0f);
+
+
+	if (show_boxes) {
+		if (cam_image) {
+			glEnable(GL_TEXTURE_RECTANGLE_ARB);
+			glBindTexture(GL_TEXTURE_RECTANGLE_ARB, cam_image);
+			glColor3f(1.0f, 1.0f, 1.0f);
+			glBegin(GL_QUADS);
+			glTexCoord2f(0,0);
+			glVertex2f(0.0f, world_size.y);
+			glTexCoord2f(cam_width,0);
+			glVertex2f(1.0f, world_size.y);
+			glTexCoord2f(cam_width,cam_height);
+			glVertex2f(1.0f, world_size.y * 1.3);
+			glTexCoord2f(0,cam_height);
+			glVertex2f(0.0f, world_size.y * 1.3);
+			glEnd();
+			glBindTexture(GL_TEXTURE_RECTANGLE_ARB, 0);
+			glDisable(GL_TEXTURE_RECTANGLE_ARB);
+		}
+
+		if (cam_color) {
+			glEnable(GL_TEXTURE_2D);
+			glBindTexture(GL_TEXTURE_2D, cam_color);
+			glColor3f(1.0f, 1.0f, 1.0f);
+			glBegin(GL_QUADS);
+			glTexCoord2f(0,0);
+			glVertex2f(1.0f, world_size.y);
+			glTexCoord2f(1,0);
+			glVertex2f(2.0f, world_size.y);
+			glTexCoord2f(1,1);
+			glVertex2f(2.0f, world_size.y * 1.3);
+			glTexCoord2f(0,1);
+			glVertex2f(1.0f, world_size.y * 1.3);
+			glEnd();
+			glBindTexture(GL_TEXTURE_2D, 0);
+			glDisable(GL_TEXTURE_2D);
+		}
 	}
-*/
+
+
 	Graphics::gl_errors("draw field");
 }
 
@@ -902,66 +953,6 @@ void Player::tick() {
 	}
 
 	} //end for(field_iter);
-	//Now we want to see about moving some guidance:
-	for (vector< Instance >::iterator i = instances.begin(); i != instances.end();) {
-		i->lifetime += Tick;
-		if (i->lifetime > MaxLifetime) {
-			i = instances.erase(i);
-			continue;
-		}
-		float sum = 0.0f;
-		Vector2f vel = make_vector(0.0f, 0.0f);
-		float rot_vel = 0.0f;
-		check_instance(i->pos, i->rot, i->scale, guidance[i->source].width, guidance[i->source].height, guidance[i->source].tex, sum, vel, rot_vel);
-		
-		i->pos += vel * Tick;
-		i->rot += rot_vel * Tick;
-
-		if (i->pos.x >= world_size.x) {
-			i->pos.x = fmodf(i->pos.x, world_size.x);
-		}
-		if (i->pos.x < 0) {
-			i->pos.x = fmodf(i->pos.x, world_size.x) + world_size.x;
-		}
-
-		if (i->pos.y >= world_size.y) {
-			i->pos.y = fmodf(i->pos.y, world_size.y);
-		}
-		if (i->pos.y < 0) {
-			i->pos.y = fmodf(i->pos.y, world_size.y) + world_size.y;
-		}
-		++i;
-	}
-
-
-	if (instances.size() < 5) {
-		Instance r;
-		r.pos.x = rand() / float(RAND_MAX) * world_size.x;
-		r.pos.y = rand() / float(RAND_MAX) * world_size.y;
-		r.rot = rand() / float(RAND_MAX) * M_PI * 2.0f;
-		r.scale = rand() / float(RAND_MAX) * 0.3f + 0.3f;
-		r.source = rand() % guidance.size();
-		r.lifetime = 0.0f;
-		float sum = 0.0f;
-		Vector2f vel = make_vector(0.0f, 0.0f);
-		float rot_vel = 0.0f;
-		check_instance(r.pos, r.rot, r.scale, guidance[r.source].width, guidance[r.source].height, guidance[r.source].tex, sum, vel, rot_vel);
-
-		const float Decay = 0.5f;
-		const float Norm = 1.0f / (1.0f - Decay);
-		static float running_avg = 0.0f;
-		running_avg = running_avg * 0.5f + sum;
-
-		static unsigned int avoid_ticks = 0;
-		if (avoid_ticks > 0) {
-			--avoid_ticks;
-		} else if (sum  * Norm * 1.5f > running_avg) {
-			instances.push_back(r);
-			LOG_INFO("Spawn with " << sum << " versus " << running_avg / Norm);
-			avoid_ticks = 100; //wait a whole second.
-		}
-	}
-
 	//now draw instances:
 	glViewport(0,0,field[0].width,field[0].height);
 	glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, field[0].fb);
@@ -989,69 +980,6 @@ void Player::tick() {
 		glBindTexture(GL_TEXTURE_RECTANGLE_ARB, 0);
 	} //end HACK
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-	for (vector< Instance >::iterator i = instances.begin(); i != instances.end(); ++i) {
-		Vector2f pos = i->pos;
-		Vector2f dir = make_vector(cosf(i->rot), sinf(i->rot));
-		Vector2f perp = perpendicular(dir);
-
-		dir *= 0.5f * i->scale;
-		perp *= 0.5f * i->scale / guidance[i->source].width * guidance[i->source].height;
-
-		pos.x /= world_size.x;
-		pos.y /= world_size.y;
-		dir.x /= world_size.x;
-		dir.y /= world_size.y;
-		perp.x /= world_size.x;
-		perp.y /= world_size.y;
-
-		pos = (pos - make_vector(0.5f, 0.5f)) * 2.0f;
-		dir *= 2.0f;
-		perp *= 2.0f;
-
-		vector< Vector2f > offsets;
-		offsets.push_back(make_vector(0.0f, 0.0f));
-		if (pos.x - fabs(dir.x) - fabs(perp.x) < -1.0f) {
-			offsets.push_back(make_vector(2.0f, 0.0f));
-		}
-		if (pos.x + fabs(dir.x) + fabs(perp.x) >  1.0f) {
-			offsets.push_back(make_vector(-2.0f, 0.0f));
-		}
-		unsigned int x_offsets = offsets.size();
-		if (pos.y - fabs(dir.y) - fabs(perp.y) < -1.0f) {
-			for (unsigned int o = 0; o < x_offsets; ++o) {
-				offsets.push_back(offsets[o] + make_vector( 0.0f, 2.0f));
-			}
-		}
-		if (pos.y + fabs(dir.y) + fabs(perp.y) >  1.0f) {
-			for (unsigned int o = 0; o < x_offsets; ++o) {
-				offsets.push_back(offsets[o] + make_vector( 0.0f,-2.0f));
-			}
-		}
-		glUniform2fARB(glGetUniformLocationARB(render_instance_shader->handle, "dir"), cosf(i->rot), sinf(i->rot));
-		float fade = 1.0f;
-		if (i->lifetime < FadeIn) {
-			fade = i->lifetime / FadeIn;
-		} else if (i->lifetime > MaxLifetime - FadeOut) {
-			fade = (MaxLifetime - i->lifetime) / FadeOut;
-		}
-		glUniform1fARB(glGetUniformLocationARB(render_instance_shader->handle, "att"), 0.1 * fade);
-
-		glBindTexture(GL_TEXTURE_RECTANGLE_ARB, guidance[i->source].tex);
-		glBegin(GL_QUADS);
-		for (vector< Vector2f >::iterator o = offsets.begin(); o != offsets.end(); ++o) {
-			glTexCoord2f(0.0f, 0.0f);
-			glVertex(*o+pos-dir-perp);
-			glTexCoord2f(guidance[i->source].width, 0.0f);
-			glVertex(*o+pos+dir-perp);
-			glTexCoord2f(guidance[i->source].width, guidance[i->source].height);
-			glVertex(*o+pos+dir+perp);
-			glTexCoord2f(0.0f, guidance[i->source].height);
-			glVertex(*o+pos-dir+perp);
-		}
-		glEnd();
-		glBindTexture(GL_TEXTURE_RECTANGLE_ARB, 0);
-
-	}
 	glUseProgramObjectARB(0);
 	glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, 0);
 

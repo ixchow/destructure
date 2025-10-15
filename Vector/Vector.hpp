@@ -11,8 +11,12 @@
 template< typename NUM, int size >
 class Vector {
 public:
+	typedef NUM Type;
 	NUM c[size];
 	NUM & operator[](int const &i) {
+		return c[i];
+	}
+	NUM const & operator[](int const &i) const {
 		return c[i];
 	}
 	template< typename NUM2 >
@@ -184,14 +188,17 @@ class Vector< NUM, 4 > {
 typedef Vector< double, 2 > Vector2d ;
 typedef Vector<  float, 2 > Vector2f ;
 typedef Vector<    int, 2 > Vector2i ;
+typedef Vector< unsigned int, 2 > Vector2ui ;
 
 typedef Vector< double, 3 > Vector3d ;
 typedef Vector<  float, 3 > Vector3f ;
 typedef Vector<    int, 3 > Vector3i ;
+typedef Vector< unsigned int, 3 > Vector3ui ;
 
 typedef Vector< double, 4 > Vector4d ;
 typedef Vector<  float, 4 > Vector4f ;
 typedef Vector<    int, 4 > Vector4i ;
+typedef Vector< unsigned int, 4 > Vector4ui ;
 
 //these should be cunningly optimized.
 template< typename NUM, int SIZE >
@@ -311,6 +318,24 @@ inline bool operator!=( Vector< NUM, SIZE > const &a, Vector< NUM2, SIZE > const
 }
 
 template< typename NUM, int SIZE, typename NUM2 >
+inline bool operator<( Vector< NUM, SIZE > const &a, Vector< NUM2, SIZE > const &b) {
+	for (unsigned int i = 0; i < SIZE; ++i) {
+		if (a.c[i] < b.c[i]) return true;
+		if (a.c[i] > b.c[i]) return false;
+	}
+	return false;
+}
+
+template< typename NUM, int SIZE, typename NUM2 >
+inline bool operator>( Vector< NUM, SIZE > const &a, Vector< NUM2, SIZE > const &b) {
+	for (unsigned int i = 0; i < SIZE; ++i) {
+		if (a.c[i] > b.c[i]) return true;
+		if (a.c[i] < b.c[i]) return false;
+	}
+	return false;
+}
+
+template< typename NUM, int SIZE, typename NUM2 >
 inline void operator/=( Vector< NUM, SIZE > &a, NUM2 const & b) {
 	NUM one;
 	one = 1.0;
@@ -406,6 +431,17 @@ inline Vector< double, SIZE > abs(Vector< double, SIZE > const &a) {
 		ret[i] = fabs(a[i]);
 	}
 	return ret;
+}
+
+#include <cassert>
+
+template< typename NUM, unsigned int BEGIN, unsigned int END, unsigned int SIZE >
+inline Vector< NUM, END-BEGIN > &slice( Vector< NUM, SIZE > &in ) {
+	assert(sizeof(Vector< NUM, SIZE >) == sizeof(NUM) * SIZE);
+	assert(sizeof(Vector< NUM, END-BEGIN >) == sizeof(NUM) * (END-BEGIN));
+	assert(END <= SIZE);
+	assert(BEGIN < END);
+	return *(Vector< NUM, END-BEGIN > *)(in.c + BEGIN);
 }
 
 #include <iostream>

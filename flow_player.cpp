@@ -19,12 +19,17 @@ using std::cerr;
 using std::endl;
 
 CvCapture *capture = NULL;
+bool flip_frame = false;
 
 int main(int argc, char **argv) {
 	if (argc == 1 || (argc == 2 && string(argv[1]).size() == 1)) {
 		capture = cvCaptureFromCAM( argc == 2 ? argv[1][0] - '0' : 0 );
+		if (argc == 2 && argv[1][0] != '0') {
+			flip_frame = true;
+		}
 	} else if (argc == 2) {
 		capture = cvCaptureFromAVI( argv[1] ); 
+		flip_frame = true;
 	}
 	if (!capture) {
 		cerr << "Could not initialize capturing..." << endl;
@@ -37,11 +42,11 @@ int main(int argc, char **argv) {
 		return 1;
 	}
 
-	Graphics::screen_x = 1024;
-	Graphics::screen_y = 768;
+	Graphics::screen_x = 1920;
+	Graphics::screen_y = 1080;
 	Graphics::fullscreen = true;
 
-	if (!Graphics::init(Graphics::NEED_STENCIL)) {
+	if (!Graphics::init(Graphics::NEED_ACCUM)) {
 		LOG_ERROR("Could not initialize graphics, not continuing.");
 		exit(1);
 	}
@@ -58,8 +63,10 @@ int main(int argc, char **argv) {
 	glEnable(GL_LINE_SMOOTH);
 	glEnable(GL_POINT_SMOOTH);
 
+	glAccum(GL_LOAD, 0.0f);
+
 	//we'll draw our own cursor, thank you.
-	//SDL_ShowCursor(SDL_DISABLE);
+	SDL_ShowCursor(SDL_DISABLE);
 	//if (argc > 2) {
 	//	SDL_WM_GrabInput(SDL_GRAB_ON);
 	//}
@@ -68,11 +75,12 @@ int main(int argc, char **argv) {
 
 	srand(time(0));
 
-	Player player;
-
-	start_screen(&player);
-
+	{
+		Player player;
+		start_screen(&player);
+	}
 	Graphics::deinit();
 
 	SDL_Quit();
+	return 0;
 }

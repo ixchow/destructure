@@ -8,5 +8,8 @@
 //isn't _just_ files..
 bool list_dir(std::string dir, std::vector< std::string > &items, std::string suffix = "");
 
+bool is_file(std::string filename);
+bool is_directory(std::string filename);
+
 
 #endif //LISTDIR_HPP

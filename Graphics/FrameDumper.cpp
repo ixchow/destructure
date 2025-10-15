@@ -14,12 +14,16 @@
 #include <cstdlib>
 #include <sstream>
 #include <iostream>
-#include <assert.h>
+#include <vector>
+#include <cassert>
+
+#include <png.h>
 
 using std::string;
 using std::ostringstream;
 using std::cerr;
 using std::endl;
+using std::vector;
 
 namespace Graphics {
 
@@ -83,6 +87,56 @@ void write_loop(int fd, char *buffer, unsigned int len) {
 	}
 }
 
+void write_png(string filename, unsigned int width, unsigned int height, uint8_t const *data) {
+//After the libpng example.c
+	FILE *fp = fopen(filename.c_str(), "wb");
+	if (fp == NULL) {
+		cerr << "Can't open " << filename << " for writing." << endl;
+		return;
+	}
+
+	png_structp png_ptr = png_create_write_struct(PNG_LIBPNG_VER_STRING, NULL, NULL, NULL);
+	if (png_ptr == NULL) {
+		fclose(fp);
+		cerr << "Can't create write struct." << endl;
+		return;
+	}
+
+	png_infop info_ptr = png_create_info_struct(png_ptr);
+	if (info_ptr == NULL) {
+		fclose(fp);
+		png_destroy_write_struct(&png_ptr, NULL);
+		cerr << "Can't craete info pointer" << endl;
+		return;
+	}
+
+	if (setjmp(png_jmpbuf(png_ptr))) {
+		fclose(fp);
+		png_destroy_write_struct(&png_ptr, &info_ptr);
+		cerr << "Error writing png." << endl;
+		return;
+	}
+
+	png_init_io(png_ptr, fp);
+	png_set_IHDR(png_ptr, info_ptr, width, height, 8, PNG_COLOR_TYPE_RGB, PNG_INTERLACE_NONE, PNG_COMPRESSION_TYPE_BASE, PNG_FILTER_TYPE_BASE);
+
+	png_write_info(png_ptr, info_ptr);
+	//png_set_swap_alpha(png_ptr) // might need?
+	vector< png_bytep > row_pointers(height);
+	for (unsigned int i = 0; i < height; ++i) {
+		row_pointers[i] = (png_bytep)&(data[(height - i - 1) * width * 3]);
+	}
+	png_write_image(png_ptr, &(row_pointers[0]));
+
+	png_write_end(png_ptr, info_ptr);
+
+	png_destroy_write_struct(&png_ptr, &info_ptr);
+
+	fclose(fp);
+
+	return;
+}
+
 void dump_buffer() {
 	unsigned int temp = frame_number;
 	++frame_number;
@@ -90,14 +144,7 @@ void dump_buffer() {
 		namebuffer[x] = ('0' + (temp % 10));
 		temp /= 10;
 	}
-	int fd = open(namebuffer, O_WRONLY | O_CREAT | O_TRUNC, S_IRUSR | S_IWUSR);
-	if (fd < 0) {
-		cerr << "ERROR opening '" << namebuffer << "'" << endl;
-		assert(0);
-	}
-	write_loop(fd, file_header, file_header_len);
-	write_loop(fd, buffers[buffer_tail], Graphics::screen_x * Graphics::screen_y * 3);
-	close(fd);
+	write_png(namebuffer, Graphics::screen_x, Graphics::screen_y, (uint8_t *)buffers[buffer_tail]);
 	buffer_tail = (buffer_tail + 1) % BufferCount;
 }
 

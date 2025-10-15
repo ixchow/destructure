@@ -1,5 +1,6 @@
 #include "Texture.hpp"
 #include "Graphics.hpp"
+#include "GLExtensions.hpp"
 
 #include <png.h>
 
@@ -10,7 +11,7 @@ using std::endl;
 
 namespace Graphics {
 
-CachedTexture::CachedTexture(string const &_filename, bool _pad) : filename(_filename), pad(_pad) {
+CachedTexture::CachedTexture(string const &_filename, bool _pad, bool _flip) : filename(_filename), pad(_pad), flip(_flip) {
 	id = TEXTURE_ID;
 	obj = 0;
 	w = h = 0;
@@ -25,6 +26,8 @@ CachedTexture::~CachedTexture() {
 		obj = 0;
 	}
 }
+
+REQUEST_GL_EXTENSION( GL_ARB_texture_non_power_of_two );
 
 void CachedTexture::reload() {
 	//..... load file ......
@@ -64,12 +67,16 @@ void CachedTexture::reload() {
 		png_read_info(png, info);
 		w = png_get_image_width(png, info);
 		h = png_get_image_height(png, info);
-		if (pad) {
+		{ //find power-of-two dimensions...
 			tw = 1;
 			while (tw < w) tw *= 2;
 			th = 1;
 			while (th < h) th *= 2;
-		} else {
+		}
+		if (!pad && (tw != w || th != h)) {
+			if (!have_ARB_texture_non_power_of_two()) {
+				cerr << "WARNING: trying to load texture of size " << w << " x " << h << ", but non-power-of-two textures not supported." << endl;
+			}
 			tw = w;
 			th = h;
 		}
@@ -107,15 +114,25 @@ void CachedTexture::reload() {
 		}
 
 		unsigned int pixelbytes = rowbytes / w;
-		data = new unsigned char[th*pixelbytes*tw];
+		assert(rowbytes == pixelbytes * w); //sanity check, should have bailed earlier if this was the case.
+		data = new uint8_t[th*tw*pixelbytes];
 		row_pointers = new png_bytep[th];
-		for (unsigned int r = 0; r < th; ++r) {
-			row_pointers[r] = (png_bytep)(&data[r*pixelbytes*tw]);
+		if (flip) {
+			//texture origin goes top-left, as in most images:
+			for (unsigned int r = 0; r < th; ++r) {
+				row_pointers[r] = (png_bytep)(data + r*pixelbytes*tw);
+			}
+		} else {
+			//texture origin goes bottom-left, as GL says:
+			for (unsigned int r = 0; r < th; ++r) {
+				row_pointers[th-1-r] = (png_bytep)(data + r*tw*pixelbytes);
+			}
 		}
 		png_read_image(png, row_pointers);
 		png_destroy_read_struct(&png, &info, NULL);
 		fclose(fp);
 		delete[] row_pointers;
+
 		if (pad && h != 0 && w != 0) {
 			//duplicate the last column accross the texture:
 			for (unsigned int r = 0; r < h; ++r) {
@@ -139,7 +156,11 @@ void CachedTexture::reload() {
 	glTexParameteri(GL_TEXTURE_2D, GL_GENERATE_MIPMAP, GL_TRUE);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+	glPushClientAttrib(GL_CLIENT_PIXEL_STORE_BIT);
+	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 	glTexImage2D(GL_TEXTURE_2D, 0, internal_format, tw, th, 0, data_format, GL_UNSIGNED_BYTE, data);
+	glBindTexture(GL_TEXTURE_2D, 0);
+	glPopClientAttrib();
 	delete[] data;
 
 	loaded = true;
@@ -147,12 +168,15 @@ void CachedTexture::reload() {
 
 }
 
-CacheRef< CachedTexture > get_texture(string const &filename, bool pad) {
-	string key = "texture:" + (pad?'1':'0') + filename;
+CacheRef< CachedTexture > get_texture(string const &filename, bool pad, bool flip) {
+	string key = "texture:";
+	key += (pad?'1':'0');
+	key += (flip?'1':'0');
+	key += filename;
 	CacheRef< CachedTexture > ret(NULL);
 	CachedTexture *item = (CachedTexture *)get_cache().get_item(key);
 	if (!item) {
-		item = new CachedTexture(filename, pad);
+		item = new CachedTexture(filename, pad, flip);
 		if (!item->loaded) {
 			cerr << "Texture loading failed for " << filename << "." << endl;
 			delete item;

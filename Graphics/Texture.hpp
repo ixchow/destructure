@@ -17,11 +17,11 @@ const unsigned int TEXTURE_ID = 0xabadbad1;
 
 class CachedTexture : public CachableItem {
 public:
-	CachedTexture(string const &filename, bool pad);
+	CachedTexture(string const &filename, bool pad, bool flip);
 	virtual ~CachedTexture();
 	virtual void reload();
 	string filename;
-	bool pad;
+	bool pad, flip;
 	GLuint obj;
 	unsigned int w,h;
 	unsigned int tw, th; //if pad == true, then texture has been padded to a power of two and is really tw x th.
@@ -30,7 +30,7 @@ public:
 typedef CacheRef< CachedTexture > TextureRef;
 
 //One of these is the function you (Mme. User) need to call:
-TextureRef get_texture(string const &filename, bool pad = false);
+TextureRef get_texture(string const &filename, bool pad = false, bool flip = true);
 
 } //namespace Graphics
 

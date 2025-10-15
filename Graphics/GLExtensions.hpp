@@ -41,6 +41,61 @@ public:                                \
 
 //Now on to the guts of the thing...
 
+//  ...for GL_AMD_performance_monitor:
+namespace GL_AMD_performance_monitor_NAMESPACE {
+	extern PFNGLBEGINPERFMONITORAMDPROC glBeginPerfMonitorAMD;
+	extern PFNGLDELETEPERFMONITORSAMDPROC glDeletePerfMonitorsAMD;
+	extern PFNGLENDPERFMONITORAMDPROC glEndPerfMonitorAMD;
+	extern PFNGLGENPERFMONITORSAMDPROC glGenPerfMonitorsAMD;
+	extern PFNGLGETPERFMONITORCOUNTERDATAAMDPROC glGetPerfMonitorCounterDataAMD;
+	extern PFNGLGETPERFMONITORCOUNTERINFOAMDPROC glGetPerfMonitorCounterInfoAMD;
+	extern PFNGLGETPERFMONITORCOUNTERSAMDPROC glGetPerfMonitorCountersAMD;
+	extern PFNGLGETPERFMONITORCOUNTERSTRINGAMDPROC glGetPerfMonitorCounterStringAMD;
+	extern PFNGLGETPERFMONITORGROUPSAMDPROC glGetPerfMonitorGroupsAMD;
+	extern PFNGLGETPERFMONITORGROUPSTRINGAMDPROC glGetPerfMonitorGroupStringAMD;
+	extern PFNGLSELECTPERFMONITORCOUNTERSAMDPROC glSelectPerfMonitorCountersAMD;
+
+	extern bool have_AMD_performance_monitor(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_AMD_performance_monitor_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_AMD_performance_monitor_NAMESPACE
+
+//  ...for GL_AMD_texture_texture4:
+namespace GL_AMD_texture_texture4_NAMESPACE {
+
+	extern bool have_AMD_texture_texture4(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_AMD_texture_texture4_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_AMD_texture_texture4_NAMESPACE
+
+//  ...for GL_AMD_vertex_shader_tesselator:
+namespace GL_AMD_vertex_shader_tesselator_NAMESPACE {
+	extern PFNGLTESSELLATIONFACTORAMDPROC glTessellationFactorAMD;
+	extern PFNGLTESSELLATIONMODEAMDPROC glTessellationModeAMD;
+
+	extern bool have_AMD_vertex_shader_tesselator(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_AMD_vertex_shader_tesselator_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_AMD_vertex_shader_tesselator_NAMESPACE
+
 //  ...for GL_APPLE_client_storage:
 namespace GL_APPLE_client_storage_NAMESPACE {
 
@@ -95,6 +150,22 @@ namespace GL_APPLE_fence_NAMESPACE {
 		static void request(); //tries to load.
 	};
 } //GL_APPLE_fence_NAMESPACE
+
+//  ...for GL_APPLE_flush_buffer_range:
+namespace GL_APPLE_flush_buffer_range_NAMESPACE {
+	extern PFNGLBUFFERPARAMETERIAPPLEPROC glBufferParameteriAPPLE;
+	extern PFNGLFLUSHMAPPEDBUFFERRANGEAPPLEPROC glFlushMappedBufferRangeAPPLE;
+
+	extern bool have_APPLE_flush_buffer_range(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_APPLE_flush_buffer_range_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_APPLE_flush_buffer_range_NAMESPACE
 
 //  ...for GL_APPLE_specular_vector:
 namespace GL_APPLE_specular_vector_NAMESPACE {
@@ -188,6 +259,49 @@ namespace GL_ARB_color_buffer_float_NAMESPACE {
 	};
 } //GL_ARB_color_buffer_float_NAMESPACE
 
+//  ...for GL_ARB_compatibility:
+namespace GL_ARB_compatibility_NAMESPACE {
+
+	extern bool have_ARB_compatibility(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_ARB_compatibility_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_ARB_compatibility_NAMESPACE
+
+//  ...for GL_ARB_copy_buffer:
+namespace GL_ARB_copy_buffer_NAMESPACE {
+	extern PFNGLCOPYBUFFERSUBDATAPROC glCopyBufferSubData;
+
+	extern bool have_ARB_copy_buffer(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_ARB_copy_buffer_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_ARB_copy_buffer_NAMESPACE
+
+//  ...for GL_ARB_depth_buffer_float:
+namespace GL_ARB_depth_buffer_float_NAMESPACE {
+
+	extern bool have_ARB_depth_buffer_float(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_ARB_depth_buffer_float_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_ARB_depth_buffer_float_NAMESPACE
+
 //  ...for GL_ARB_depth_texture:
 namespace GL_ARB_depth_texture_NAMESPACE {
 
@@ -216,6 +330,22 @@ namespace GL_ARB_draw_buffers_NAMESPACE {
 		static void request(); //tries to load.
 	};
 } //GL_ARB_draw_buffers_NAMESPACE
+
+//  ...for GL_ARB_draw_instanced:
+namespace GL_ARB_draw_instanced_NAMESPACE {
+	extern PFNGLDRAWARRAYSINSTANCEDARBPROC glDrawArraysInstancedARB;
+	extern PFNGLDRAWELEMENTSINSTANCEDARBPROC glDrawElementsInstancedARB;
+
+	extern bool have_ARB_draw_instanced(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_ARB_draw_instanced_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_ARB_draw_instanced_NAMESPACE
 
 //  ...for GL_ARB_fragment_program:
 namespace GL_ARB_fragment_program_NAMESPACE {
@@ -259,6 +389,86 @@ namespace GL_ARB_fragment_shader_NAMESPACE {
 	};
 } //GL_ARB_fragment_shader_NAMESPACE
 
+//  ...for GL_ARB_framebuffer_object:
+namespace GL_ARB_framebuffer_object_NAMESPACE {
+	extern PFNGLBINDFRAMEBUFFERPROC glBindFramebuffer;
+	extern PFNGLBINDRENDERBUFFERPROC glBindRenderbuffer;
+	extern PFNGLBLITFRAMEBUFFERPROC glBlitFramebuffer;
+	extern PFNGLCHECKFRAMEBUFFERSTATUSPROC glCheckFramebufferStatus;
+	extern PFNGLDELETEFRAMEBUFFERSPROC glDeleteFramebuffers;
+	extern PFNGLDELETERENDERBUFFERSPROC glDeleteRenderbuffers;
+	extern PFNGLFRAMEBUFFERRENDERBUFFERPROC glFramebufferRenderbuffer;
+	extern PFNGLFRAMEBUFFERTEXTURE1DPROC glFramebufferTexture1D;
+	extern PFNGLFRAMEBUFFERTEXTURE2DPROC glFramebufferTexture2D;
+	extern PFNGLFRAMEBUFFERTEXTURE3DPROC glFramebufferTexture3D;
+	extern PFNGLFRAMEBUFFERTEXTURELAYERPROC glFramebufferTextureLayer;
+	extern PFNGLGENERATEMIPMAPPROC glGenerateMipmap;
+	extern PFNGLGENFRAMEBUFFERSPROC glGenFramebuffers;
+	extern PFNGLGENRENDERBUFFERSPROC glGenRenderbuffers;
+	extern PFNGLGETFRAMEBUFFERATTACHMENTPARAMETERIVPROC glGetFramebufferAttachmentParameteriv;
+	extern PFNGLGETRENDERBUFFERPARAMETERIVPROC glGetRenderbufferParameteriv;
+	extern PFNGLISFRAMEBUFFERPROC glIsFramebuffer;
+	extern PFNGLISRENDERBUFFERPROC glIsRenderbuffer;
+	extern PFNGLRENDERBUFFERSTORAGEMULTISAMPLEPROC glRenderbufferStorageMultisample;
+	extern PFNGLRENDERBUFFERSTORAGEPROC glRenderbufferStorage;
+
+	extern bool have_ARB_framebuffer_object(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_ARB_framebuffer_object_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_ARB_framebuffer_object_NAMESPACE
+
+//  ...for GL_ARB_framebuffer_object_:
+namespace GL_ARB_framebuffer_object__NAMESPACE {
+
+	extern bool have_ARB_framebuffer_object_(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_ARB_framebuffer_object__INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_ARB_framebuffer_object__NAMESPACE
+
+//  ...for GL_ARB_framebuffer_s:
+namespace GL_ARB_framebuffer_s_NAMESPACE {
+
+	extern bool have_ARB_framebuffer_s(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_ARB_framebuffer_s_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_ARB_framebuffer_s_NAMESPACE
+
+//  ...for GL_ARB_geometry_shader4:
+namespace GL_ARB_geometry_shader4_NAMESPACE {
+	extern PFNGLFRAMEBUFFERTEXTUREARBPROC glFramebufferTextureARB;
+	extern PFNGLFRAMEBUFFERTEXTUREFACEARBPROC glFramebufferTextureFaceARB;
+	extern PFNGLFRAMEBUFFERTEXTURELAYERARBPROC glFramebufferTextureLayerARB;
+	extern PFNGLPROGRAMPARAMETERIARBPROC glProgramParameteriARB;
+
+	extern bool have_ARB_geometry_shader4(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_ARB_geometry_shader4_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_ARB_geometry_shader4_NAMESPACE
+
 //  ...for GL_ARB_half_float_pixel:
 namespace GL_ARB_half_float_pixel_NAMESPACE {
 
@@ -273,6 +483,20 @@ namespace GL_ARB_half_float_pixel_NAMESPACE {
 	};
 } //GL_ARB_half_float_pixel_NAMESPACE
 
+//  ...for GL_ARB_half_float_vertex:
+namespace GL_ARB_half_float_vertex_NAMESPACE {
+
+	extern bool have_ARB_half_float_vertex(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_ARB_half_float_vertex_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_ARB_half_float_vertex_NAMESPACE
+
 //  ...for GL_ARB_imaging:
 namespace GL_ARB_imaging_NAMESPACE {
 
@@ -286,6 +510,51 @@ namespace GL_ARB_imaging_NAMESPACE {
 		static void request(); //tries to load.
 	};
 } //GL_ARB_imaging_NAMESPACE
+
+//  ...for GL_ARB_imaging_:
+namespace GL_ARB_imaging__NAMESPACE {
+
+	extern bool have_ARB_imaging_(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_ARB_imaging__INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_ARB_imaging__NAMESPACE
+
+//  ...for GL_ARB_instanced_arrays:
+namespace GL_ARB_instanced_arrays_NAMESPACE {
+	extern PFNGLVERTEXATTRIBDIVISORARBPROC glVertexAttribDivisorARB;
+
+	extern bool have_ARB_instanced_arrays(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_ARB_instanced_arrays_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_ARB_instanced_arrays_NAMESPACE
+
+//  ...for GL_ARB_map_buffer_range:
+namespace GL_ARB_map_buffer_range_NAMESPACE {
+	extern PFNGLFLUSHMAPPEDBUFFERRANGEPROC glFlushMappedBufferRange;
+	extern PFNGLMAPBUFFERRANGEPROC glMapBufferRange;
+
+	extern bool have_ARB_map_buffer_range(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_ARB_map_buffer_range_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_ARB_map_buffer_range_NAMESPACE
 
 //  ...for GL_ARB_matrix_palette:
 namespace GL_ARB_matrix_palette_NAMESPACE {
@@ -544,6 +813,21 @@ namespace GL_ARB_texture_border_clamp_NAMESPACE {
 	};
 } //GL_ARB_texture_border_clamp_NAMESPACE
 
+//  ...for GL_ARB_texture_buffer_object:
+namespace GL_ARB_texture_buffer_object_NAMESPACE {
+	extern PFNGLTEXBUFFERARBPROC glTexBufferARB;
+
+	extern bool have_ARB_texture_buffer_object(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_ARB_texture_buffer_object_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_ARB_texture_buffer_object_NAMESPACE
+
 //  ...for GL_ARB_texture_compression:
 namespace GL_ARB_texture_compression_NAMESPACE {
 	extern PFNGLCOMPRESSEDTEXIMAGE1DARBPROC glCompressedTexImage1DARB;
@@ -564,6 +848,20 @@ namespace GL_ARB_texture_compression_NAMESPACE {
 		static void request(); //tries to load.
 	};
 } //GL_ARB_texture_compression_NAMESPACE
+
+//  ...for GL_ARB_texture_compression_rgtc:
+namespace GL_ARB_texture_compression_rgtc_NAMESPACE {
+
+	extern bool have_ARB_texture_compression_rgtc(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_ARB_texture_compression_rgtc_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_ARB_texture_compression_rgtc_NAMESPACE
 
 //  ...for GL_ARB_texture_cube_map:
 namespace GL_ARB_texture_cube_map_NAMESPACE {
@@ -691,6 +989,20 @@ namespace GL_ARB_texture_rectangle_NAMESPACE {
 	};
 } //GL_ARB_texture_rectangle_NAMESPACE
 
+//  ...for GL_ARB_texture_rg:
+namespace GL_ARB_texture_rg_NAMESPACE {
+
+	extern bool have_ARB_texture_rg(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_ARB_texture_rg_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_ARB_texture_rg_NAMESPACE
+
 //  ...for GL_ARB_transpose_matrix:
 namespace GL_ARB_transpose_matrix_NAMESPACE {
 	extern PFNGLLOADTRANSPOSEMATRIXDARBPROC glLoadTransposeMatrixdARB;
@@ -708,6 +1020,45 @@ namespace GL_ARB_transpose_matrix_NAMESPACE {
 		static void request(); //tries to load.
 	};
 } //GL_ARB_transpose_matrix_NAMESPACE
+
+//  ...for GL_ARB_uniform_buffer_object:
+namespace GL_ARB_uniform_buffer_object_NAMESPACE {
+	extern PFNGLGETACTIVEUNIFORMBLOCKIVPROC glGetActiveUniformBlockiv;
+	extern PFNGLGETACTIVEUNIFORMBLOCKNAMEPROC glGetActiveUniformBlockName;
+	extern PFNGLGETACTIVEUNIFORMNAMEPROC glGetActiveUniformName;
+	extern PFNGLGETACTIVEUNIFORMSIVPROC glGetActiveUniformsiv;
+	extern PFNGLGETUNIFORMBLOCKINDEXPROC glGetUniformBlockIndex;
+	extern PFNGLGETUNIFORMINDICESPROC glGetUniformIndices;
+	extern PFNGLUNIFORMBLOCKBINDINGPROC glUniformBlockBinding;
+
+	extern bool have_ARB_uniform_buffer_object(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_ARB_uniform_buffer_object_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_ARB_uniform_buffer_object_NAMESPACE
+
+//  ...for GL_ARB_vertex_array_object:
+namespace GL_ARB_vertex_array_object_NAMESPACE {
+	extern PFNGLBINDVERTEXARRAYPROC glBindVertexArray;
+	extern PFNGLDELETEVERTEXARRAYSPROC glDeleteVertexArrays;
+	extern PFNGLGENVERTEXARRAYSPROC glGenVertexArrays;
+	extern PFNGLISVERTEXARRAYPROC glIsVertexArray;
+
+	extern bool have_ARB_vertex_array_object(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_ARB_vertex_array_object_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_ARB_vertex_array_object_NAMESPACE
 
 //  ...for GL_ARB_vertex_blend:
 namespace GL_ARB_vertex_blend_NAMESPACE {
@@ -975,6 +1326,20 @@ namespace GL_ATI_map_object_buffer_NAMESPACE {
 	};
 } //GL_ATI_map_object_buffer_NAMESPACE
 
+//  ...for GL_ATI_meminfo:
+namespace GL_ATI_meminfo_NAMESPACE {
+
+	extern bool have_ATI_meminfo(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_ATI_meminfo_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_ATI_meminfo_NAMESPACE
+
 //  ...for GL_ATI_pixel_format_float:
 namespace GL_ATI_pixel_format_float_NAMESPACE {
 
@@ -1221,6 +1586,23 @@ namespace GL_EXT_bgra_NAMESPACE {
 	};
 } //GL_EXT_bgra_NAMESPACE
 
+//  ...for GL_EXT_bindable_uniform:
+namespace GL_EXT_bindable_uniform_NAMESPACE {
+	extern PFNGLGETUNIFORMBUFFERSIZEEXTPROC glGetUniformBufferSizeEXT;
+	extern PFNGLGETUNIFORMOFFSETEXTPROC glGetUniformOffsetEXT;
+	extern PFNGLUNIFORMBUFFEREXTPROC glUniformBufferEXT;
+
+	extern bool have_EXT_bindable_uniform(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_bindable_uniform_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_bindable_uniform_NAMESPACE
+
 //  ...for GL_EXT_blend_color:
 namespace GL_EXT_blend_color_NAMESPACE {
 	extern PFNGLBLENDCOLOREXTPROC glBlendColorEXT;
@@ -1336,20 +1718,6 @@ namespace GL_EXT_cmyka_NAMESPACE {
 		static void request(); //tries to load.
 	};
 } //GL_EXT_cmyka_NAMESPACE
-
-//  ...for GL_EXT_color_matrix:
-namespace GL_EXT_color_matrix_NAMESPACE {
-
-	extern bool have_EXT_color_matrix(); //<- for your use.
-
-	//internal book-keeping stuff:
-	class GL_EXT_color_matrix_INTERNALS {
-	public:
-		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
-		static void require(); //sees if it can load, then asserts have().
-		static void request(); //tries to load.
-	};
-} //GL_EXT_color_matrix_NAMESPACE
 
 //  ...for GL_EXT_color_subtable:
 namespace GL_EXT_color_subtable_NAMESPACE {
@@ -1496,6 +1864,242 @@ namespace GL_EXT_depth_bounds_test_NAMESPACE {
 	};
 } //GL_EXT_depth_bounds_test_NAMESPACE
 
+//  ...for GL_EXT_direct_state_access:
+namespace GL_EXT_direct_state_access_NAMESPACE {
+	extern PFNGLBINDMULTITEXTUREEXTPROC glBindMultiTextureEXT;
+	extern PFNGLCHECKNAMEDFRAMEBUFFERSTATUSEXTPROC glCheckNamedFramebufferStatusEXT;
+	extern PFNGLCLIENTATTRIBDEFAULTEXTPROC glClientAttribDefaultEXT;
+	extern PFNGLCOMPRESSEDMULTITEXIMAGE1DEXTPROC glCompressedMultiTexImage1DEXT;
+	extern PFNGLCOMPRESSEDMULTITEXIMAGE2DEXTPROC glCompressedMultiTexImage2DEXT;
+	extern PFNGLCOMPRESSEDMULTITEXIMAGE3DEXTPROC glCompressedMultiTexImage3DEXT;
+	extern PFNGLCOMPRESSEDMULTITEXSUBIMAGE1DEXTPROC glCompressedMultiTexSubImage1DEXT;
+	extern PFNGLCOMPRESSEDMULTITEXSUBIMAGE2DEXTPROC glCompressedMultiTexSubImage2DEXT;
+	extern PFNGLCOMPRESSEDMULTITEXSUBIMAGE3DEXTPROC glCompressedMultiTexSubImage3DEXT;
+	extern PFNGLCOMPRESSEDTEXTUREIMAGE1DEXTPROC glCompressedTextureImage1DEXT;
+	extern PFNGLCOMPRESSEDTEXTUREIMAGE2DEXTPROC glCompressedTextureImage2DEXT;
+	extern PFNGLCOMPRESSEDTEXTUREIMAGE3DEXTPROC glCompressedTextureImage3DEXT;
+	extern PFNGLCOMPRESSEDTEXTURESUBIMAGE1DEXTPROC glCompressedTextureSubImage1DEXT;
+	extern PFNGLCOMPRESSEDTEXTURESUBIMAGE2DEXTPROC glCompressedTextureSubImage2DEXT;
+	extern PFNGLCOMPRESSEDTEXTURESUBIMAGE3DEXTPROC glCompressedTextureSubImage3DEXT;
+	extern PFNGLCOPYMULTITEXIMAGE1DEXTPROC glCopyMultiTexImage1DEXT;
+	extern PFNGLCOPYMULTITEXIMAGE2DEXTPROC glCopyMultiTexImage2DEXT;
+	extern PFNGLCOPYMULTITEXSUBIMAGE1DEXTPROC glCopyMultiTexSubImage1DEXT;
+	extern PFNGLCOPYMULTITEXSUBIMAGE2DEXTPROC glCopyMultiTexSubImage2DEXT;
+	extern PFNGLCOPYMULTITEXSUBIMAGE3DEXTPROC glCopyMultiTexSubImage3DEXT;
+	extern PFNGLCOPYTEXTUREIMAGE1DEXTPROC glCopyTextureImage1DEXT;
+	extern PFNGLCOPYTEXTUREIMAGE2DEXTPROC glCopyTextureImage2DEXT;
+	extern PFNGLCOPYTEXTURESUBIMAGE1DEXTPROC glCopyTextureSubImage1DEXT;
+	extern PFNGLCOPYTEXTURESUBIMAGE2DEXTPROC glCopyTextureSubImage2DEXT;
+	extern PFNGLCOPYTEXTURESUBIMAGE3DEXTPROC glCopyTextureSubImage3DEXT;
+	extern PFNGLDISABLECLIENTSTATEINDEXEDEXTPROC glDisableClientStateIndexedEXT;
+	extern PFNGLENABLECLIENTSTATEINDEXEDEXTPROC glEnableClientStateIndexedEXT;
+	extern PFNGLFRAMEBUFFERDRAWBUFFEREXTPROC glFramebufferDrawBufferEXT;
+	extern PFNGLFRAMEBUFFERDRAWBUFFERSEXTPROC glFramebufferDrawBuffersEXT;
+	extern PFNGLFRAMEBUFFERREADBUFFEREXTPROC glFramebufferReadBufferEXT;
+	extern PFNGLGENERATEMULTITEXMIPMAPEXTPROC glGenerateMultiTexMipmapEXT;
+	extern PFNGLGENERATETEXTUREMIPMAPEXTPROC glGenerateTextureMipmapEXT;
+	extern PFNGLGETCOMPRESSEDMULTITEXIMAGEEXTPROC glGetCompressedMultiTexImageEXT;
+	extern PFNGLGETCOMPRESSEDTEXTUREIMAGEEXTPROC glGetCompressedTextureImageEXT;
+	extern PFNGLGETDOUBLEINDEXEDVEXTPROC glGetDoubleIndexedvEXT;
+	extern PFNGLGETFLOATINDEXEDVEXTPROC glGetFloatIndexedvEXT;
+	extern PFNGLGETFRAMEBUFFERPARAMETERIVEXTPROC glGetFramebufferParameterivEXT;
+	extern PFNGLGETMULTITEXENVFVEXTPROC glGetMultiTexEnvfvEXT;
+	extern PFNGLGETMULTITEXENVIVEXTPROC glGetMultiTexEnvivEXT;
+	extern PFNGLGETMULTITEXGENDVEXTPROC glGetMultiTexGendvEXT;
+	extern PFNGLGETMULTITEXGENFVEXTPROC glGetMultiTexGenfvEXT;
+	extern PFNGLGETMULTITEXGENIVEXTPROC glGetMultiTexGenivEXT;
+	extern PFNGLGETMULTITEXIMAGEEXTPROC glGetMultiTexImageEXT;
+	extern PFNGLGETMULTITEXLEVELPARAMETERFVEXTPROC glGetMultiTexLevelParameterfvEXT;
+	extern PFNGLGETMULTITEXLEVELPARAMETERIVEXTPROC glGetMultiTexLevelParameterivEXT;
+	extern PFNGLGETMULTITEXPARAMETERFVEXTPROC glGetMultiTexParameterfvEXT;
+	extern PFNGLGETMULTITEXPARAMETERIIVEXTPROC glGetMultiTexParameterIivEXT;
+	extern PFNGLGETMULTITEXPARAMETERIUIVEXTPROC glGetMultiTexParameterIuivEXT;
+	extern PFNGLGETMULTITEXPARAMETERIVEXTPROC glGetMultiTexParameterivEXT;
+	extern PFNGLGETNAMEDBUFFERPARAMETERIVEXTPROC glGetNamedBufferParameterivEXT;
+	extern PFNGLGETNAMEDBUFFERPOINTERVEXTPROC glGetNamedBufferPointervEXT;
+	extern PFNGLGETNAMEDBUFFERSUBDATAEXTPROC glGetNamedBufferSubDataEXT;
+	extern PFNGLGETNAMEDFRAMEBUFFERATTACHMENTPARAMETERIVEXTPROC glGetNamedFramebufferAttachmentParameterivEXT;
+	extern PFNGLGETNAMEDPROGRAMIVEXTPROC glGetNamedProgramivEXT;
+	extern PFNGLGETNAMEDPROGRAMLOCALPARAMETERDVEXTPROC glGetNamedProgramLocalParameterdvEXT;
+	extern PFNGLGETNAMEDPROGRAMLOCALPARAMETERFVEXTPROC glGetNamedProgramLocalParameterfvEXT;
+	extern PFNGLGETNAMEDPROGRAMLOCALPARAMETERIIVEXTPROC glGetNamedProgramLocalParameterIivEXT;
+	extern PFNGLGETNAMEDPROGRAMLOCALPARAMETERIUIVEXTPROC glGetNamedProgramLocalParameterIuivEXT;
+	extern PFNGLGETNAMEDPROGRAMSTRINGEXTPROC glGetNamedProgramStringEXT;
+	extern PFNGLGETNAMEDRENDERBUFFERPARAMETERIVEXTPROC glGetNamedRenderbufferParameterivEXT;
+	extern PFNGLGETPOINTERINDEXEDVEXTPROC glGetPointerIndexedvEXT;
+	extern PFNGLGETTEXTUREIMAGEEXTPROC glGetTextureImageEXT;
+	extern PFNGLGETTEXTURELEVELPARAMETERFVEXTPROC glGetTextureLevelParameterfvEXT;
+	extern PFNGLGETTEXTURELEVELPARAMETERIVEXTPROC glGetTextureLevelParameterivEXT;
+	extern PFNGLGETTEXTUREPARAMETERFVEXTPROC glGetTextureParameterfvEXT;
+	extern PFNGLGETTEXTUREPARAMETERIIVEXTPROC glGetTextureParameterIivEXT;
+	extern PFNGLGETTEXTUREPARAMETERIUIVEXTPROC glGetTextureParameterIuivEXT;
+	extern PFNGLGETTEXTUREPARAMETERIVEXTPROC glGetTextureParameterivEXT;
+	extern PFNGLMAPNAMEDBUFFEREXTPROC glMapNamedBufferEXT;
+	extern PFNGLMATRIXFRUSTUMEXTPROC glMatrixFrustumEXT;
+	extern PFNGLMATRIXLOADDEXTPROC glMatrixLoaddEXT;
+	extern PFNGLMATRIXLOADFEXTPROC glMatrixLoadfEXT;
+	extern PFNGLMATRIXLOADIDENTITYEXTPROC glMatrixLoadIdentityEXT;
+	extern PFNGLMATRIXLOADTRANSPOSEDEXTPROC glMatrixLoadTransposedEXT;
+	extern PFNGLMATRIXLOADTRANSPOSEFEXTPROC glMatrixLoadTransposefEXT;
+	extern PFNGLMATRIXMULTDEXTPROC glMatrixMultdEXT;
+	extern PFNGLMATRIXMULTFEXTPROC glMatrixMultfEXT;
+	extern PFNGLMATRIXMULTTRANSPOSEDEXTPROC glMatrixMultTransposedEXT;
+	extern PFNGLMATRIXMULTTRANSPOSEFEXTPROC glMatrixMultTransposefEXT;
+	extern PFNGLMATRIXORTHOEXTPROC glMatrixOrthoEXT;
+	extern PFNGLMATRIXPOPEXTPROC glMatrixPopEXT;
+	extern PFNGLMATRIXPUSHEXTPROC glMatrixPushEXT;
+	extern PFNGLMATRIXROTATEDEXTPROC glMatrixRotatedEXT;
+	extern PFNGLMATRIXROTATEFEXTPROC glMatrixRotatefEXT;
+	extern PFNGLMATRIXSCALEDEXTPROC glMatrixScaledEXT;
+	extern PFNGLMATRIXSCALEFEXTPROC glMatrixScalefEXT;
+	extern PFNGLMATRIXTRANSLATEDEXTPROC glMatrixTranslatedEXT;
+	extern PFNGLMATRIXTRANSLATEFEXTPROC glMatrixTranslatefEXT;
+	extern PFNGLMULTITEXBUFFEREXTPROC glMultiTexBufferEXT;
+	extern PFNGLMULTITEXCOORDPOINTEREXTPROC glMultiTexCoordPointerEXT;
+	extern PFNGLMULTITEXENVFEXTPROC glMultiTexEnvfEXT;
+	extern PFNGLMULTITEXENVFVEXTPROC glMultiTexEnvfvEXT;
+	extern PFNGLMULTITEXENVIEXTPROC glMultiTexEnviEXT;
+	extern PFNGLMULTITEXENVIVEXTPROC glMultiTexEnvivEXT;
+	extern PFNGLMULTITEXGENDEXTPROC glMultiTexGendEXT;
+	extern PFNGLMULTITEXGENDVEXTPROC glMultiTexGendvEXT;
+	extern PFNGLMULTITEXGENFEXTPROC glMultiTexGenfEXT;
+	extern PFNGLMULTITEXGENFVEXTPROC glMultiTexGenfvEXT;
+	extern PFNGLMULTITEXGENIEXTPROC glMultiTexGeniEXT;
+	extern PFNGLMULTITEXGENIVEXTPROC glMultiTexGenivEXT;
+	extern PFNGLMULTITEXIMAGE1DEXTPROC glMultiTexImage1DEXT;
+	extern PFNGLMULTITEXIMAGE2DEXTPROC glMultiTexImage2DEXT;
+	extern PFNGLMULTITEXIMAGE3DEXTPROC glMultiTexImage3DEXT;
+	extern PFNGLMULTITEXPARAMETERFEXTPROC glMultiTexParameterfEXT;
+	extern PFNGLMULTITEXPARAMETERFVEXTPROC glMultiTexParameterfvEXT;
+	extern PFNGLMULTITEXPARAMETERIEXTPROC glMultiTexParameteriEXT;
+	extern PFNGLMULTITEXPARAMETERIIVEXTPROC glMultiTexParameterIivEXT;
+	extern PFNGLMULTITEXPARAMETERIUIVEXTPROC glMultiTexParameterIuivEXT;
+	extern PFNGLMULTITEXPARAMETERIVEXTPROC glMultiTexParameterivEXT;
+	extern PFNGLMULTITEXRENDERBUFFEREXTPROC glMultiTexRenderbufferEXT;
+	extern PFNGLMULTITEXSUBIMAGE1DEXTPROC glMultiTexSubImage1DEXT;
+	extern PFNGLMULTITEXSUBIMAGE2DEXTPROC glMultiTexSubImage2DEXT;
+	extern PFNGLMULTITEXSUBIMAGE3DEXTPROC glMultiTexSubImage3DEXT;
+	extern PFNGLNAMEDBUFFERDATAEXTPROC glNamedBufferDataEXT;
+	extern PFNGLNAMEDBUFFERSUBDATAEXTPROC glNamedBufferSubDataEXT;
+	extern PFNGLNAMEDFRAMEBUFFERRENDERBUFFEREXTPROC glNamedFramebufferRenderbufferEXT;
+	extern PFNGLNAMEDFRAMEBUFFERTEXTURE1DEXTPROC glNamedFramebufferTexture1DEXT;
+	extern PFNGLNAMEDFRAMEBUFFERTEXTURE2DEXTPROC glNamedFramebufferTexture2DEXT;
+	extern PFNGLNAMEDFRAMEBUFFERTEXTURE3DEXTPROC glNamedFramebufferTexture3DEXT;
+	extern PFNGLNAMEDFRAMEBUFFERTEXTUREEXTPROC glNamedFramebufferTextureEXT;
+	extern PFNGLNAMEDFRAMEBUFFERTEXTUREFACEEXTPROC glNamedFramebufferTextureFaceEXT;
+	extern PFNGLNAMEDFRAMEBUFFERTEXTURELAYEREXTPROC glNamedFramebufferTextureLayerEXT;
+	extern PFNGLNAMEDPROGRAMLOCALPARAMETER4DEXTPROC glNamedProgramLocalParameter4dEXT;
+	extern PFNGLNAMEDPROGRAMLOCALPARAMETER4DVEXTPROC glNamedProgramLocalParameter4dvEXT;
+	extern PFNGLNAMEDPROGRAMLOCALPARAMETER4FEXTPROC glNamedProgramLocalParameter4fEXT;
+	extern PFNGLNAMEDPROGRAMLOCALPARAMETER4FVEXTPROC glNamedProgramLocalParameter4fvEXT;
+	extern PFNGLNAMEDPROGRAMLOCALPARAMETERI4IEXTPROC glNamedProgramLocalParameterI4iEXT;
+	extern PFNGLNAMEDPROGRAMLOCALPARAMETERI4IVEXTPROC glNamedProgramLocalParameterI4ivEXT;
+	extern PFNGLNAMEDPROGRAMLOCALPARAMETERI4UIEXTPROC glNamedProgramLocalParameterI4uiEXT;
+	extern PFNGLNAMEDPROGRAMLOCALPARAMETERI4UIVEXTPROC glNamedProgramLocalParameterI4uivEXT;
+	extern PFNGLNAMEDPROGRAMLOCALPARAMETERS4FVEXTPROC glNamedProgramLocalParameters4fvEXT;
+	extern PFNGLNAMEDPROGRAMLOCALPARAMETERSI4IVEXTPROC glNamedProgramLocalParametersI4ivEXT;
+	extern PFNGLNAMEDPROGRAMLOCALPARAMETERSI4UIVEXTPROC glNamedProgramLocalParametersI4uivEXT;
+	extern PFNGLNAMEDPROGRAMSTRINGEXTPROC glNamedProgramStringEXT;
+	extern PFNGLNAMEDRENDERBUFFERSTORAGEEXTPROC glNamedRenderbufferStorageEXT;
+	extern PFNGLNAMEDRENDERBUFFERSTORAGEMULTISAMPLECOVERAGEEXTPROC glNamedRenderbufferStorageMultisampleCoverageEXT;
+	extern PFNGLNAMEDRENDERBUFFERSTORAGEMULTISAMPLEEXTPROC glNamedRenderbufferStorageMultisampleEXT;
+	extern PFNGLPROGRAMUNIFORM1FEXTPROC glProgramUniform1fEXT;
+	extern PFNGLPROGRAMUNIFORM1FVEXTPROC glProgramUniform1fvEXT;
+	extern PFNGLPROGRAMUNIFORM1IEXTPROC glProgramUniform1iEXT;
+	extern PFNGLPROGRAMUNIFORM1IVEXTPROC glProgramUniform1ivEXT;
+	extern PFNGLPROGRAMUNIFORM1UIEXTPROC glProgramUniform1uiEXT;
+	extern PFNGLPROGRAMUNIFORM1UIVEXTPROC glProgramUniform1uivEXT;
+	extern PFNGLPROGRAMUNIFORM2FEXTPROC glProgramUniform2fEXT;
+	extern PFNGLPROGRAMUNIFORM2FVEXTPROC glProgramUniform2fvEXT;
+	extern PFNGLPROGRAMUNIFORM2IEXTPROC glProgramUniform2iEXT;
+	extern PFNGLPROGRAMUNIFORM2IVEXTPROC glProgramUniform2ivEXT;
+	extern PFNGLPROGRAMUNIFORM2UIEXTPROC glProgramUniform2uiEXT;
+	extern PFNGLPROGRAMUNIFORM2UIVEXTPROC glProgramUniform2uivEXT;
+	extern PFNGLPROGRAMUNIFORM3FEXTPROC glProgramUniform3fEXT;
+	extern PFNGLPROGRAMUNIFORM3FVEXTPROC glProgramUniform3fvEXT;
+	extern PFNGLPROGRAMUNIFORM3IEXTPROC glProgramUniform3iEXT;
+	extern PFNGLPROGRAMUNIFORM3IVEXTPROC glProgramUniform3ivEXT;
+	extern PFNGLPROGRAMUNIFORM3UIEXTPROC glProgramUniform3uiEXT;
+	extern PFNGLPROGRAMUNIFORM3UIVEXTPROC glProgramUniform3uivEXT;
+	extern PFNGLPROGRAMUNIFORM4FEXTPROC glProgramUniform4fEXT;
+	extern PFNGLPROGRAMUNIFORM4FVEXTPROC glProgramUniform4fvEXT;
+	extern PFNGLPROGRAMUNIFORM4IEXTPROC glProgramUniform4iEXT;
+	extern PFNGLPROGRAMUNIFORM4IVEXTPROC glProgramUniform4ivEXT;
+	extern PFNGLPROGRAMUNIFORM4UIEXTPROC glProgramUniform4uiEXT;
+	extern PFNGLPROGRAMUNIFORM4UIVEXTPROC glProgramUniform4uivEXT;
+	extern PFNGLPROGRAMUNIFORMMATRIX2FVEXTPROC glProgramUniformMatrix2fvEXT;
+	extern PFNGLPROGRAMUNIFORMMATRIX2X3FVEXTPROC glProgramUniformMatrix2x3fvEXT;
+	extern PFNGLPROGRAMUNIFORMMATRIX2X4FVEXTPROC glProgramUniformMatrix2x4fvEXT;
+	extern PFNGLPROGRAMUNIFORMMATRIX3FVEXTPROC glProgramUniformMatrix3fvEXT;
+	extern PFNGLPROGRAMUNIFORMMATRIX3X2FVEXTPROC glProgramUniformMatrix3x2fvEXT;
+	extern PFNGLPROGRAMUNIFORMMATRIX3X4FVEXTPROC glProgramUniformMatrix3x4fvEXT;
+	extern PFNGLPROGRAMUNIFORMMATRIX4FVEXTPROC glProgramUniformMatrix4fvEXT;
+	extern PFNGLPROGRAMUNIFORMMATRIX4X2FVEXTPROC glProgramUniformMatrix4x2fvEXT;
+	extern PFNGLPROGRAMUNIFORMMATRIX4X3FVEXTPROC glProgramUniformMatrix4x3fvEXT;
+	extern PFNGLPUSHCLIENTATTRIBDEFAULTEXTPROC glPushClientAttribDefaultEXT;
+	extern PFNGLTEXTUREBUFFEREXTPROC glTextureBufferEXT;
+	extern PFNGLTEXTUREIMAGE1DEXTPROC glTextureImage1DEXT;
+	extern PFNGLTEXTUREIMAGE2DEXTPROC glTextureImage2DEXT;
+	extern PFNGLTEXTUREIMAGE3DEXTPROC glTextureImage3DEXT;
+	extern PFNGLTEXTUREPARAMETERFEXTPROC glTextureParameterfEXT;
+	extern PFNGLTEXTUREPARAMETERFVEXTPROC glTextureParameterfvEXT;
+	extern PFNGLTEXTUREPARAMETERIEXTPROC glTextureParameteriEXT;
+	extern PFNGLTEXTUREPARAMETERIIVEXTPROC glTextureParameterIivEXT;
+	extern PFNGLTEXTUREPARAMETERIUIVEXTPROC glTextureParameterIuivEXT;
+	extern PFNGLTEXTUREPARAMETERIVEXTPROC glTextureParameterivEXT;
+	extern PFNGLTEXTURERENDERBUFFEREXTPROC glTextureRenderbufferEXT;
+	extern PFNGLTEXTURESUBIMAGE1DEXTPROC glTextureSubImage1DEXT;
+	extern PFNGLTEXTURESUBIMAGE2DEXTPROC glTextureSubImage2DEXT;
+	extern PFNGLTEXTURESUBIMAGE3DEXTPROC glTextureSubImage3DEXT;
+	extern PFNGLUNMAPNAMEDBUFFEREXTPROC glUnmapNamedBufferEXT;
+
+	extern bool have_EXT_direct_state_access(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_direct_state_access_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_direct_state_access_NAMESPACE
+
+//  ...for GL_EXT_draw_buffers2:
+namespace GL_EXT_draw_buffers2_NAMESPACE {
+	extern PFNGLCOLORMASKINDEXEDEXTPROC glColorMaskIndexedEXT;
+	extern PFNGLDISABLEINDEXEDEXTPROC glDisableIndexedEXT;
+	extern PFNGLENABLEINDEXEDEXTPROC glEnableIndexedEXT;
+	extern PFNGLGETBOOLEANINDEXEDVEXTPROC glGetBooleanIndexedvEXT;
+	extern PFNGLGETINTEGERINDEXEDVEXTPROC glGetIntegerIndexedvEXT;
+	extern PFNGLISENABLEDINDEXEDEXTPROC glIsEnabledIndexedEXT;
+
+	extern bool have_EXT_draw_buffers2(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_draw_buffers2_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_draw_buffers2_NAMESPACE
+
+//  ...for GL_EXT_draw_instanced:
+namespace GL_EXT_draw_instanced_NAMESPACE {
+	extern PFNGLDRAWARRAYSINSTANCEDEXTPROC glDrawArraysInstancedEXT;
+	extern PFNGLDRAWELEMENTSINSTANCEDEXTPROC glDrawElementsInstancedEXT;
+
+	extern bool have_EXT_draw_instanced(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_draw_instanced_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_draw_instanced_NAMESPACE
+
 //  ...for GL_EXT_draw_range_elements:
 namespace GL_EXT_draw_range_elements_NAMESPACE {
 	extern PFNGLDRAWRANGEELEMENTSEXTPROC glDrawRangeElementsEXT;
@@ -1530,6 +2134,36 @@ namespace GL_EXT_fog_coord_NAMESPACE {
 	};
 } //GL_EXT_fog_coord_NAMESPACE
 
+//  ...for GL_EXT_framebuffer_blit:
+namespace GL_EXT_framebuffer_blit_NAMESPACE {
+	extern PFNGLBLITFRAMEBUFFEREXTPROC glBlitFramebufferEXT;
+
+	extern bool have_EXT_framebuffer_blit(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_framebuffer_blit_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_framebuffer_blit_NAMESPACE
+
+//  ...for GL_EXT_framebuffer_multisample:
+namespace GL_EXT_framebuffer_multisample_NAMESPACE {
+	extern PFNGLRENDERBUFFERSTORAGEMULTISAMPLEEXTPROC glRenderbufferStorageMultisampleEXT;
+
+	extern bool have_EXT_framebuffer_multisample(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_framebuffer_multisample_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_framebuffer_multisample_NAMESPACE
+
 //  ...for GL_EXT_framebuffer_object:
 namespace GL_EXT_framebuffer_object_NAMESPACE {
 	extern PFNGLBINDFRAMEBUFFEREXTPROC glBindFramebufferEXT;
@@ -1560,6 +2194,76 @@ namespace GL_EXT_framebuffer_object_NAMESPACE {
 		static void request(); //tries to load.
 	};
 } //GL_EXT_framebuffer_object_NAMESPACE
+
+//  ...for GL_EXT_framebuffer_s:
+namespace GL_EXT_framebuffer_s_NAMESPACE {
+
+	extern bool have_EXT_framebuffer_s(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_framebuffer_s_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_framebuffer_s_NAMESPACE
+
+//  ...for GL_EXT_geometry_shader4:
+namespace GL_EXT_geometry_shader4_NAMESPACE {
+	extern PFNGLPROGRAMPARAMETERIEXTPROC glProgramParameteriEXT;
+
+	extern bool have_EXT_geometry_shader4(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_geometry_shader4_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_geometry_shader4_NAMESPACE
+
+//  ...for GL_EXT_gpu_program_parameters:
+namespace GL_EXT_gpu_program_parameters_NAMESPACE {
+	extern PFNGLPROGRAMENVPARAMETERS4FVEXTPROC glProgramEnvParameters4fvEXT;
+	extern PFNGLPROGRAMLOCALPARAMETERS4FVEXTPROC glProgramLocalParameters4fvEXT;
+
+	extern bool have_EXT_gpu_program_parameters(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_gpu_program_parameters_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_gpu_program_parameters_NAMESPACE
+
+//  ...for GL_EXT_gpu_shader4:
+namespace GL_EXT_gpu_shader4_NAMESPACE {
+	extern PFNGLBINDFRAGDATALOCATIONEXTPROC glBindFragDataLocationEXT;
+	extern PFNGLGETFRAGDATALOCATIONEXTPROC glGetFragDataLocationEXT;
+	extern PFNGLGETUNIFORMUIVEXTPROC glGetUniformuivEXT;
+	extern PFNGLUNIFORM1UIEXTPROC glUniform1uiEXT;
+	extern PFNGLUNIFORM1UIVEXTPROC glUniform1uivEXT;
+	extern PFNGLUNIFORM2UIEXTPROC glUniform2uiEXT;
+	extern PFNGLUNIFORM2UIVEXTPROC glUniform2uivEXT;
+	extern PFNGLUNIFORM3UIEXTPROC glUniform3uiEXT;
+	extern PFNGLUNIFORM3UIVEXTPROC glUniform3uivEXT;
+	extern PFNGLUNIFORM4UIEXTPROC glUniform4uiEXT;
+	extern PFNGLUNIFORM4UIVEXTPROC glUniform4uivEXT;
+
+	extern bool have_EXT_gpu_shader4(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_gpu_shader4_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_gpu_shader4_NAMESPACE
 
 //  ...for GL_EXT_histogram:
 namespace GL_EXT_histogram_NAMESPACE {
@@ -1706,6 +2410,34 @@ namespace GL_EXT_multisample_NAMESPACE {
 	};
 } //GL_EXT_multisample_NAMESPACE
 
+//  ...for GL_EXT_packed_depth_stencil:
+namespace GL_EXT_packed_depth_stencil_NAMESPACE {
+
+	extern bool have_EXT_packed_depth_stencil(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_packed_depth_stencil_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_packed_depth_stencil_NAMESPACE
+
+//  ...for GL_EXT_packed_float:
+namespace GL_EXT_packed_float_NAMESPACE {
+
+	extern bool have_EXT_packed_float(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_packed_float_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_packed_float_NAMESPACE
+
 //  ...for GL_EXT_packed_pixels:
 namespace GL_EXT_packed_pixels_NAMESPACE {
 
@@ -1815,6 +2547,21 @@ namespace GL_EXT_polygon_offset_NAMESPACE {
 	};
 } //GL_EXT_polygon_offset_NAMESPACE
 
+//  ...for GL_EXT_provoking_vertex:
+namespace GL_EXT_provoking_vertex_NAMESPACE {
+	extern PFNGLPROVOKINGVERTEXEXTPROC glProvokingVertexEXT;
+
+	extern bool have_EXT_provoking_vertex(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_provoking_vertex_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_provoking_vertex_NAMESPACE
+
 //  ...for GL_EXT_rescale_normal:
 namespace GL_EXT_rescale_normal_NAMESPACE {
 
@@ -1902,6 +2649,21 @@ namespace GL_EXT_shared_texture_palette_NAMESPACE {
 	};
 } //GL_EXT_shared_texture_palette_NAMESPACE
 
+//  ...for GL_EXT_stencil_clear_tag:
+namespace GL_EXT_stencil_clear_tag_NAMESPACE {
+	extern PFNGLSTENCILCLEARTAGEXTPROC glStencilClearTagEXT;
+
+	extern bool have_EXT_stencil_clear_tag(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_stencil_clear_tag_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_stencil_clear_tag_NAMESPACE
+
 //  ...for GL_EXT_stencil_two_side:
 namespace GL_EXT_stencil_two_side_NAMESPACE {
 	extern PFNGLACTIVESTENCILFACEEXTPROC glActiveStencilFaceEXT;
@@ -1976,6 +2738,63 @@ namespace GL_EXT_texture3_NAMESPACE {
 		static void request(); //tries to load.
 	};
 } //GL_EXT_texture3_NAMESPACE
+
+//  ...for GL_EXT_texture_array:
+namespace GL_EXT_texture_array_NAMESPACE {
+
+	extern bool have_EXT_texture_array(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_texture_array_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_texture_array_NAMESPACE
+
+//  ...for GL_EXT_texture_buffer_object:
+namespace GL_EXT_texture_buffer_object_NAMESPACE {
+	extern PFNGLTEXBUFFEREXTPROC glTexBufferEXT;
+
+	extern bool have_EXT_texture_buffer_object(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_texture_buffer_object_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_texture_buffer_object_NAMESPACE
+
+//  ...for GL_EXT_texture_compression_latc:
+namespace GL_EXT_texture_compression_latc_NAMESPACE {
+
+	extern bool have_EXT_texture_compression_latc(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_texture_compression_latc_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_texture_compression_latc_NAMESPACE
+
+//  ...for GL_EXT_texture_compression_rgtc:
+namespace GL_EXT_texture_compression_rgtc_NAMESPACE {
+
+	extern bool have_EXT_texture_compression_rgtc(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_texture_compression_rgtc_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_texture_compression_rgtc_NAMESPACE
 
 //  ...for GL_EXT_texture_compression_s3tc:
 namespace GL_EXT_texture_compression_s3tc_NAMESPACE {
@@ -2061,6 +2880,26 @@ namespace GL_EXT_texture_filter_anisotropic_NAMESPACE {
 	};
 } //GL_EXT_texture_filter_anisotropic_NAMESPACE
 
+//  ...for GL_EXT_texture_integer:
+namespace GL_EXT_texture_integer_NAMESPACE {
+	extern PFNGLCLEARCOLORIIEXTPROC glClearColorIiEXT;
+	extern PFNGLCLEARCOLORIUIEXTPROC glClearColorIuiEXT;
+	extern PFNGLGETTEXPARAMETERIIVEXTPROC glGetTexParameterIivEXT;
+	extern PFNGLGETTEXPARAMETERIUIVEXTPROC glGetTexParameterIuivEXT;
+	extern PFNGLTEXPARAMETERIIVEXTPROC glTexParameterIivEXT;
+	extern PFNGLTEXPARAMETERIUIVEXTPROC glTexParameterIuivEXT;
+
+	extern bool have_EXT_texture_integer(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_texture_integer_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_texture_integer_NAMESPACE
+
 //  ...for GL_EXT_texture_lod_bias:
 namespace GL_EXT_texture_lod_bias_NAMESPACE {
 
@@ -2124,6 +2963,85 @@ namespace GL_EXT_texture_perturb_normal_NAMESPACE {
 	};
 } //GL_EXT_texture_perturb_normal_NAMESPACE
 
+//  ...for GL_EXT_texture_s:
+namespace GL_EXT_texture_s_NAMESPACE {
+
+	extern bool have_EXT_texture_s(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_texture_s_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_texture_s_NAMESPACE
+
+//  ...for GL_EXT_texture_shared_exponent:
+namespace GL_EXT_texture_shared_exponent_NAMESPACE {
+
+	extern bool have_EXT_texture_shared_exponent(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_texture_shared_exponent_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_texture_shared_exponent_NAMESPACE
+
+//  ...for GL_EXT_texture_swizzle:
+namespace GL_EXT_texture_swizzle_NAMESPACE {
+
+	extern bool have_EXT_texture_swizzle(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_texture_swizzle_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_texture_swizzle_NAMESPACE
+
+//  ...for GL_EXT_timer_query:
+namespace GL_EXT_timer_query_NAMESPACE {
+	extern PFNGLGETQUERYOBJECTI64VEXTPROC glGetQueryObjecti64vEXT;
+	extern PFNGLGETQUERYOBJECTUI64VEXTPROC glGetQueryObjectui64vEXT;
+
+	extern bool have_EXT_timer_query(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_timer_query_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_timer_query_NAMESPACE
+
+//  ...for GL_EXT_transform_feedback:
+namespace GL_EXT_transform_feedback_NAMESPACE {
+	extern PFNGLBEGINTRANSFORMFEEDBACKEXTPROC glBeginTransformFeedbackEXT;
+	extern PFNGLBINDBUFFERBASEEXTPROC glBindBufferBaseEXT;
+	extern PFNGLBINDBUFFEROFFSETEXTPROC glBindBufferOffsetEXT;
+	extern PFNGLBINDBUFFERRANGEEXTPROC glBindBufferRangeEXT;
+	extern PFNGLENDTRANSFORMFEEDBACKEXTPROC glEndTransformFeedbackEXT;
+	extern PFNGLGETTRANSFORMFEEDBACKVARYINGEXTPROC glGetTransformFeedbackVaryingEXT;
+	extern PFNGLTRANSFORMFEEDBACKVARYINGSEXTPROC glTransformFeedbackVaryingsEXT;
+
+	extern bool have_EXT_transform_feedback(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_transform_feedback_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_transform_feedback_NAMESPACE
+
 //  ...for GL_EXT_vertex_array:
 namespace GL_EXT_vertex_array_NAMESPACE {
 	extern PFNGLARRAYELEMENTEXTPROC glArrayElementEXT;
@@ -2146,6 +3064,20 @@ namespace GL_EXT_vertex_array_NAMESPACE {
 		static void request(); //tries to load.
 	};
 } //GL_EXT_vertex_array_NAMESPACE
+
+//  ...for GL_EXT_vertex_array_bgra:
+namespace GL_EXT_vertex_array_bgra_NAMESPACE {
+
+	extern bool have_EXT_vertex_array_bgra(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_EXT_vertex_array_bgra_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_EXT_vertex_array_bgra_NAMESPACE
 
 //  ...for GL_EXT_vertex_shader:
 namespace GL_EXT_vertex_shader_NAMESPACE {
@@ -2219,6 +3151,21 @@ namespace GL_EXT_vertex_weighting_NAMESPACE {
 		static void request(); //tries to load.
 	};
 } //GL_EXT_vertex_weighting_NAMESPACE
+
+//  ...for GL_GREMEDY_frame_terminator:
+namespace GL_GREMEDY_frame_terminator_NAMESPACE {
+	extern PFNGLFRAMETERMINATORGREMEDYPROC glFrameTerminatorGREMEDY;
+
+	extern bool have_GREMEDY_frame_terminator(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_GREMEDY_frame_terminator_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_GREMEDY_frame_terminator_NAMESPACE
 
 //  ...for GL_GREMEDY_string_marker:
 namespace GL_GREMEDY_string_marker_NAMESPACE {
@@ -2466,6 +3413,20 @@ namespace GL_INTEL_texture_scissor_NAMESPACE {
 	};
 } //GL_INTEL_texture_scissor_NAMESPACE
 
+//  ...for GL_MESAX_texture_stack:
+namespace GL_MESAX_texture_stack_NAMESPACE {
+
+	extern bool have_MESAX_texture_stack(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_MESAX_texture_stack_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_MESAX_texture_stack_NAMESPACE
+
 //  ...for GL_MESA_pack_invert:
 namespace GL_MESA_pack_invert_NAMESPACE {
 
@@ -2561,6 +3522,22 @@ namespace GL_NV_blend_square_NAMESPACE {
 	};
 } //GL_NV_blend_square_NAMESPACE
 
+//  ...for GL_NV_conditional_render:
+namespace GL_NV_conditional_render_NAMESPACE {
+	extern PFNGLBEGINCONDITIONALRENDERNVPROC glBeginConditionalRenderNV;
+	extern PFNGLENDCONDITIONALRENDERNVPROC glEndConditionalRenderNV;
+
+	extern bool have_NV_conditional_render(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_NV_conditional_render_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_NV_conditional_render_NAMESPACE
+
 //  ...for GL_NV_copy_depth_to_color:
 namespace GL_NV_copy_depth_to_color_NAMESPACE {
 
@@ -2574,6 +3551,23 @@ namespace GL_NV_copy_depth_to_color_NAMESPACE {
 		static void request(); //tries to load.
 	};
 } //GL_NV_copy_depth_to_color_NAMESPACE
+
+//  ...for GL_NV_depth_buffer_float:
+namespace GL_NV_depth_buffer_float_NAMESPACE {
+	extern PFNGLCLEARDEPTHDNVPROC glClearDepthdNV;
+	extern PFNGLDEPTHBOUNDSDNVPROC glDepthBoundsdNV;
+	extern PFNGLDEPTHRANGEDNVPROC glDepthRangedNV;
+
+	extern bool have_NV_depth_buffer_float(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_NV_depth_buffer_float_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_NV_depth_buffer_float_NAMESPACE
 
 //  ...for GL_NV_depth_clamp:
 namespace GL_NV_depth_clamp_NAMESPACE {
@@ -2611,6 +3605,23 @@ namespace GL_NV_evaluators_NAMESPACE {
 		static void request(); //tries to load.
 	};
 } //GL_NV_evaluators_NAMESPACE
+
+//  ...for GL_NV_explicit_multisample:
+namespace GL_NV_explicit_multisample_NAMESPACE {
+	extern PFNGLGETMULTISAMPLEFVNVPROC glGetMultisamplefvNV;
+	extern PFNGLSAMPLEMASKINDEXEDNVPROC glSampleMaskIndexedNV;
+	extern PFNGLTEXRENDERBUFFERNVPROC glTexRenderbufferNV;
+
+	extern bool have_NV_explicit_multisample(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_NV_explicit_multisample_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_NV_explicit_multisample_NAMESPACE
 
 //  ...for GL_NV_fence:
 namespace GL_NV_fence_NAMESPACE {
@@ -2695,6 +3706,20 @@ namespace GL_NV_fragment_program2_NAMESPACE {
 	};
 } //GL_NV_fragment_program2_NAMESPACE
 
+//  ...for GL_NV_fragment_program4:
+namespace GL_NV_fragment_program4_NAMESPACE {
+
+	extern bool have_NV_fragment_program4(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_NV_fragment_program4_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_NV_fragment_program4_NAMESPACE
+
 //  ...for GL_NV_fragment_program_option:
 namespace GL_NV_fragment_program_option_NAMESPACE {
 
@@ -2708,6 +3733,83 @@ namespace GL_NV_fragment_program_option_NAMESPACE {
 		static void request(); //tries to load.
 	};
 } //GL_NV_fragment_program_option_NAMESPACE
+
+//  ...for GL_NV_framebuffer_multisample_coverage:
+namespace GL_NV_framebuffer_multisample_coverage_NAMESPACE {
+	extern PFNGLRENDERBUFFERSTORAGEMULTISAMPLECOVERAGENVPROC glRenderbufferStorageMultisampleCoverageNV;
+
+	extern bool have_NV_framebuffer_multisample_coverage(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_NV_framebuffer_multisample_coverage_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_NV_framebuffer_multisample_coverage_NAMESPACE
+
+//  ...for GL_NV_geometry_program4:
+namespace GL_NV_geometry_program4_NAMESPACE {
+	extern PFNGLFRAMEBUFFERTEXTUREEXTPROC glFramebufferTextureEXT;
+	extern PFNGLFRAMEBUFFERTEXTUREFACEEXTPROC glFramebufferTextureFaceEXT;
+	extern PFNGLFRAMEBUFFERTEXTURELAYEREXTPROC glFramebufferTextureLayerEXT;
+	extern PFNGLPROGRAMVERTEXLIMITNVPROC glProgramVertexLimitNV;
+
+	extern bool have_NV_geometry_program4(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_NV_geometry_program4_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_NV_geometry_program4_NAMESPACE
+
+//  ...for GL_NV_geometry_shader4:
+namespace GL_NV_geometry_shader4_NAMESPACE {
+
+	extern bool have_NV_geometry_shader4(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_NV_geometry_shader4_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_NV_geometry_shader4_NAMESPACE
+
+//  ...for GL_NV_gpu_program4:
+namespace GL_NV_gpu_program4_NAMESPACE {
+	extern PFNGLGETPROGRAMENVPARAMETERIIVNVPROC glGetProgramEnvParameterIivNV;
+	extern PFNGLGETPROGRAMENVPARAMETERIUIVNVPROC glGetProgramEnvParameterIuivNV;
+	extern PFNGLGETPROGRAMLOCALPARAMETERIIVNVPROC glGetProgramLocalParameterIivNV;
+	extern PFNGLGETPROGRAMLOCALPARAMETERIUIVNVPROC glGetProgramLocalParameterIuivNV;
+	extern PFNGLPROGRAMENVPARAMETERI4INVPROC glProgramEnvParameterI4iNV;
+	extern PFNGLPROGRAMENVPARAMETERI4IVNVPROC glProgramEnvParameterI4ivNV;
+	extern PFNGLPROGRAMENVPARAMETERI4UINVPROC glProgramEnvParameterI4uiNV;
+	extern PFNGLPROGRAMENVPARAMETERI4UIVNVPROC glProgramEnvParameterI4uivNV;
+	extern PFNGLPROGRAMENVPARAMETERSI4IVNVPROC glProgramEnvParametersI4ivNV;
+	extern PFNGLPROGRAMENVPARAMETERSI4UIVNVPROC glProgramEnvParametersI4uivNV;
+	extern PFNGLPROGRAMLOCALPARAMETERI4INVPROC glProgramLocalParameterI4iNV;
+	extern PFNGLPROGRAMLOCALPARAMETERI4IVNVPROC glProgramLocalParameterI4ivNV;
+	extern PFNGLPROGRAMLOCALPARAMETERI4UINVPROC glProgramLocalParameterI4uiNV;
+	extern PFNGLPROGRAMLOCALPARAMETERI4UIVNVPROC glProgramLocalParameterI4uivNV;
+	extern PFNGLPROGRAMLOCALPARAMETERSI4IVNVPROC glProgramLocalParametersI4ivNV;
+	extern PFNGLPROGRAMLOCALPARAMETERSI4UIVNVPROC glProgramLocalParametersI4uivNV;
+
+	extern bool have_NV_gpu_program4(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_NV_gpu_program4_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_NV_gpu_program4_NAMESPACE
 
 //  ...for GL_NV_half_float:
 namespace GL_NV_half_float_NAMESPACE {
@@ -2832,6 +3934,23 @@ namespace GL_NV_packed_depth_stencil_NAMESPACE {
 	};
 } //GL_NV_packed_depth_stencil_NAMESPACE
 
+//  ...for GL_NV_parameter_buffer_object:
+namespace GL_NV_parameter_buffer_object_NAMESPACE {
+	extern PFNGLPROGRAMBUFFERPARAMETERSFVNVPROC glProgramBufferParametersfvNV;
+	extern PFNGLPROGRAMBUFFERPARAMETERSIIVNVPROC glProgramBufferParametersIivNV;
+	extern PFNGLPROGRAMBUFFERPARAMETERSIUIVNVPROC glProgramBufferParametersIuivNV;
+
+	extern bool have_NV_parameter_buffer_object(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_NV_parameter_buffer_object_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_NV_parameter_buffer_object_NAMESPACE
+
 //  ...for GL_NV_pixel_data_range:
 namespace GL_NV_pixel_data_range_NAMESPACE {
 	extern PFNGLFLUSHPIXELDATARANGENVPROC glFlushPixelDataRangeNV;
@@ -2863,6 +3982,26 @@ namespace GL_NV_point_sprite_NAMESPACE {
 		static void request(); //tries to load.
 	};
 } //GL_NV_point_sprite_NAMESPACE
+
+//  ...for GL_NV_present_video:
+namespace GL_NV_present_video_NAMESPACE {
+	extern PFNGLGETVIDEOI64VNVPROC glGetVideoi64vNV;
+	extern PFNGLGETVIDEOIVNVPROC glGetVideoivNV;
+	extern PFNGLGETVIDEOUI64VNVPROC glGetVideoui64vNV;
+	extern PFNGLGETVIDEOUIVNVPROC glGetVideouivNV;
+	extern PFNGLPRESENTFRAMEDUALFILLNVPROC glPresentFrameDualFillNV;
+	extern PFNGLPRESENTFRAMEKEYEDNVPROC glPresentFrameKeyedNV;
+
+	extern bool have_NV_present_video(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_NV_present_video_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_NV_present_video_NAMESPACE
 
 //  ...for GL_NV_primitive_restart:
 namespace GL_NV_primitive_restart_NAMESPACE {
@@ -3049,6 +4188,52 @@ namespace GL_NV_texture_shader3_NAMESPACE {
 	};
 } //GL_NV_texture_shader3_NAMESPACE
 
+//  ...for GL_NV_transform_feedback:
+namespace GL_NV_transform_feedback_NAMESPACE {
+	extern PFNGLACTIVEVARYINGNVPROC glActiveVaryingNV;
+	extern PFNGLBEGINTRANSFORMFEEDBACKNVPROC glBeginTransformFeedbackNV;
+	extern PFNGLBINDBUFFERBASENVPROC glBindBufferBaseNV;
+	extern PFNGLBINDBUFFEROFFSETNVPROC glBindBufferOffsetNV;
+	extern PFNGLBINDBUFFERRANGENVPROC glBindBufferRangeNV;
+	extern PFNGLENDTRANSFORMFEEDBACKNVPROC glEndTransformFeedbackNV;
+	extern PFNGLGETACTIVEVARYINGNVPROC glGetActiveVaryingNV;
+	extern PFNGLGETTRANSFORMFEEDBACKVARYINGNVPROC glGetTransformFeedbackVaryingNV;
+	extern PFNGLGETVARYINGLOCATIONNVPROC glGetVaryingLocationNV;
+	extern PFNGLTRANSFORMFEEDBACKATTRIBSNVPROC glTransformFeedbackAttribsNV;
+	extern PFNGLTRANSFORMFEEDBACKVARYINGSNVPROC glTransformFeedbackVaryingsNV;
+
+	extern bool have_NV_transform_feedback(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_NV_transform_feedback_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_NV_transform_feedback_NAMESPACE
+
+//  ...for GL_NV_transform_feedback2:
+namespace GL_NV_transform_feedback2_NAMESPACE {
+	extern PFNGLBINDTRANSFORMFEEDBACKNVPROC glBindTransformFeedbackNV;
+	extern PFNGLDELETETRANSFORMFEEDBACKSNVPROC glDeleteTransformFeedbacksNV;
+	extern PFNGLDRAWTRANSFORMFEEDBACKNVPROC glDrawTransformFeedbackNV;
+	extern PFNGLGENTRANSFORMFEEDBACKSNVPROC glGenTransformFeedbacksNV;
+	extern PFNGLISTRANSFORMFEEDBACKNVPROC glIsTransformFeedbackNV;
+	extern PFNGLPAUSETRANSFORMFEEDBACKNVPROC glPauseTransformFeedbackNV;
+	extern PFNGLRESUMETRANSFORMFEEDBACKNVPROC glResumeTransformFeedbackNV;
+
+	extern bool have_NV_transform_feedback2(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_NV_transform_feedback2_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_NV_transform_feedback2_NAMESPACE
+
 //  ...for GL_NV_vertex_array_range:
 namespace GL_NV_vertex_array_range_NAMESPACE {
 	extern PFNGLFLUSHVERTEXARRAYRANGENVPROC glFlushVertexArrayRangeNV;
@@ -3212,6 +4397,43 @@ namespace GL_NV_vertex_program3_NAMESPACE {
 		static void request(); //tries to load.
 	};
 } //GL_NV_vertex_program3_NAMESPACE
+
+//  ...for GL_NV_vertex_program4:
+namespace GL_NV_vertex_program4_NAMESPACE {
+	extern PFNGLGETVERTEXATTRIBIIVEXTPROC glGetVertexAttribIivEXT;
+	extern PFNGLGETVERTEXATTRIBIUIVEXTPROC glGetVertexAttribIuivEXT;
+	extern PFNGLVERTEXATTRIBI1IEXTPROC glVertexAttribI1iEXT;
+	extern PFNGLVERTEXATTRIBI1IVEXTPROC glVertexAttribI1ivEXT;
+	extern PFNGLVERTEXATTRIBI1UIEXTPROC glVertexAttribI1uiEXT;
+	extern PFNGLVERTEXATTRIBI1UIVEXTPROC glVertexAttribI1uivEXT;
+	extern PFNGLVERTEXATTRIBI2IEXTPROC glVertexAttribI2iEXT;
+	extern PFNGLVERTEXATTRIBI2IVEXTPROC glVertexAttribI2ivEXT;
+	extern PFNGLVERTEXATTRIBI2UIEXTPROC glVertexAttribI2uiEXT;
+	extern PFNGLVERTEXATTRIBI2UIVEXTPROC glVertexAttribI2uivEXT;
+	extern PFNGLVERTEXATTRIBI3IEXTPROC glVertexAttribI3iEXT;
+	extern PFNGLVERTEXATTRIBI3IVEXTPROC glVertexAttribI3ivEXT;
+	extern PFNGLVERTEXATTRIBI3UIEXTPROC glVertexAttribI3uiEXT;
+	extern PFNGLVERTEXATTRIBI3UIVEXTPROC glVertexAttribI3uivEXT;
+	extern PFNGLVERTEXATTRIBI4BVEXTPROC glVertexAttribI4bvEXT;
+	extern PFNGLVERTEXATTRIBI4IEXTPROC glVertexAttribI4iEXT;
+	extern PFNGLVERTEXATTRIBI4IVEXTPROC glVertexAttribI4ivEXT;
+	extern PFNGLVERTEXATTRIBI4SVEXTPROC glVertexAttribI4svEXT;
+	extern PFNGLVERTEXATTRIBI4UBVEXTPROC glVertexAttribI4ubvEXT;
+	extern PFNGLVERTEXATTRIBI4UIEXTPROC glVertexAttribI4uiEXT;
+	extern PFNGLVERTEXATTRIBI4UIVEXTPROC glVertexAttribI4uivEXT;
+	extern PFNGLVERTEXATTRIBI4USVEXTPROC glVertexAttribI4usvEXT;
+	extern PFNGLVERTEXATTRIBIPOINTEREXTPROC glVertexAttribIPointerEXT;
+
+	extern bool have_NV_vertex_program4(); //<- for your use.
+
+	//internal book-keeping stuff:
+	class GL_NV_vertex_program4_INTERNALS {
+	public:
+		//(calls auto-defer to graphics::init() if needed -- spiffy, huh?
+		static void require(); //sees if it can load, then asserts have().
+		static void request(); //tries to load.
+	};
+} //GL_NV_vertex_program4_NAMESPACE
 
 //  ...for GL_OES_read_format:
 namespace GL_OES_read_format_NAMESPACE {

@@ -5,6 +5,8 @@
 #ifdef WINDOWS
 //windows-y directory listing.
 #include <io.h>
+#include <sys/stat.h>
+#include <sys/types.h>
 #else
 //linux-specific:
 #include <dirent.h>
@@ -48,3 +50,33 @@ bool list_dir(std::string dirname, std::vector< std::string > &items, std::strin
 	}
 	return true;
 }
+
+#ifndef WINDOWS
+
+bool is_file(std::string filename) {
+	struct stat info;
+	stat(filename.c_str(), &info);
+	return(S_ISREG(info.st_mode));
+}
+
+bool is_directory(std::string filename) {
+	struct stat info;
+	stat(filename.c_str(), &info);
+	return(S_ISDIR(info.st_mode));
+}
+#else //!!WINDOWS
+
+bool is_file(std::string filename) {
+	struct _stat info;
+	_stat(filename.c_str(), &info);
+	return((info.st_mode & _S_IFREG) != 0);
+}
+
+bool is_directory(std::string filename) {
+	struct _stat info;
+	_stat(filename.c_str(), &info);
+	return((info.st_mode & _S_IFDIR) != 0);
+}
+
+
+#endif //!WINDOWS

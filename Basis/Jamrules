@@ -1,14 +1,15 @@
 if $(IS_GAME) = 1 {
 	if $(OS) = MACOSX {
-		CC = gcc -isysroot /Developer/SDKs/MacOSX10.4u.sdk -arch i386 -arch ppc ;
-		C++ = g++ -isysroot /Developer/SDKs/MacOSX10.4u.sdk -arch i386 -arch ppc ;
-		LINK = g++ -isysroot /Developer/SDKs/MacOSX10.4u.sdk -arch i386 -arch ppc ;
+		SDKVER = MacOSX10.5.sdk ;
+		CC = gcc -isysroot /Developer/SDKs/$(SDKVER) -arch i386 ;
+		C++ = g++ -isysroot /Developer/SDKs/$(SDKVER) -arch i386 ;
+		LINK = g++ -isysroot /Developer/SDKs/$(SDKVER) -arch i386 ;
 	
 	} else if $(OS) = NT {
 	} else {
-		CC = gcc -m32 ;
-		C++ = g++ -m32 ;
-		LINK = g++ -m32 ;
+		CC = gcc -m32 -mfpmath=sse -msse -msse2 ;
+		C++ = g++ -m32 -mfpmath=sse -msse -msse2 ;
+		LINK = g++ -m32  -mfpmath=sse -msse -msse2 ;
 	}
 } else {
 	CC = gcc ;
@@ -17,7 +18,7 @@ if $(IS_GAME) = 1 {
 }
 
 if $(OS) = NT {
-		C++FLAGS = /EHsc /W3 /WX /MD /D_USE_MATH_DEFINES /DWINDOWS /I$(TOP) /GR /GS /wd4244 ;
+		C++FLAGS = /EHsc /W3 /WX /MD /D_USE_MATH_DEFINES /DWINDOWS /I$(TOP) /GR /GS /wd4244 /Iwindows ;
 
 		CCFLAGS = $(C++FLAGS) ;
 
@@ -31,8 +32,12 @@ if $(OS) = NT {
 			Echo Building with texture support ;
 			LINKLIBS += libpng13.lib ;
 		}
+		if $(USE_ODE) = 1 {
+			Echo Building with texture support ;
+			LINKLIBS += ode_single.lib ;
+		}
 
-		LINKFLAGS = /SUBSYSTEM:CONSOLE /OPT:REF /OPT:ICF /MACHINE:X86 /INCREMENTAL:NO /NOLOGO /LIBPATH:"$(SDLDIR)/lib" /LIBPATH:"$(PNGDIR)/lib" /NODEFAULTLIB:LIBC ;
+		LINKFLAGS = /SUBSYSTEM:CONSOLE /OPT:REF /OPT:ICF /MACHINE:X86 /INCREMENTAL:NO /NOLOGO /LIBPATH:"$(SDLDIR)/lib" /LIBPATH:"$(PNGDIR)/lib" /NODEFAULTLIB:LIBC /LIBPATH:"C:/opende/lib/releasesinglelib" ;
 
 		SDLLINKLIBS = ;
 
@@ -207,7 +212,7 @@ if $(OS) = MACOSX {
 
 	rule GraphicsLibs {
 		if $(IS_GAME) = 1 {
-			LINKLIBS on $(DISTDIR)$(SEP)$(<).app$(SEP)Contents$(SEP)MacOS$(SEP)$(<) += -framework SDL -framework OpenGL -L/usr/local/lib -lpng -lz ;
+			LINKLIBS on $(DISTDIR)$(SEP)$(<).app$(SEP)Contents$(SEP)MacOS$(SEP)$(<) += -framework SDL -framework OpenGL -L/usr/local/lib `libpng-config --ldflags` ;
 		} else {
 			LINKLIBS on $(DISTDIR)$(SEP)$(<) += "`sdl-config --libs`" -framework OpenGL $(GRAPHICS_LIBS) ;
 		}
@@ -274,6 +279,14 @@ rule Datafiles {
 	MkDir $(DISTDIR)$(SEP)$(<) ;
 	DEPENDS $(>) : $(DISTDIR)$(SEP)$(<) ;
 	Bulk $(DISTDIR)$(SEP)$(<) : $(>) ;
+}
+
+rule SubDatafiles {
+	Echo SubDatafiles: $(1) -> $(2) ;
+	DEPENDS $(DISTDIR)$(SEP)$(2) : $(DISTDIR)$(SEP)$(1) ;
+	MkDir $(DISTDIR)$(SEP)$(2) ;
+	DEPENDS $(3) : $(DISTDIR)$(SEP)$(2) ;
+	Bulk $(DISTDIR)$(SEP)$(2) : $(3) ;
 }
 
 #Below is from http://maillist.perforce.com/pipermail/jamming/2000-October/001065.html

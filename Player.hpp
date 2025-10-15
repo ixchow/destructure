@@ -19,32 +19,17 @@ public:
 	}
 };
 
-class Guidance {
-public:
-	Guidance(unsigned int width, unsigned int height, vector< Vector3f > const &motion);
-	unsigned int width;
-	unsigned int height;
-	GLuint tex; //TEXTURE_RECTANGLE!
-};
-
 const float MaxLifetime = 10.0f;
 const float FadeIn = 1.0f;
 const float FadeOut = 1.0f;
 
-class Instance {
-public:
-	unsigned int source;
-	Vector2f pos;
-	float rot;
-	float scale;
-	float lifetime;
-};
+const unsigned int Margin = 20;
 
-const unsigned int FieldWidth = 256;
-const unsigned int FieldHeight = 128;
+const unsigned int FieldWidth = (1920 - 2 * Margin) / 2;
+const unsigned int FieldHeight = (1080 - 2 * Margin) / 2;
 
-const unsigned int ParticlesWidth = 256;
-const unsigned int ParticlesHeight = 128;
+const unsigned int ParticlesWidth = 512;
+const unsigned int ParticlesHeight = 256;
 
 const unsigned int SpawnSize = 32;
 
@@ -95,9 +80,6 @@ public:
 
 	GLuint sum_tex, sum_temp_tex;
 	GLuint sum_fb, sum_temp_fb;
-
-	vector< Guidance > guidance;
-	vector< Instance > instances;
 
 	//For testing, mainly:
 	Vector2f mouse_pos;

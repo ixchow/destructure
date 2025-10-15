@@ -1,6 +1,6 @@
 TOP = . ;
 #IS_GAME = 1 ;
-#GRAPHICS_USE_TEXTURE = 1 ;
+GRAPHICS_USE_TEXTURE = 1 ;
 GRAPHICS_USE_SHADER = 1 ;
 SubInclude TOP Graphics ;
 SubInclude TOP Basis ;
@@ -31,16 +31,19 @@ Datafiles shaders : shaders/$(SHADERS) ;
 Objects $(NAMES:S=.cpp) ;
 
 GraphicsFlags $(NAMES) ;
-ObjectC++Flags $(NAMES:S=.cpp) : -I/usr/include/opencv ; #-I/usr/include/GL ;
+ObjectC++Flags $(NAMES:S=.cpp) : -I/usr/include/opencv -I/Library/Frameworks/OpenCV.framework/Headers ;
 
 EXECNAME = flow_player ;
 
 INFOPLIST = osx/Info.plist ;
-ICNS = osx/necklace.icns ;
+ICNS = osx/default.icns ;
 
 GraphicsLibs $(EXECNAME) ;
 
-LINKLIBS on $(DISTDIR)$(SEP)$(EXECNAME) += -lcv -lhighgui ;
+LINKLIBS on $(DISTDIR)$(SEP)$(EXECNAME) += -L/Users/rys/jim/opencv/lib -lcv -lhighgui ;
+LINKLIBS on $(DISTDIR)$(SEP)$(EXECNAME).app$(SEP)Contents$(SEP)MacOS$(SEP)$(EXECNAME) +=
+-framework OpenCV
+;
 
 Executable $(EXECNAME) : $(NAMES:S=$(SUFOBJ)) $(GRAPHICS_OBJECTS) $(BASIS_OBJECTS) ;
 

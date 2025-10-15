@@ -9,7 +9,7 @@ void write_packed(uint64_t value, std::ostream &out) {
 	//write in 7-bit chunks w/ 'continue' bit:
 	do {
 		uint8_t c = (value & 0x7F);
-		if (value > 128) c = c | 0x80;
+		if (value > 0x7F) c = c | 0x80;
 		out.write((char *)&c, 1);
 		value = value >> 7;
 	} while (value);
@@ -20,7 +20,8 @@ void write_packed(unsigned int value, std::ostream &out) {
 void write_packed(int64_t value, std::ostream &out) {
 	//rotate sign bit to first bit in number:
 	int64_t neg = (value < 0)?1:0;
-	value = (abs(value) << 1) | neg;
+	if (value >= 0) value = (value << 1) | neg;
+	else value = (-value) << 1 | neg;
 	write_packed((uint64_t)value, out);
 }
 void write_packed(int value, std::ostream &out) {
@@ -42,6 +43,16 @@ void write_packed(Vector2f value, std::ostream &out) {
 	write_packed(value.x, out);
 	write_packed(value.y, out);
 }
+void write_packed(Vector3f value, std::ostream &out) {
+	write_packed(value.x, out);
+	write_packed(value.y, out);
+	write_packed(value.z, out);
+}
+void write_packed(Box2f value, std::ostream &out) {
+	write_packed(value.min, out);
+	write_packed(value.max, out);
+}
+
 
 
 bool read_token(std::string val, std::istream &in) {
@@ -84,11 +95,6 @@ bool read_packed(int &value, std::istream &in) {
 	value = temp;
 	return true;
 }
-bool read_packed(Vector2i &value, std::istream &in) {
-	if (!read_packed(value.c[0], in)) return false;
-	if (!read_packed(value.c[1], in)) return false;
-	return true;
-}
 bool read_alpha(std::string &value, std::istream &in) {
 	value = "";
 	while (1) {
@@ -103,6 +109,6 @@ bool read_packed(float &value, std::istream &in) {
 	if (!in.read((char *)&value, sizeof(float))) return false;
 	return true;
 }
-bool read_packed(Vector2f &value, std::istream &in) {
-	return read_packed(value.x, in) && read_packed(value.y, in);
+bool read_packed(Box2f &value, std::istream &in) {
+	return read_packed(value.min, in) && read_packed(value.max, in);
 }

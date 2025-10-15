@@ -42,6 +42,12 @@ void start_screen( Screen *screen );
 //call from the running screen to quit.
 void quit_screen( Screen *me );
 
+//Get screen that is 'under' this one (if any):
+Screen *prev_screen( Screen *me );
+
+//Get screen that is 'over' this one (if any):
+Screen *next_screen( Screen *me );
+
 //if a frame took less than this amount of time to render, wait.
 // (This prevents the cpu from being hogged.)
 extern Uint32 min_ms_per_frame;
