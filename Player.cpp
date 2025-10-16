@@ -407,9 +407,8 @@ void Player::new_frame(float cap_avg_elapsed) {
 	assert((unsigned)a->cols == cam_width);
 	assert((unsigned)a->rows == cam_height);
 
-	//faster, for sure: swap(a,b);
-	cv::resize(*a, *b, b->size());
-	cv::resize(frame, *a, a->size());
+	swap(a,b); //keep previous frame around
+	cv::resize(frame, *a, a->size()); //copy new frame to a
 
 	static bool have_b = false;
 	if (!have_b) {
