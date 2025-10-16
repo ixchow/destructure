@@ -71,7 +71,7 @@ public:
 	unsigned int cam_color_height;
 	float cam_weight;
 	GLuint cam_color;
-	void new_frame();
+	void new_frame(float cap_avg_elapsed);
 
 	//report a rough score of how well a given instance fits:
 	void check_instance(Vector2f pos, float rot, float scale_width, unsigned int width, unsigned int height, GLuint tex, float &sum, Vector2f &vel, float &rot_vel);

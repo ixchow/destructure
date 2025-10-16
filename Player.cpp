@@ -7,8 +7,9 @@
 
 #include <algorithm>
 
-#include <highgui.h>
-#include <cv.h>
+#include <opencv2/videoio.hpp>
+#include <opencv2/imgproc.hpp>
+#include <opencv2/optflow.hpp>
 
 using std::swap;
 
@@ -32,6 +33,10 @@ Graphics::ProgramObjectRef upsample_field_shader = NULL;
 Graphics::ProgramObjectRef view_field_shader = NULL;
 Graphics::ProgramObjectRef difference_shader = NULL;
 Graphics::ProgramObjectRef render_instance_shader = NULL;
+
+//work around duplicate definition in gl.h:
+#define glActiveTextureARB GL_ARB_multitexture_NAMESPACE::glActiveTextureARB
+#define glMultiTexCoord2fARB GL_ARB_multitexture_NAMESPACE::glMultiTexCoord2fARB
 
 void alloc_rect_tex(unsigned int width, unsigned int height, GLuint &tex, GLenum format) {
 	glGenTextures(1, &tex);
@@ -90,9 +95,9 @@ TexFb::TexFb(unsigned int _width, unsigned int _height) : width(_width), height(
 	alloc_2d_fb(tex, fb);
 }
 
-extern CvCapture *capture;
+extern cv::VideoCapture *capture;
 
-IplImage *frame = NULL;
+cv::Mat frame;
 SDL_semaphore *needs_frame = NULL;
 SDL_semaphore *has_frame = NULL;
 SDL_Thread *frame_thread = NULL;
@@ -102,9 +107,9 @@ int frame_thread_main(void *) {
 	while (!quit_frame_thread) {
 		if (!capture) return 0;
 		SDL_SemWait(needs_frame);
-		frame = cvQueryFrame( capture );
+		if (!capture->read(frame)) return 0;
 		SDL_SemPost(has_frame);
-		SDL_Delay(100); //limit capture rate.
+		SDL_Delay(50);
 	}
 	return 0;
 }
@@ -167,6 +172,7 @@ Player::Player() : field_color(FieldWidth, FieldHeight), time_acc(0.0f) {
 	glBindBufferARB(GL_PIXEL_PACK_BUFFER_ARB, color_vbo);
 	glBufferDataARB(GL_PIXEL_PACK_BUFFER_ARB, ParticlesWidth * ParticlesHeight * sizeof(float) * 4, NULL, GL_DYNAMIC_DRAW);
 	glBindBufferARB(GL_PIXEL_PACK_BUFFER_ARB, 0);
+	Graphics::gl_errors("particle vbo's");
 	//field:
 	field.push_back(TexFb(FieldWidth, FieldHeight));
 	while (field.back().width > 1 && field.back().height > 1) {
@@ -371,55 +377,42 @@ void Player::handle_event(SDL_Event const &event) {
 	}
 }
 
-void Player::new_frame() {
+void Player::new_frame(float cap_avg_elapsed) {
 	if (!capture) return;
-	if (!frame) {
+	if (frame.empty()) {
 		//quit = true;
 		return;
 	}
-	if (frame->nChannels != 3) {
-		LOG_ERROR("Frame has unexpected channels:" << frame->nChannels);
+	if (frame.channels() != 3) {
+		LOG_ERROR("Frame has unexpected channels:" << frame.channels());
 		return;
 	}
-	if (frame->depth != IPL_DEPTH_8U) {
-		LOG_ERROR("Frame has unexpected depth: " << frame->depth);
+	if (frame.depth() != CV_8U) {
+		LOG_ERROR("Frame has unexpected depth: " << frame.depth());
 		return;
 	}
-	if (frame->dataOrder != 0) {
+	/*
+	if (frame.dataOrder != 0) {
 		LOG_ERROR("Frame isn't interleaved.");
 		return;
 	}
-	if (flip_frame) {
-		cvFlip(frame, NULL, 0);
-	}
-	cam_width = frame->width / 4;
-	cam_height = frame->height / 4;
-	static IplImage *grey = cvCreateImage(cvSize(frame->width, frame->height), IPL_DEPTH_8U, 1);
-	cvCvtColor(frame, grey, CV_RGB2GRAY);
-	static IplImage *a = cvCreateImage(cvSize(cam_width, cam_height), IPL_DEPTH_8U, 1);
-	static IplImage *b = cvCreateImage(cvSize(cam_width, cam_height), IPL_DEPTH_8U, 1);
-	static IplImage *velx = NULL;
-	if (!velx) {
-		velx = cvCreateImage(cvSize(cam_width, cam_height), IPL_DEPTH_32F, 1);
-		assert(velx);
-		for (unsigned int i = 0; i < cam_width*cam_height; ++i) {
-			((float *)velx->imageData)[i] = 0.0f;
-		}
-	}
-	static IplImage *vely = NULL;
-	if (!vely) {
-		vely = cvCreateImage(cvSize(cam_width, cam_height), IPL_DEPTH_32F, 1);
-		assert(vely);
-		for (unsigned int i = 0; i < cam_width*cam_height; ++i) {
-			((float *)vely->imageData)[i] = 0.0f;
-		}
-	}
-	//Assumption being that all frames are the same size:
-	assert((unsigned)a->width == cam_width);
-	assert((unsigned)a->height == cam_height);
+	*/
 
-	swap(a,b);
-	cvResize(grey, a);
+	cam_width = frame.cols / 4;
+	cam_height = frame.rows / 4;
+	//static cv::Mat grey = cv::Mat::zeros(cam_height, cam_width, CV_8UC3); // = cvCreateImage(cvSize(frame.>width, frame->height), IPL_DEPTH_8U, 1);
+	//cv::cvtColor(frame, grey, cv::COLOR_RGB2GRAY);
+	static cv::Mat *a = new cv::Mat(cv::Mat::zeros(cam_height, cam_width, CV_8UC3)); // = cvCreateImage(cvSize(cam_width, cam_height), IPL_DEPTH_8U, 1);
+	static cv::Mat *b = new cv::Mat(cv::Mat::zeros(cam_height, cam_width, CV_8UC3)); // = cvCreateImage(cvSize(cam_width, cam_height), IPL_DEPTH_8U, 1);
+	static cv::Mat velxy = cv::Mat::zeros(cam_height, cam_width, CV_32FC2);
+
+	//Assumption being that all frames are the same size:
+	assert((unsigned)a->cols == cam_width);
+	assert((unsigned)a->rows == cam_height);
+
+	//faster, for sure: swap(a,b);
+	cv::resize(*a, *b, b->size());
+	cv::resize(frame, *a, a->size());
 
 	static bool have_b = false;
 	if (!have_b) {
@@ -427,22 +420,52 @@ void Player::new_frame() {
 		return;
 	}
 
-	cvCalcOpticalFlowHS( b, a, 1, velx, vely, 1.0f, cvTermCriteria(CV_TERMCRIT_ITER, 10, 0.1f));
-	assert((unsigned)velx->widthStep == cam_width * sizeof(float));
+	//cvCalcOpticalFlowHS( b, a, 1, velx, vely, 1.0f, cvTermCriteria(CV_TERMCRIT_ITER, 10, 0.1f));
+	//This was:
+	// prev: b
+	// curr: a
+	// usePrevious: 1
+	// out velx: velx
+	// out vley: vely
+	// lambda: 1.0f
+	// criteria: cvTermCriteria(CV_TERMCRIT_ITER, 10 /* max iter */, 0.1f /* epsilon */));
+
+	//default values from https://amroamroamro.github.io/mexopencv/matlab/cv.calcOpticalFlowSF.html
+	cv::optflow::calcOpticalFlowSF( *b, *a, velxy,
+		3, //layers
+		2, //averaging block size
+		4 //max flow
+	); /*
+		4.1, //sigma dist
+		25.5, //sigma color
+		18, //postprocess window
+		55.0, //sigma dist fix
+		25.5, //sigma color fix
+		0.35, //occlusion threshold
+		18, //upscale averaging radius
+		55.0, //upscale sigma dist
+		25.5, //upscale sigma color
+		10 //speed up threshold
+	); */
+
+	assert((unsigned)velxy.step[0] == cam_width * 2 * sizeof(float));
 	static vector< Vector3f > tex_src(cam_width*cam_height);
 	assert(tex_src.size() == cam_width*cam_height);
-	float inv = 1.0f / 10.0f; //float(cam_width);
+	//0.9f: ad-hoc factor; the rest: try to match actual velocity
+	float inv = 0.8f * Tick / std::max(cap_avg_elapsed, Tick); //float(cam_width);
 	for (unsigned int i = 0; i < tex_src.size(); ++i) {
-		float *vx = ((float *)velx->imageData) + i;
-		float *vy = ((float *)vely->imageData) + i;
+		float *vx = ((float *)velxy.data) + 2*i;
+		float *vy = ((float *)velxy.data) + 2*i + 1;
 		const float MaxVel = 20.0f;
-		if (*vx < -MaxVel) *vx = -MaxVel;
-		if (*vx >  MaxVel) *vx =  MaxVel;
-		if (*vy < -MaxVel) *vy = -MaxVel;
-		if (*vy >  MaxVel) *vy =  MaxVel;
-		tex_src[i].x = ((float*)velx->imageData)[i] * inv;
+		if (!(*vx == *vx)) *vx = 0.0f;
+		if (!(*vy == *vy)) *vy = 0.0f;
+		//if (*vx < -MaxVel) *vx = -MaxVel;
+		//if (*vx >  MaxVel) *vx =  MaxVel;
+		//if (*vy < -MaxVel) *vy = -MaxVel;
+		//if (*vy >  MaxVel) *vy =  MaxVel;
+		tex_src[i].x = std::clamp(*vx * inv, -MaxVel, MaxVel);
 		//((uint8_t *)a->imageData)[i] / 255.0f;
-		tex_src[i].y = ((float*)vely->imageData)[i] * inv;
+		tex_src[i].y = std::clamp(*vy * inv, -MaxVel, MaxVel);
 		tex_src[i].z = 1.0f;
 	}
 	if (cam_image == 0) {
@@ -460,9 +483,9 @@ void Player::new_frame() {
 	if (cam_color == 0) {
 		glGenTextures(1, &cam_color);
 	}
-	cam_color_width = frame->width;
-	cam_color_height = (int)(frame->width * world_size.y / world_size.x);
-	assert(cam_color_height <= (unsigned)frame->height);
+	cam_color_width = frame.cols;
+	cam_color_height = (int)(frame.cols * world_size.y / world_size.x);
+	assert(cam_color_height <= (unsigned)frame.rows);
 	glBindTexture(GL_TEXTURE_2D, cam_color);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
@@ -470,7 +493,7 @@ void Player::new_frame() {
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, 0);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
-	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, cam_color_width, cam_color_height, 0, GL_BGR, GL_UNSIGNED_BYTE, frame->imageData + (frame->height - cam_color_height) / 2 * frame->width);
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, cam_color_width, cam_color_height, 0, GL_BGR, GL_UNSIGNED_BYTE, frame.data + (frame.rows - cam_color_height) / 2 * frame.cols);
 	glBindTexture(GL_TEXTURE_2D, 0);
 
 
@@ -480,8 +503,8 @@ void Player::update(float elapsed_time) {
 	static float cap_avg = 1.0f;
 	static float cap_elapsed = 0;
 	cap_elapsed += elapsed_time;
-	if (SDL_SemTryWait(has_frame)) {
-		new_frame();
+	if (SDL_SemTryWait(has_frame) == 0) {
+		new_frame(cap_avg);
 		cap_avg += 0.1f * (cap_elapsed - cap_avg);
 		cap_elapsed = 0.0f;
 		SDL_SemPost(needs_frame);
@@ -512,7 +535,7 @@ void Player::draw() {
 
 	glMatrixMode(GL_PROJECTION);
 	glLoadIdentity();
-	glScalef(1.0f / Graphics::aspectf(), 1.0f, 1.0f);
+	glScalef(-1.0f / Graphics::aspectf(), (flip_frame ? -1.0f : 1.0f), 1.0f);
 	float scale = (Graphics::aspectf() - float(Margin) / float(Graphics::screen_y)) / (0.5f * world_size.x);
 	if (scale * 0.5f * world_size.y > 1.0f - float(Margin) / Graphics::screen_y) {
 		scale = (1.0f - float(Margin) / Graphics::screen_y) / (0.5f * world_size.y);
@@ -624,9 +647,10 @@ void Player::draw() {
 */
 	}
 
-	glAccum(GL_MULT, 0.1f);
-	glAccum(GL_ACCUM, 0.9f);
-	glAccum(GL_RETURN, 1.0f);
+	//TODO: re-enable once we have old context request working
+	//glAccum(GL_MULT, 0.1f);
+	//glAccum(GL_ACCUM, 0.9f);
+	//glAccum(GL_RETURN, 1.0f);
 
 
 	if (show_boxes) {
@@ -636,13 +660,13 @@ void Player::draw() {
 			glColor3f(1.0f, 1.0f, 1.0f);
 			glBegin(GL_QUADS);
 			glTexCoord2f(0,0);
-			glVertex2f(0.0f, world_size.y);
+			glVertex2f(0.0f, world_size.y - float(cam_height) / float(cam_width));
 			glTexCoord2f(cam_width,0);
-			glVertex2f(1.0f, world_size.y);
+			glVertex2f(1.0f, world_size.y - float(cam_height) / float(cam_width));
 			glTexCoord2f(cam_width,cam_height);
-			glVertex2f(1.0f, world_size.y * 1.3);
+			glVertex2f(1.0f, world_size.y);
 			glTexCoord2f(0,cam_height);
-			glVertex2f(0.0f, world_size.y * 1.3);
+			glVertex2f(0.0f, world_size.y);
 			glEnd();
 			glBindTexture(GL_TEXTURE_RECTANGLE_ARB, 0);
 			glDisable(GL_TEXTURE_RECTANGLE_ARB);
@@ -654,13 +678,13 @@ void Player::draw() {
 			glColor3f(1.0f, 1.0f, 1.0f);
 			glBegin(GL_QUADS);
 			glTexCoord2f(0,0);
-			glVertex2f(1.0f, world_size.y);
+			glVertex2f(1.0f, world_size.y - float(cam_height) / float(cam_width));
 			glTexCoord2f(1,0);
-			glVertex2f(2.0f, world_size.y);
+			glVertex2f(2.0f, world_size.y - float(cam_height) / float(cam_width));
 			glTexCoord2f(1,1);
-			glVertex2f(2.0f, world_size.y * 1.3);
+			glVertex2f(2.0f, world_size.y);
 			glTexCoord2f(0,1);
-			glVertex2f(1.0f, world_size.y * 1.3);
+			glVertex2f(1.0f, world_size.y);
 			glEnd();
 			glBindTexture(GL_TEXTURE_2D, 0);
 			glDisable(GL_TEXTURE_2D);

@@ -372,9 +372,12 @@ inline Vector< NUM, SIZE > normalize( Vector< NUM, SIZE > a) {
 	return a;
 }
 
-template< typename NUM, int SIZE >
-inline Vector< NUM, SIZE > perpendicular( Vector< NUM, SIZE > const & a) {
-	return make_vector(-a.c[1], a.c[0]);
+template< typename NUM >
+inline Vector< NUM, 2 > perpendicular( Vector< NUM, 2 > const & a) {
+	Vector< NUM, 2 > ret;
+	ret.c[0] = -a.c[1];
+	ret.c[1] = a.c[0];
+	return ret;
 }
 
 

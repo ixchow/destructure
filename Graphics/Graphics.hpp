@@ -3,9 +3,9 @@
 
 #include <SDL.h>
 #define NO_SDL_GLEXT
-#define __glext_h_
+#define __gl_glext_h_
 #include <SDL_opengl.h>
-#undef __glext_h_
+#undef __gl_glext_h_
 #include <Graphics/glext.h>
 #include <string>
 

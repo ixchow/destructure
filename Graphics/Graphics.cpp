@@ -33,29 +33,36 @@ bool init(int flags) {
 	
 	if (SDL_InitSubSystem(SDL_INIT_VIDEO) == 0) {
 		sub_inited = true;
+
+		#define TEST( X ) if ( X != 0 ) std::cerr << "Failed to '" #X "':" << SDL_GetError() << std::endl;
 		
-		SDL_GL_SetAttribute( SDL_GL_RED_SIZE, 8);
-		SDL_GL_SetAttribute( SDL_GL_GREEN_SIZE, 8);
-		SDL_GL_SetAttribute( SDL_GL_BLUE_SIZE, 8);
+		TEST( SDL_GL_SetAttribute( SDL_GL_RED_SIZE, 8) )
+		TEST( SDL_GL_SetAttribute( SDL_GL_GREEN_SIZE, 8) )
+		TEST( SDL_GL_SetAttribute( SDL_GL_BLUE_SIZE, 8) )
 		if (flags & NEED_ACCUM) {
-			SDL_GL_SetAttribute( SDL_GL_ACCUM_RED_SIZE, 16);
-			SDL_GL_SetAttribute( SDL_GL_ACCUM_GREEN_SIZE, 16);
-			SDL_GL_SetAttribute( SDL_GL_ACCUM_BLUE_SIZE, 16);
+			TEST( SDL_GL_SetAttribute( SDL_GL_ACCUM_RED_SIZE, 16) )
+			TEST( SDL_GL_SetAttribute( SDL_GL_ACCUM_GREEN_SIZE, 16) )
+			TEST( SDL_GL_SetAttribute( SDL_GL_ACCUM_BLUE_SIZE, 16) )
 		}
 		//SDL_GL_SetAttribute( SDL_GL_ALPHA_SIZE, 8);
 		//SDL_GL_SetAttribute( SDL_GL_BUFFER_SIZE, 32);
-		SDL_GL_SetAttribute( SDL_GL_DEPTH_SIZE, 24);
+		TEST( SDL_GL_SetAttribute( SDL_GL_DEPTH_SIZE, 24) )
 		if (flags & NEED_STENCIL) {
-			SDL_GL_SetAttribute( SDL_GL_STENCIL_SIZE, 8);
+			TEST( SDL_GL_SetAttribute( SDL_GL_STENCIL_SIZE, 8) )
 		}
-		SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1);
+		TEST( SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1) )
 		if (flags & NEED_VSYNC) {
 			#ifdef SDL_GL_SWAP_CONTROL
-			SDL_GL_SetAttribute( SDL_GL_SWAP_CONTROL, 1);
+			TEST( SDL_GL_SetAttribute( SDL_GL_SWAP_CONTROL, 1) )
 			#else
 			cerr << "Using a version of SDL that doesn't support VSYNC." << endl;
 			#endif
 		}
+
+		/* soon, soon...
+		SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 2);
+    	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 1);
+		*/
 
 		if (fullscreen) {
 			surface = SDL_SetVideoMode(screen_x, screen_y, 24, SDL_OPENGL | SDL_FULLSCREEN);
