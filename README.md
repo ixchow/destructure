@@ -29,8 +29,6 @@ Things I had to change to work on a modern system (mostly against modern OpenCV)
 - `flow_player.cpp` and `Player.cpp` use new opencv capture API
 - `Player.cpp` includes updated for modern opencv
   - moved to cv::Mat for frame storage
-- BIG CHANGE: optical flow computation changed from `cvCalcOpticalFlowHS( b, a, 1, velx, vely, 1.0f, cvTermCriteria(CV_TERMCRIT_ITER, 10, 0.1f));` to `cv::optflow::calcOpticalFlowSF`.
-  - moved to computing optical flow on RGB frames instead of greyscale
-- BIG CHANGE: fixed a bug in frame waiting that was reading captured frame multiple times.
-- BIG CHANGE: re-tuned velocity computation to account for the two above changes.
-- TODO: likely will have to tune optical flow for performance on target machine.
+- BIG CHANGE: optical flow computation changed from `cvCalcOpticalFlowHS` to `cv::calcOpticalFlowFarneback` (briefly tried `cv::optflow::calcOpticalFlowSF` but it was too slow).
+- BIG CHANGE: fixed a bug in frame waiting that was reading the captured frame multiple times.
+- BIG CHANGE: re-tuned velocity computation to account for the two above changes, and generally make it a bit more sensible relative to camera resolution.

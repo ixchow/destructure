@@ -10,6 +10,7 @@
 #include <opencv2/videoio.hpp>
 #include <opencv2/imgproc.hpp>
 #include <opencv2/optflow.hpp>
+#include <opencv2/tracking.hpp>
 
 using std::swap;
 
@@ -397,8 +398,14 @@ void Player::new_frame(float cap_avg_elapsed) {
 
 	cam_width = frame.cols / 4;
 	cam_height = frame.rows / 4;
-	//static cv::Mat grey = cv::Mat::zeros(cam_height, cam_width, CV_8UC3); // = cvCreateImage(cvSize(frame.>width, frame->height), IPL_DEPTH_8U, 1);
-	//cv::cvtColor(frame, grey, cv::COLOR_RGB2GRAY);
+	static bool printed_size = false;
+	if (!printed_size) {
+		std::cout << "Frame size: " << frame.cols << " x " << frame.rows << std::endl;
+		std::cout << "Optical flow size: " << cam_width << " x " << cam_height << std::endl;
+		printed_size = true;
+	}
+	static cv::Mat grey = cv::Mat::zeros(cam_height, cam_width, CV_8UC3); // = cvCreateImage(cvSize(frame.>width, frame->height), IPL_DEPTH_8U, 1);
+	cv::cvtColor(frame, grey, cv::COLOR_RGB2GRAY);
 	static cv::Mat *a = new cv::Mat(cv::Mat::zeros(cam_height, cam_width, CV_8UC3)); // = cvCreateImage(cvSize(cam_width, cam_height), IPL_DEPTH_8U, 1);
 	static cv::Mat *b = new cv::Mat(cv::Mat::zeros(cam_height, cam_width, CV_8UC3)); // = cvCreateImage(cvSize(cam_width, cam_height), IPL_DEPTH_8U, 1);
 	static cv::Mat velxy = cv::Mat::zeros(cam_height, cam_width, CV_32FC2);
@@ -408,7 +415,7 @@ void Player::new_frame(float cap_avg_elapsed) {
 	assert((unsigned)a->rows == cam_height);
 
 	swap(a,b); //keep previous frame around
-	cv::resize(frame, *a, a->size()); //copy new frame to a
+	cv::resize(grey, *a, a->size()); //copy new frame to a
 
 	static bool have_b = false;
 	if (!have_b) {
@@ -426,29 +433,38 @@ void Player::new_frame(float cap_avg_elapsed) {
 	// lambda: 1.0f
 	// criteria: cvTermCriteria(CV_TERMCRIT_ITER, 10 /* max iter */, 0.1f /* epsilon */));
 
+	cv::calcOpticalFlowFarneback( *b, *a, velxy,
+		0.5, //pyr_scale
+		4, //levels
+		10, //winsize
+		5, //iterations
+		5, //poly_n "typically 5"
+		1.1, //poly_sigma "for poly_n=5 you can set poly_sigma=1.1"
+		0 //flags
+	);
+	/*
 	//default values from https://amroamroamro.github.io/mexopencv/matlab/cv.calcOpticalFlowSF.html
 	cv::optflow::calcOpticalFlowSF( *b, *a, velxy,
 		3, //layers
 		2, //averaging block size
-		4 //max flow
-	); /*
+		4, //max flow
 		4.1, //sigma dist
 		25.5, //sigma color
-		18, //postprocess window
+		18, //postprocess window (18)
 		55.0, //sigma dist fix
 		25.5, //sigma color fix
 		0.35, //occlusion threshold
-		18, //upscale averaging radius
+		18, //upscale averaging radius (18)
 		55.0, //upscale sigma dist
 		25.5, //upscale sigma color
 		10 //speed up threshold
-	); */
+	);
+	*/
 
 	assert((unsigned)velxy.step[0] == cam_width * 2 * sizeof(float));
 	static vector< Vector3f > tex_src(cam_width*cam_height);
 	assert(tex_src.size() == cam_width*cam_height);
-	//0.9f: ad-hoc factor; the rest: try to match actual velocity
-	float inv = 0.8f * Tick / std::max(cap_avg_elapsed, Tick); //float(cam_width);
+	float inv = 0.25f * 1.0f / std::max(cap_avg_elapsed, Tick) * float(world_size.x) / float(cam_width);
 	for (unsigned int i = 0; i < tex_src.size(); ++i) {
 		float *vx = ((float *)velxy.data) + 2*i;
 		float *vy = ((float *)velxy.data) + 2*i + 1;

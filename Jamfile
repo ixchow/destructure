@@ -40,7 +40,7 @@ ICNS = osx/default.icns ;
 
 GraphicsLibs $(EXECNAME) ;
 
-LINKLIBS on $(DISTDIR)$(SEP)$(EXECNAME) += -lopencv_core -lopencv_videoio -lopencv_imgproc -lopencv_optflow ;
+LINKLIBS on $(DISTDIR)$(SEP)$(EXECNAME) += -lopencv_core -lopencv_videoio -lopencv_imgproc -lopencv_optflow -lopencv_video ;
 LINKLIBS on $(DISTDIR)$(SEP)$(EXECNAME).app$(SEP)Contents$(SEP)MacOS$(SEP)$(EXECNAME) +=
 -framework OpenCV
 ;
