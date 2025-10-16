@@ -125,7 +125,7 @@ Player::Player() : field_color(FieldWidth, FieldHeight), time_acc(0.0f) {
 	assert(frame_thread == NULL);
 	needs_frame = SDL_CreateSemaphore(1);
 	has_frame = SDL_CreateSemaphore(0);
-	frame_thread = SDL_CreateThread(frame_thread_main, NULL);
+	frame_thread = SDL_CreateThread(frame_thread_main, "frame_thread", NULL);
 
 	sum_width = 32;
 	sum_height = 32;
@@ -369,11 +369,8 @@ void Player::handle_event(SDL_Event const &event) {
 		mouse_pos.y = (event.motion.y / float(Graphics::screen_y) - 0.5f) *-2.0f / 0.9f;
 		mouse_pos += world_size * 0.5f;
 	}
-	if (event.type == SDL_MOUSEBUTTONDOWN && event.button.button == SDL_BUTTON_WHEELUP) {
-		mouse_rot += 0.1f * M_PI;
-	}
-	if (event.type == SDL_MOUSEBUTTONDOWN && event.button.button == SDL_BUTTON_WHEELDOWN) {
-		mouse_rot -= 0.1f * M_PI;
+	if (event.type == SDL_MOUSEWHEEL) {
+		mouse_rot += event.wheel.preciseY * 0.1f * M_PI;
 	}
 }
 
@@ -647,10 +644,9 @@ void Player::draw() {
 */
 	}
 
-	//TODO: re-enable once we have old context request working
-	//glAccum(GL_MULT, 0.1f);
-	//glAccum(GL_ACCUM, 0.9f);
-	//glAccum(GL_RETURN, 1.0f);
+	glAccum(GL_MULT, 0.1f);
+	glAccum(GL_ACCUM, 0.9f);
+	glAccum(GL_RETURN, 1.0f);
 
 
 	if (show_boxes) {

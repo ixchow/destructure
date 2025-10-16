@@ -84,7 +84,7 @@ int main(int argc, char **argv) {
 	glEnable(GL_POINT_SMOOTH);
 	Graphics::gl_errors("init C");
 
-	//glAccum(GL_LOAD, 0.0f);
+	glAccum(GL_LOAD, 0.0f);
 	Graphics::gl_errors("init glAccum");
 
 	//we'll draw our own cursor, thank you.
@@ -93,8 +93,6 @@ int main(int argc, char **argv) {
 	//	SDL_WM_GrabInput(SDL_GRAB_ON);
 	//}
 	
-	SDL_EnableUNICODE(1);
-
 	srand(time(0));
 
 	{

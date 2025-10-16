@@ -16,6 +16,7 @@ namespace Graphics {
 	extern int screen_x; //default 800
 	extern int screen_y; //default 600
 	extern bool fullscreen; //default false
+	extern SDL_Window *window;
 
 	//convenience function for screen aspect ratio.
 	inline double aspect() {

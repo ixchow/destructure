@@ -17,9 +17,10 @@ namespace Graphics {
 int screen_x = 800;
 int screen_y = 600;
 bool fullscreen = false;
+SDL_Window *window = NULL;
 
 namespace { //private-type variables.
-SDL_Surface *surface = NULL;
+SDL_GLContext context = NULL;
 bool sub_inited = false;
 bool inited = false;
 
@@ -59,21 +60,28 @@ bool init(int flags) {
 			#endif
 		}
 
-		/* soon, soon...
 		SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 2);
     	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 1);
-		*/
 
-		if (fullscreen) {
-			surface = SDL_SetVideoMode(screen_x, screen_y, 24, SDL_OPENGL | SDL_FULLSCREEN);
-		} else {
-			surface = SDL_SetVideoMode(screen_x, screen_y, 24, SDL_OPENGL);
+		window = SDL_CreateWindow("gfx",
+			SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
+			screen_x, screen_y,
+			(fullscreen ? SDL_WINDOW_FULLSCREEN : 0) | SDL_WINDOW_OPENGL
+		);
+
+		if (!window) {
+			cerr << "Could not create window surface: " << SDL_GetError() << endl;
 		}
 
-		if (surface) {
+		if (window) {
+			context = SDL_GL_CreateContext(window);
+			if (!context) {
+				cerr << "Could not create opengl context: " << SDL_GetError() << endl;
+			}
+		}
+
+		if (context) {
 			inited = true;
-		} else {
-			cerr << "Could not create video surface: " << SDL_GetError() << endl;
 		}
 	} else {
 		cerr << "Could not init video: " << SDL_GetError() << endl;
@@ -99,7 +107,8 @@ void deinit() {
 		SDL_QuitSubSystem(SDL_INIT_VIDEO);
 		sub_inited = false;
 		inited = false;
-		surface = NULL;
+		window = NULL;
+		context = NULL;
 	}
 }
 
@@ -113,10 +122,25 @@ void on_init(void (*func)(void *), void *data) {
 }
 
 void gl_errors(string const &where) {
-	GLuint err;
+	//ported back from kit:
+	GLenum err = 0;
 	while ((err = glGetError()) != GL_NO_ERROR) {
-	cerr << "(in " << where << ") OpenGL error #" << err
-	     << ": " << gluErrorString(err) << endl;
+		#define CHECK( ERR ) \
+			if (err == ERR) { \
+				std::cerr << "WARNING: gl error '" #ERR "' at " << where << std::endl; \
+			} else
+
+		CHECK( GL_INVALID_ENUM )
+		CHECK( GL_INVALID_VALUE )
+		CHECK( GL_INVALID_OPERATION )
+		CHECK( GL_INVALID_FRAMEBUFFER_OPERATION )
+		CHECK( GL_OUT_OF_MEMORY )
+		CHECK( GL_STACK_UNDERFLOW )
+		CHECK( GL_STACK_OVERFLOW )
+		{
+			std::cerr << "WARNING: gl error '" << err << "'" << std::endl;
+		}
+		#undef CHECK
 	}
 }
 

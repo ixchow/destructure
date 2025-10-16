@@ -12,7 +12,7 @@ Requires SDL1.2 or a compatibility shim for it (OpenGL context creation); opencv
 
 ```
 #on Debian:
-apt install libsdl1.2-compat-dev libopencv-dev
+apt install libsdl2-dev libopencv-dev
 ```
 
 ## Changes

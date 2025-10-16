@@ -90,7 +90,7 @@ static void run() {
 		current->draw();
 
 		//swap the drawn world to the front buffer
-		SDL_GL_SwapBuffers();
+		SDL_GL_SwapWindow(Graphics::window);
 	}
 
 	while (!layers.empty() && layers.back().quit_flag) {

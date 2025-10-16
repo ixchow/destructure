@@ -2,9 +2,11 @@ TOP = .. ;
 
 SubDir TOP Graphics ;
 
-NAMES = Graphics GLExtensions Cache Font ;
+NAMES = Graphics GLExtensions Cache #Font
+;
 
-CNAMES = texfont ;
+CNAMES = #texfont
+;
 
 GRAPHICS_LIBS = ;
 
